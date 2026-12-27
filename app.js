@@ -30,20 +30,20 @@
   }
   naseemLiveLogo?.addEventListener('click', triggerLogoGust);
 
-  // Slide metadata for Overview Grid
+  // Slide metadata for Overview Grid (12-Slide 4-Phase Master Deck)
   const slideSummaries = [
-    { num: '01', title: 'Hero & Team T2-07', tag: 'Spectrum', accent: '#00f0a8' },
-    { num: '02', title: 'Urban Heat Crisis', tag: '19.35M · 9.8°C', accent: '#ff2e54' },
-    { num: '03', title: 'Interactive Cairo Map', tag: '242 Landsat Scenes', accent: '#ff5e3a' },
-    { num: '04', title: '5-Stage Agent Pipeline', tag: 'Separation of Powers', accent: '#00f0a8' },
-    { num: '05', title: 'System Architecture', tag: 'FastAPI SSE · SHA256', accent: '#00d8ff' },
-    { num: '06', title: '9 Public Data Sources', tag: '63,375 Built Pixels', accent: '#00d8ff' },
-    { num: '07', title: 'Piecewise Cooling Curve', tag: '-2.07°C at 10%', accent: '#ffd447' },
-    { num: '08', title: 'Greedy Chunk Allocator', tag: '50 + 1 Simulation', accent: '#00f0a8' },
-    { num: '09', title: 'Trust & 59/59 Receipt', tag: 'Zero Self-Grading', accent: '#ffb800' },
-    { num: '10', title: 'Live Product Tour', tag: '5-Step Walkthrough', accent: '#00d8ff' },
-    { num: '11', title: 'Impact & 100M Trees', tag: '2,529 Trees · 2.86M', accent: '#ffd447' },
-    { num: '12', title: 'Grand Finale & Q&A', tag: 'NASEEM · نسيم', accent: '#00f0a8' },
+    { num: '01', title: 'NASEEM · Make Cairo Cooler', tag: '15M / yr Plan', accent: '#00f0a8' },
+    { num: '02', title: 'Meet Our Team', tag: '5 Builders · T2-07', accent: '#ff5e3a' },
+    { num: '03', title: 'Who We Are & Mission', tag: 'B2G & B2B · 100M', accent: '#00f0a8' },
+    { num: '04', title: 'The Problem We Solve', tag: 'Blind Planting Fails', accent: '#ff2e54' },
+    { num: '05', title: 'Data Collection', tag: '8 Yrs + Monthly H3', accent: '#00d8ff' },
+    { num: '06', title: 'Cairo Soil & Species', tag: '5 Zones · 35 Trees', accent: '#00f0a8' },
+    { num: '07', title: 'PostgreSQL + PostGIS', tag: 'Zero-Drift MVs', accent: '#00d8ff' },
+    { num: '08', title: 'AI + RAG + Optimizer', tag: '15M Street Plans', accent: '#ffd447' },
+    { num: '09', title: 'Accuracy & Trust', tag: 'Zero Hallucinated Math', accent: '#ffb800' },
+    { num: '10', title: 'Live Production Demo', tag: '4-Step Walkthrough', accent: '#00d8ff' },
+    { num: '11', title: 'All-Egypt National Grid', tag: '15M → 100M Trees', accent: '#00f0a8' },
+    { num: '12', title: 'Q&A & Closing Vision', tag: 'NASEEM · نسيم', accent: '#00f0a8' },
   ];
 
   // Build Header Pips & Overview Tiles
@@ -118,8 +118,7 @@
     // Trigger slide-specific dynamic animations
     triggerLogoGust();
     if (current === 0) onHeroSlideEnter();
-    if (current === 1) animateCounters(activeSlide);
-    if (current === 7) runChunkReplay();
+    if (current === 3) animateCounters(activeSlide);
     if (current === 8) runAuditAnimation();
   }
 
@@ -175,8 +174,8 @@
   s1BasemapImg.onload = () => { s1BasemapReady = true; };
   s1BasemapImg.src = 'assets/cairo-dark-basemap.jpg';
 
-  // Source crop on cairo-dark-basemap.jpg optimized for the larger widescreen map frame
-  const MAP_CROP = { sx: 0.08, sy: 0.15, sw: 0.92, sh: 0.82 };
+  // Source crop on cairo-dark-basemap.jpg optimized for the full-height hero map frame
+  const MAP_CROP = { sx: 0.08, sy: 0.08, sw: 0.92, sh: 0.89 };
   let s1MapRect = { x: 0, y: 0, w: 1, h: 1 };
 
   // Seasonal 12-Month Cairo Planting Distribution (sum = 150 units -> at 150K: Jan=5K, Feb=15K, Mar=18K, ..., Nov=22K, Dec=15K)
@@ -205,7 +204,7 @@
   });
 
   const S1_TARGET_STEPS = [50000, 150000, 300000, 500000, 1000000, 2500000, 5000000, 10000000, 15000000];
-  let s1AnnualTarget = 150000;
+  let s1AnnualTarget = 15000000;
 
   function formatTreesShort(n) {
     if (n >= 1000000) {
@@ -1309,7 +1308,7 @@
   document.getElementById('replay-alloc-btn')?.addEventListener('click', runChunkReplay);
 
   // =========================================================================
-  // INTERACTIVE WIDGET 6: 59/59 Audit Receipt Stagger (Slide 9)
+  // INTERACTIVE WIDGET 6: Production Constraint Audit Stagger (Slide 09)
   // =========================================================================
   let auditTimers = [];
   function runAuditAnimation() {
@@ -1317,6 +1316,7 @@
     auditTimers = [];
     const countEl = document.getElementById('audit-count');
     const rows = Array.from(document.querySelectorAll('.audit-item'));
+    const totalChecks = rows.length || 6;
     rows.forEach((r) => {
       r.style.opacity = '0.18';
       r.style.transform = 'translateX(-8px)';
@@ -1327,14 +1327,168 @@
       const t = setTimeout(() => {
         r.style.opacity = '1';
         r.style.transform = 'translateX(0)';
-        const num = idx === rows.length - 1 ? 59 : Math.round(((idx + 1) / rows.length) * 59);
-        countEl.textContent = String(num);
-      }, 95 * (idx + 1));
+        if (countEl) countEl.textContent = String(idx + 1);
+      }, 110 * (idx + 1));
       auditTimers.push(t);
     });
   }
 
   document.getElementById('rerun-audit-btn')?.addEventListener('click', runAuditAnimation);
+
+  // =========================================================================
+  // INTERACTIVE WIDGET 8: Cairo Soil x Real Egyptian Species Explorer (Slide 06)
+  // =========================================================================
+  const soilProfiles = {
+    alluvial: {
+      geology: 'HOLOCENE NILE FLOODPLAIN ALLUVIUM',
+      title: 'Alluvial Silty Clay & Clayey Silt',
+      drain: 'AL-MATARIYA: 0.01 m²/PERSON',
+      notes: 'Deep fertile Nile clay covering Cairo’s severest green-space deficit (Al-Matariya at 0.01 m²/person vs 0.74 m² Cairo avg) — supports high-efficiency boulevard shade champions while enforcing root setbacks.',
+      species: [
+        { en: 'Jacaranda', ar: 'جاكرندا', sci: 'Jacaranda mimosifolia', eff: '23.7 m²/10m³', canopy: '18.3 m', water: '15–24 m³/yr', rule: 'Wide Streets & Parks' },
+        { en: 'Royal Poinciana', ar: 'بونسيانا', sci: 'Delonix regia', eff: '20.8 m²/10m³', canopy: '18.3 m', water: '16–26 m³/yr', rule: 'Boulevards & Parks' },
+        { en: 'Sycamore Fig', ar: 'جميز مصري', sci: 'Ficus sycomorus', eff: '13.6 m²/10m³', canopy: '20.0 m', water: '22–38 m³/yr', rule: 'Heritage Plazas' }
+      ]
+    },
+    terrace: {
+      geology: 'PLEISTOCENE ALLUVIAL-DESERT TERRACES',
+      title: 'Gravelly Sand, Silty Sand & Clayey Sand',
+      drain: 'GOOD DRAINAGE',
+      notes: 'Competent granular sandy-gravelly soils bridging the Nile floodplain and eastern desert fringe — ideal for drought-hardy street trees that protect Cairo’s 500 m³/capita water budget.',
+      species: [
+        { en: 'Neem', ar: 'نيم', sci: 'Azadirachta indica', eff: '22.7 m²/10m³', canopy: '12.0 m', water: '8–14 m³/yr', rule: 'Urban Streets & Parks' },
+        { en: 'Lebbek', ar: 'لبخ', sci: 'Albizia lebbeck', eff: '20.9 m²/10m³', canopy: '15.0 m', water: '12–20 m³/yr', rule: 'Wide Boulevards' },
+        { en: 'Pink / Gold Cassia', ar: 'كاسيا', sci: 'Cassia fistula', eff: '13.6 m²/10m³', canopy: '12.2 m', water: '14–22 m³/yr', rule: 'Urban Streets' }
+      ]
+    },
+    calcareous: {
+      geology: 'OLIGOCENE–MIOCENE DESERT SEDIMENTS',
+      title: 'Calcareous Desert Sand & Swelling Claystone',
+      drain: 'TWW / ECP 501 READY',
+      notes: 'Eastern & western desert cities (Nasr City, New Cairo, Sheikh Zayed, 6th of October) pair drought-hardy species with Egypt’s 16.4B m³/yr wastewater reuse to avoid draining 98%-Nile freshwater.',
+      species: [
+        { en: 'Neem', ar: 'نيم', sci: 'Azadirachta indica', eff: '22.7 m²/10m³', canopy: '12.0 m', water: '8–14 m³/yr', rule: 'Very High Drought Tol.' },
+        { en: 'Yellow Bells / Tecoma', ar: 'تيكوما', sci: 'Tecoma stans', eff: '22.5 m²/10m³', canopy: '9.1 m', water: '7–12 m³/yr', rule: 'Streets & Medians' },
+        { en: 'Sidr / Jujube', ar: 'نبق / سدر', sci: 'Ziziphus spina-christi', eff: '10.5 m²/10m³', canopy: '10.0 m', water: '12–22 m³/yr', rule: 'Desert Cities' }
+      ]
+    },
+    limestone: {
+      geology: 'MIDDLE–UPPER EOCENE MOKATTAM PLATEAU',
+      title: 'Shallow Calcareous Rocky Soil Over Limestone',
+      drain: 'FRACTURED BEDROCK',
+      notes: 'Shallow calcareous wadi fill over limestone escarpments (Mokattam, Manshiyat Nasser, Helwan, 15th of May) — demands alkaline-tolerant, low-water deep-root survivors.',
+      species: [
+        { en: 'Acacia / Sant', ar: 'أكاسيا / سنط', sci: 'Acacia nilotica', eff: '13.6 m²/10m³', canopy: '10.0 m', water: '7–14 m³/yr', rule: 'Highways & Greenbelts' },
+        { en: 'Neem', ar: 'نيم', sci: 'Azadirachta indica', eff: '22.7 m²/10m³', canopy: '12.0 m', water: '8–14 m³/yr', rule: 'Calcareous Hardy' },
+        { en: 'Olive', ar: 'زيتون', sci: 'Olea europaea', eff: '6.3 m²/10m³', canopy: '8.0 m', water: '12–22 m³/yr', rule: 'Enclosed Parks & Schools' }
+      ]
+    },
+    corridor: {
+      geology: 'ARID INDUSTRIAL & HIGHWAY GREENBELTS',
+      title: 'Saline Desert Gravel & 530 km² SUHI Fringe',
+      drain: '16.4B m³ TWW PRIORITY',
+      notes: 'Extreme heat & dust corridors (Al Tibbin, El Salam, October Industrial, Ring Road) tap treated wastewater greenbelts and ultra-low water windbreaks to cool industrial zones.',
+      species: [
+        { en: 'Yellow Bells / Tecoma', ar: 'تيكوما', sci: 'Tecoma stans', eff: '22.5 m²/10m³', canopy: '9.1 m', water: '7–12 m³/yr', rule: 'Low-Water Medians' },
+        { en: 'Acacia / Sant', ar: 'أكاسيا / سنط', sci: 'Acacia saligna', eff: '13.6 m²/10m³', canopy: '10.0 m', water: '7–14 m³/yr', rule: 'Desert Greenbelts' },
+        { en: 'Casuarina', ar: 'كازورينا', sci: 'Casuarina equisetifolia', eff: '12.4 m²/10m³', canopy: '12.2 m', water: '10–18 m³/yr', rule: 'Highway Windbreaks' }
+      ]
+    }
+  };
+
+  function renderSoilInspector(key) {
+    const data = soilProfiles[key];
+    const grid = document.getElementById('si-species-grid');
+    if (!data || !grid) return;
+    document.getElementById('si-geology').textContent = data.geology;
+    document.getElementById('si-title').textContent = data.title;
+    document.getElementById('si-drain').textContent = data.drain;
+    document.getElementById('si-notes').textContent = data.notes;
+    grid.innerHTML = data.species.map((sp) => `
+      <div class="k-sp-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:6px;">
+            <strong style="font-family:var(--font-display); font-size:0.96rem; color:#fff;">${sp.en}</strong>
+            <span class="k-sp-ar">${sp.ar}</span>
+          </div>
+          <div class="k-sp-sci">${sp.sci}</div>
+        </div>
+        <div class="k-sp-metrics">
+          <div class="k-sp-mrow"><span style="color:var(--text-muted);">Shade Eff.</span><strong class="mono" style="color:var(--cool-mint);">${sp.eff}</strong></div>
+          <div class="k-sp-mrow"><span style="color:var(--text-muted);">Canopy</span><strong class="mono" style="color:#fff;">${sp.canopy}</strong></div>
+          <div class="k-sp-mrow"><span style="color:var(--text-muted);">Water/Yr</span><strong class="mono" style="color:var(--cool-cyan);">${sp.water}</strong></div>
+          <div class="k-sp-mrow"><span style="color:var(--text-muted);">Site</span><strong style="color:var(--heat-gold); text-align:right;">${sp.rule}</strong></div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.querySelectorAll('.k-soil-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.k-soil-tab').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSoilInspector(btn.dataset.soil);
+    });
+  });
+  renderSoilInspector('alluvial');
+
+  // =========================================================================
+  // INTERACTIVE WIDGET 9: All-Egypt National Rollout Waves (Slide 11)
+  // =========================================================================
+  const egyptWaves = {
+    cairo: {
+      tag: 'WAVE 01 · LAUNCH BLUEPRINT',
+      scale: '15M / YR · 7-YR TIMELINE',
+      title: 'Greater Cairo Metropolitan Grid',
+      desc: 'Closes Cairo’s 0.74 m²/person green deficit (0.01 m² in Al-Matariya) and 530 km² heat hotspots while proving our PostGIS + H3 schema at 15M-tree scale before nationwide rollout across all 9,900 sites.',
+      water: '500 m³ Cap + TWW',
+      soil: 'Alluvial + Calcareous',
+      species: 'Jacaranda · Neem · Tecoma'
+    },
+    delta: {
+      tag: 'WAVE 02 · DELTA & COASTAL BELT',
+      scale: 'ALEXANDRIA · DAKAHLIA · SHARQIA',
+      title: 'High-Density Urban & Coastal Saline Zones',
+      desc: 'Expands into Alexandria, Dakahlia, and Sharqia using salinity-tolerant species rules and chained governorate rollups across Egypt’s 6,600 target feddans.',
+      water: '98% Nile Guarded',
+      soil: 'Delta Clay + Saline',
+      species: 'Olive · Acacia · Casuarina'
+    },
+    canal: {
+      tag: 'WAVE 03 · CANAL & OASIS CORRIDORS',
+      scale: 'SUEZ · FAIYUM · 16.4B m³ TWW',
+      title: 'Arid Fringe & Wastewater Greenbelts',
+      desc: 'Targets Suez, Faiyum, and desert industrial corridors by routing Egypt’s 16.4B m³/yr wastewater supply into Grade B ECP 501 windbreaks & urban greenbelts.',
+      water: '16.4B m³ TWW Reuse',
+      soil: 'Sandy Limestone',
+      species: 'Neem · Tecoma · Sidr'
+    },
+    upper: {
+      tag: 'WAVE 04 · UPPER EGYPT & RED SEA',
+      scale: 'QENA · RED SEA · EXTREME HEAT',
+      title: 'Extreme Heat Priority Governorates',
+      desc: 'Accounts for +30% to +58% higher evapotranspiration (ET₀) than Cairo/Delta — prioritizing ultra-drought-hardy native shade canopies where cooling impact per resident is highest.',
+      water: '+30%–58% ET₀',
+      soil: 'Arid Desert / Wadi',
+      species: 'Neem · Sidr · Acacia'
+    }
+  };
+
+  document.querySelectorAll('.k-wave-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.k-wave-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const d = egyptWaves[btn.dataset.wave];
+      if (!d) return;
+      document.getElementById('wd-tag').textContent = d.tag;
+      document.getElementById('wd-scale').textContent = d.scale;
+      document.getElementById('wd-title').textContent = d.title;
+      document.getElementById('wd-desc').textContent = d.desc;
+      document.getElementById('wd-water').textContent = d.water;
+      document.getElementById('wd-soil').textContent = d.soil;
+      document.getElementById('wd-species').textContent = d.species;
+    });
+  });
 
   // =========================================================================
   // INTERACTIVE WIDGET 7: Live Product 5-Step Tour (Slide 10)
