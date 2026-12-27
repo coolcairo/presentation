@@ -51,1067 +51,1971 @@
     <!-- ==================== 12-SLIDE STAGE ==================== -->
     <main class="slides-viewport" id="slides-viewport">
 
-      <!-- SLIDE 01: HERO TITLE & TEAM SHOWCASE -->
-      <section class="slide active" data-index="0" data-mood="spectrum" data-chapter="01 · HERO & TEAM"
-        data-notes="Welcome everyone! We are Team T2-07, CoolCairo AI, from Ain Shams University. Our project NASEEM (نسيم) is an AI agent that decides where Cairo's trees cool the most people — using real satellite data, independent code verification, and human approval.">
-        <div class="s1-grid">
-          <div>
-            <div class="reveal d1" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span class="badge badge-coral">TEAM T2-07</span>
-              <span class="badge badge-mint">COOLCAIRO AI</span>
-              <span class="badge badge-cyan">63 DISTRICTS · CAIRO &amp; GIZA</span>
+      <!-- SLIDE 01: HERO TITLE & LIVING THERMAL MAP -->
+      <section class="slide active s1-hero-slide" data-index="0" data-mood="spectrum" data-chapter="01 · HERO"
+        data-notes="Welcome everyone! We are CoolCairo AI — Team T2-07. Cairo's green space has fallen to 0.74 m²/person (just 0.01 m² in Al-Matariya), heat islands hit +7.5°C, and Egypt sits at 500 m³ water per capita with 98% Nile reliance. Our platform NASEEM (نسيم) operationalizes Egypt's $62.5M (~EGP 3B) 100 Million Trees Initiative — starting with the 15M/year Greater Cairo phase — using 8 years of satellite data and soil-matched monthly planning to Make Cairo Cooler Again.">
+        <div class="s1-stage" id="s1-stage" style="--cool-p: 0;">
+          <div class="s1-main">
+            <!-- LEFT: Dynamic NASEEM Hero Logo + Promise + Thermal Glide Controls -->
+            <div class="s1-narrative">
+              <!-- Hero-Scale Living NASEEM — نسيم Wind Logo (amplified from footer mark) -->
+              <div class="s1-logo-wrap reveal d1">
+                <button type="button" class="s1-hero-logo" id="s1-hero-logo" title="Click to send a cool Naseem breeze across Cairo">
+                  <svg class="s1-hero-ribbons" viewBox="0 0 360 76" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="heroRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#ff2e54" stop-opacity="0.55" />
+                        <stop offset="45%" stop-color="#ffd447" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#00f0a8" stop-opacity="0.7" />
+                      </linearGradient>
+                    </defs>
+                    <path class="s1-ribbon sr1" d="M 18 18 Q 110 8, 210 20 T 350 14" stroke="url(#heroRibbonGrad)" />
+                    <path class="s1-ribbon sr2" d="M 36 40 Q 140 30, 240 44 T 354 36" stroke="url(#heroRibbonGrad)" />
+                    <path class="s1-ribbon sr3" d="M 10 60 Q 125 66, 232 54 T 348 58" stroke="url(#heroRibbonGrad)" />
+                  </svg>
+
+                  <div class="s1-emblem-box" aria-hidden="true">
+                    <svg class="s1-emblem-svg" viewBox="0 0 44 44" fill="none">
+                      <defs>
+                        <linearGradient id="heroNaseemBadgeGrad" x1="4" y1="2" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#14bd96" />
+                          <stop offset="55%" stop-color="#0a846b" />
+                          <stop offset="100%" stop-color="#054e40" />
+                        </linearGradient>
+                        <linearGradient id="heroWindGlowGrad" x1="6" y1="22" x2="36" y2="22" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#7efce8" />
+                          <stop offset="50%" stop-color="#ffffff" />
+                          <stop offset="100%" stop-color="#00f0a8" />
+                        </linearGradient>
+                        <radialGradient id="heroSunEmberGrad" cx="50%" cy="50%" r="50%">
+                          <stop offset="0%" stop-color="#ffe169" />
+                          <stop offset="55%" stop-color="#ff6b2b" />
+                          <stop offset="100%" stop-color="#ff2e54" />
+                        </radialGradient>
+                      </defs>
+                      <rect x="2" y="2" width="40" height="40" rx="11" fill="url(#heroNaseemBadgeGrad)" stroke="rgba(126, 252, 232, 0.7)" stroke-width="1.3" />
+                      <g class="wind-group-top">
+                        <path class="wind-base" d="M 9.5 18.5 H 25.2 C 28.4 18.5 30.6 16.4 30.6 13.7 C 30.6 11.2 28.7 9.4 26.3 9.4 C 24.3 9.4 22.8 10.8 22.8 12.6" />
+                        <path class="wind-flow wf-1" stroke="url(#heroWindGlowGrad)" d="M 9.5 18.5 H 25.2 C 28.4 18.5 30.6 16.4 30.6 13.7 C 30.6 11.2 28.7 9.4 26.3 9.4 C 24.3 9.4 22.8 10.8 22.8 12.6" />
+                      </g>
+                      <g class="wind-group-mid">
+                        <path class="wind-base" d="M 8 24.5 H 28.2 C 31.4 24.5 33.6 26.6 33.6 29.2 C 33.6 31.7 31.7 33.5 29.3 33.5 C 27.3 33.5 25.8 32.1 25.8 30.3" />
+                        <path class="wind-flow wf-2" stroke="url(#heroWindGlowGrad)" d="M 8 24.5 H 28.2 C 31.4 24.5 33.6 26.6 33.6 29.2 C 33.6 31.7 31.7 33.5 29.3 33.5 C 27.3 33.5 25.8 32.1 25.8 30.3" />
+                      </g>
+                      <g class="wind-group-low">
+                        <path class="wind-base wind-base-soft" d="M 11.5 30.6 H 22.2" />
+                        <path class="wind-flow wf-3" stroke="url(#heroWindGlowGrad)" d="M 11.5 30.6 H 22.2" />
+                      </g>
+                      <circle class="sun-halo" cx="33.5" cy="17.8" r="5" fill="rgba(255, 62, 84, 0.38)" />
+                      <circle class="sun-dot" cx="33.5" cy="17.8" r="2.8" fill="url(#heroSunEmberGrad)" />
+                    </svg>
+                    <span class="s1-mote sm1"></span>
+                    <span class="s1-mote sm2"></span>
+                    <span class="s1-mote sm3"></span>
+                  </div>
+
+                  <div class="s1-wordmark-stack">
+                    <div class="s1-wordmark-row">
+                      <span class="s1-brand-en">NASEEM</span>
+                      <span class="s1-brand-sep" aria-hidden="true"></span>
+                      <span class="s1-brand-ar arabic-text">نسيم</span>
+                    </div>
+                  </div>
+                </button>
+              </div>
+
+              <!-- The Promise -->
+              <h1 class="s1-promise-title reveal d2">
+                <span class="s1-line-hot">Make <span class="s1-cairo-glow">Cairo</span></span>
+                <span class="s1-line-cool">Cooler Again<span class="s1-period">.</span></span>
+              </h1>
+
+              <!-- Expanded Yearly Planting Plan & Red -> Green Slider Console -->
+              <div class="s1-glide-console reveal d3">
+                <!-- Row 1: Annual Target Scale Selector -->
+                <div class="s1-target-row">
+                  <span class="s1-metric-label">YEARLY PLAN · 100M</span>
+                  <div class="s1-target-controls">
+                    <button type="button" class="s1-step-btn" id="s1-target-dec" title="Decrease yearly target">−</button>
+                    <button type="button" class="s1-target-chip" data-target="150000">150K</button>
+                    <button type="button" class="s1-target-chip" data-target="1000000">1M</button>
+                    <button type="button" class="s1-target-chip" data-target="5000000">5M</button>
+                    <button type="button" class="s1-target-chip active" data-target="15000000">15M</button>
+                    <button type="button" class="s1-step-btn" id="s1-target-inc" title="Increase yearly target">+</button>
+                  </div>
+                </div>
+
+                <!-- Row 2: Live Monthly Snapshot Telemetry -->
+                <div class="s1-glide-top">
+                  <div class="s1-metric-pill">
+                    <span class="s1-metric-label" id="s1-month-label">JAN PLAN · +500K</span>
+                    <span class="s1-metric-val s1-val-trees mono" id="s1-live-trees">500K <span class="s1-metric-denom">/ 15M</span></span>
+                  </div>
+                  <div class="s1-metric-pill">
+                    <span class="s1-metric-label">PEAK LST</span>
+                    <span class="s1-metric-val mono" id="s1-live-temp">50.8°C</span>
+                  </div>
+                  <div class="s1-console-actions">
+                    <button type="button" class="s1-mini-btn active" id="s1-auto-btn" title="Toggle automatic 12-month planting cycle">
+                      <span class="s1-mini-dot"></span>Auto
+                    </button>
+                    <button type="button" class="s1-mini-btn" id="s1-replay-btn" title="Replay yearly planting plan from January">
+                      ↻
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Row 3: Interactive 12-Month Planting Schedule (JAN -> DEC) -->
+                <div class="s1-months-chart" id="s1-months-chart" role="group" aria-label="12-month Cairo tree planting schedule"></div>
+
+                <!-- Row 4: Big Continuous Red -> Green Thermal Glide Slider -->
+                <div class="s1-scrubber-wrap">
+                  <span class="s1-scrub-edge s1-edge-hot">JAN</span>
+                  <div class="s1-scrubber-track">
+                    <div class="s1-scrubber-fill" id="s1-scrubber-fill"></div>
+                    <input type="range" id="s1-thermal-slider" class="s1-thermal-slider" min="0" max="100" step="0.5" value="0" aria-label="Scrub across the 12-month yearly planting plan" />
+                  </div>
+                  <span class="s1-scrub-edge s1-edge-cool">DEC</span>
+                </div>
+
+                <!-- Row 5: Ultra-Crisp Platform Proof Strip -->
+                <div class="s1-proof-strip" aria-label="Platform scale metrics">
+                  <div class="s1-proof-item">
+                    <span class="s1-proof-num mono" style="color:#ff6b81;">8 YRS</span>
+                    <span class="s1-proof-lbl">HISTORY</span>
+                  </div>
+                  <div class="s1-proof-item">
+                    <span class="s1-proof-num mono" style="color:#ffd447;">63</span>
+                    <span class="s1-proof-lbl">DISTRICTS</span>
+                  </div>
+                  <div class="s1-proof-item">
+                    <span class="s1-proof-num mono" style="color:#10b981;">35</span>
+                    <span class="s1-proof-lbl">SPECIES</span>
+                  </div>
+                  <div class="s1-proof-item">
+                    <span class="s1-proof-num mono" style="color:#00f0a8;">100M</span>
+                    <span class="s1-proof-lbl">INITIATIVE</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <h1 class="s1-hero-title reveal d2">
-              <span class="text-heat">5,000 Trees.</span><br />
-              <span class="text-cool">60,000 m³ Water.</span><br />
-              One <span class="text-thermal">Critical Decision.</span>
-            </h1>
+            <!-- RIGHT: Enlarged Interactive Actual Greater Cairo Thermal-to-Canopy Map -->
+            <div class="s1-map-stage reveal d3" id="s1-map-stage">
+              <div class="s1-map-shell">
+                <!-- Layer 1: Native GPU-Composited Crisp Dark Basemap (100% locked to canvas coords) -->
+                <img
+                  id="s1-basemap-img"
+                  class="s1-basemap-img"
+                  src="assets/cairo-dark-basemap.jpg"
+                  alt="Greater Cairo dark cartographic basemap"
+                  decoding="async"
+                  fetchpriority="high"
+                  draggable="false"
+                />
+                <!-- Layer 2: Screen-Blended Thermal Heat-to-Canopy Glow Field (preserves sharp roads & labels) -->
+                <canvas id="s1-thermal-canvas" class="s1-thermal-canvas" aria-hidden="true"></canvas>
+                <!-- Layer 3: Full-DPR Crisp Vector Overlay (Wind Streamlines, Ripples, Real Egyptian Trees & Callouts) -->
+                <canvas id="s1-cairo-canvas" class="s1-cairo-canvas" aria-label="Interactive Greater Cairo map transforming from red heat to green canopy as real Egyptian trees are planted across the yearly schedule"></canvas>
 
-            <p class="slide-subtitle reveal d3" style="max-width:38rem;">
-              <strong style="color:#fff;">NASEEM — <span class="arabic-text" style="color:var(--cool-mint);">نسيم</span></strong> is an agentic urban-heat AI that pinpoints where Cairo should plant its next trees to cool the most vulnerable residents — and proves every single number with independent code.
-            </p>
+                <!-- Floating Top Telemetry HUD -->
+                <div class="s1-map-hud-top">
+                  <div class="s1-hud-chip">
+                    <span class="s1-hud-pulse" id="s1-hud-pulse"></span>
+                    <span>GREATER CAIRO · <span id="s1-hud-month">JAN (+500K)</span></span>
+                  </div>
+                  <div class="s1-hud-temp-badge" id="s1-hud-badge">
+                    <span class="s1-hud-state" id="s1-hud-state">EXTREME HEAT</span>
+                    <span class="mono s1-hud-delta" id="s1-hud-delta">0.0°C</span>
+                  </div>
+                </div>
 
-            <!-- Interactive Bilingual Prompt Pill -->
-            <div class="arabic-prompt-box reveal d4" id="hero-prompt-toggle" title="Click to toggle Arabic / English prompt">
-              <span class="prompt-pulse"></span>
-              <span id="hero-prompt-text" class="arabic-text" style="font-size:1.1rem; font-weight:800; color:#ffffff;">
-                « يا نسيم، معايا 5,000 شجرة و60,000 م³ ميه — نزرع فين الأول في القاهرة والجيزة؟ »
+                <!-- Floating Bottom Botanical Feed & Real Species Picker -->
+                <div class="s1-map-hud-bottom">
+                  <div class="s1-plant-feed" id="s1-plant-feed">
+                    <span class="s1-feed-icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" width="13" height="13" fill="none">
+                        <path d="M13.5 2.5C8.5 2.5 4.2 5.2 3.2 10.2C2.9 11.7 3.4 13 3.4 13C3.4 13 4.8 13.4 6.4 13C11.2 11.9 13.5 7.6 13.5 2.5Z" stroke="#00f0a8" stroke-width="1.4" stroke-linejoin="round" fill="rgba(0,240,168,0.18)"/>
+                        <path d="M3.2 13.2L8.6 7.8" stroke="#7efce8" stroke-width="1.3" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <span class="s1-feed-text" id="s1-feed-text">Click Cairo to plant soil-matched Egyptian trees</span>
+                  </div>
+
+                  <div class="s1-map-bottom-row">
+                    <div class="s1-species-bar" id="s1-species-bar" role="group" aria-label="Select Egyptian tree species to plant">
+                      <button type="button" class="s1-sp-btn active" data-species="auto" title="Auto-match best tree species to each district's real soil">
+                        <svg class="s1-sp-icon" viewBox="0 0 14 14" width="11" height="11" fill="none" aria-hidden="true">
+                          <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.35"/>
+                          <circle cx="7" cy="7" r="1.5" fill="currentColor"/>
+                          <path d="M7 1V2.6M7 11.4V13M1 7H2.6M11.4 7H13" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                        </svg>
+                        Soil Match
+                      </button>
+                      <button type="button" class="s1-sp-btn" data-species="jacaranda" title="Jacaranda (جاكرندا) · 23.7 m²/10m³ · 18.3m canopy">Jacaranda</button>
+                      <button type="button" class="s1-sp-btn" data-species="neem" title="Neem (نيم) · 22.7 m²/10m³ · Very High Drought Tolerance">Neem</button>
+                      <button type="button" class="s1-sp-btn" data-species="poinciana" title="Royal Poinciana (بونسيانا) · 20.8 m²/10m³ · 18.3m canopy">Poinciana</button>
+                      <button type="button" class="s1-sp-btn" data-species="tecoma" title="Yellow Bells / Tecoma (تيكوما) · 22.5 m²/10m³ · Low Water">Tecoma</button>
+                    </div>
+                    <div class="s1-legend-pill">
+                      <span class="mono" style="color:#ff6b81;">50.8°</span>
+                      <span class="s1-legend-grad"></span>
+                      <span class="mono" style="color:#00f0a8;">41.0°</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 02: MEET OUR TEAM -->
+      <section class="slide s2-team-slide" data-index="1" data-mood="spectrum" data-chapter="02 · MEET OUR TEAM"
+        data-notes="Meet the 5 builders behind CoolCairo AI (Team T2-07) from Ain Shams University: Nada Shaban, Ahmed Hassan, Sohila Gamal, Shahd Gamal, and Mohammed Hussein. Together we own the entire vertical stack end-to-end — from geospatial frontend interfaces and full-stack APIs to AI optimization, 8-year satellite data, and our self-hosted PostGIS + H3 production database.">
+        <div class="s2-team-stage">
+          <div class="s2-head reveal d1">
+            <div class="s2-head-copy">
+              <div class="eyebrow mint s2-eyebrow">TEAM T2-07 · COOLCAIRO AI · AIN SHAMS UNIVERSITY</div>
+              <h2 class="slide-title s2-team-heading">Meet Our <span class="text-thermal">Team.</span></h2>
+            </div>
+            <div class="s2-head-badge">
+              <span class="s2-head-badge-dot" aria-hidden="true"></span>
+              <span>5 BUILDERS · FULL-STACK PLATFORM</span>
+            </div>
+          </div>
+
+          <div class="s2-builders-grid">
+            <article class="s2-builder-card bc-1 reveal d1">
+              <div class="s2-card-top">
+                <span class="s2-card-idx mono">01</span>
+                <div class="s2-card-meta">
+                  <span class="s2-card-layer mono">FULL-STACK</span>
+                  <span class="s2-card-dot" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="s2-avatar-wrap">
+                <div class="s2-avatar-ring">
+                  <div class="s2-avatar-core">NS</div>
+                </div>
+              </div>
+              <div class="s2-builder-identity">
+                <h3 class="s2-builder-name">
+                  <span class="s2-name-first">Nada</span>
+                  <span class="s2-name-last">Shaban</span>
+                </h3>
+                <span class="s2-identity-rule" aria-hidden="true"></span>
+                <p class="s2-builder-role">Backend &amp; Frontend</p>
+              </div>
+              <div class="s2-builder-tags">
+                <span>Full-Stack APIs</span>
+                <span>Web Platform</span>
+              </div>
+            </article>
+
+            <article class="s2-builder-card bc-2 reveal d2">
+              <div class="s2-card-top">
+                <span class="s2-card-idx mono">02</span>
+                <div class="s2-card-meta">
+                  <span class="s2-card-layer mono">AI · DATA</span>
+                  <span class="s2-card-dot" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="s2-avatar-wrap">
+                <div class="s2-avatar-ring">
+                  <div class="s2-avatar-core">AH</div>
+                </div>
+              </div>
+              <div class="s2-builder-identity">
+                <h3 class="s2-builder-name">
+                  <span class="s2-name-first">Ahmed</span>
+                  <span class="s2-name-last">Hassan</span>
+                </h3>
+                <span class="s2-identity-rule" aria-hidden="true"></span>
+                <p class="s2-builder-role">AI, Data &amp; Backend</p>
+              </div>
+              <div class="s2-builder-tags">
+                <span>RAG &amp; Optimization</span>
+                <span>8-Yr Telemetry</span>
+              </div>
+            </article>
+
+            <article class="s2-builder-card bc-3 reveal d3">
+              <div class="s2-card-top">
+                <span class="s2-card-idx mono">03</span>
+                <div class="s2-card-meta">
+                  <span class="s2-card-layer mono">BACKEND</span>
+                  <span class="s2-card-dot" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="s2-avatar-wrap">
+                <div class="s2-avatar-ring">
+                  <div class="s2-avatar-core">SG</div>
+                </div>
+              </div>
+              <div class="s2-builder-identity">
+                <h3 class="s2-builder-name">
+                  <span class="s2-name-first">Sohila</span>
+                  <span class="s2-name-last">Gamal</span>
+                </h3>
+                <span class="s2-identity-rule" aria-hidden="true"></span>
+                <p class="s2-builder-role">Backend Engineering</p>
+              </div>
+              <div class="s2-builder-tags">
+                <span>Core Services</span>
+                <span>Data Pipelines</span>
+              </div>
+            </article>
+
+            <article class="s2-builder-card bc-4 reveal d4">
+              <div class="s2-card-top">
+                <span class="s2-card-idx mono">04</span>
+                <div class="s2-card-meta">
+                  <span class="s2-card-layer mono">FRONTEND</span>
+                  <span class="s2-card-dot" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="s2-avatar-wrap">
+                <div class="s2-avatar-ring">
+                  <div class="s2-avatar-core">SG</div>
+                </div>
+              </div>
+              <div class="s2-builder-identity">
+                <h3 class="s2-builder-name">
+                  <span class="s2-name-first">Shahd</span>
+                  <span class="s2-name-last">Gamal</span>
+                </h3>
+                <span class="s2-identity-rule" aria-hidden="true"></span>
+                <p class="s2-builder-role">Frontend Engineering</p>
+              </div>
+              <div class="s2-builder-tags">
+                <span>Geospatial UI</span>
+                <span>Interactive Maps</span>
+              </div>
+            </article>
+
+            <article class="s2-builder-card bc-5 reveal d5">
+              <div class="s2-card-top">
+                <span class="s2-card-idx mono">05</span>
+                <div class="s2-card-meta">
+                  <span class="s2-card-layer mono">DB · OPS</span>
+                  <span class="s2-card-dot" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="s2-avatar-wrap">
+                <div class="s2-avatar-ring">
+                  <div class="s2-avatar-core">MH</div>
+                </div>
+              </div>
+              <div class="s2-builder-identity">
+                <h3 class="s2-builder-name">
+                  <span class="s2-name-first">Mohammed</span>
+                  <span class="s2-name-last">Hussein</span>
+                </h3>
+                <span class="s2-identity-rule" aria-hidden="true"></span>
+                <p class="s2-builder-role">DB, Infra &amp; Ops</p>
+              </div>
+              <div class="s2-builder-tags">
+                <span>PostGIS &amp; H3</span>
+                <span>Self-Hosted Ops</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="s2-stack-ribbon reveal d6" aria-label="End-to-end architecture ownership flow">
+            <span class="s2-stack-node sn-hot"><i class="s2-sn-dot" aria-hidden="true"></i>Geospatial UI</span>
+            <span class="s2-stack-line" aria-hidden="true"></span>
+            <span class="s2-stack-node sn-coral"><i class="s2-sn-dot" aria-hidden="true"></i>Full-Stack APIs</span>
+            <span class="s2-stack-line" aria-hidden="true"></span>
+            <span class="s2-stack-node sn-amber"><i class="s2-sn-dot" aria-hidden="true"></i>AI · RAG · Optimizer</span>
+            <span class="s2-stack-line" aria-hidden="true"></span>
+            <span class="s2-stack-node sn-mint"><i class="s2-sn-dot" aria-hidden="true"></i>PostgreSQL · PostGIS · H3</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 03: PHASE 1 — VISUAL CRISIS GAUGES & B2G/B2B MANDATE -->
+      <section class="slide s3-crisis-slide" data-index="2" data-mood="heat" data-chapter="03 · CRISIS & MANDATE"
+        data-notes="Phase 1 — The Crisis & National Mandate: Cairo's green space fell from 0.87 to 0.74 m²/person after losing 910,894 m² (2017–2020), with Al-Matariya at just 0.01 m²/person. Urban sprawl nearly tripled (585 to 1,471 km²), heat hotspots grew from 359 to 530 km² hitting 3.8°C avg / 7.5°C max SUHI, and Egypt faces 500 m³/capita water scarcity (below half the UN 1,000 m³ line, 98% Nile reliance) with 16.4B m³/yr wastewater reuse potential. Against Egypt's $62.5M (~EGP 3B), 7-year 100M Trees mandate (15M/yr across 9,900 sites & 6,600 feddans, ~12.8M planted by Feb 2026), Naseem is a B2G & B2B platform built for decades.">
+        <div class="s3-stage">
+          <!-- TOP HEADER ROW -->
+          <div class="s3-header reveal d1">
+            <div class="s3-head-left">
+              <div class="s3-eyebrow mono">
+                <span class="s3-eyebrow-dot" aria-hidden="true"></span>
+                PHASE 01 · VERIFIED CRISIS &amp; NATIONAL MANDATE
+              </div>
+              <h2 class="s3-title">Shrinking Shade. Surging Heat. <span class="text-heat">Scarce Water.</span></h2>
+            </div>
+            <div class="s3-mandate-pill">
+              <span class="s3-mp-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
               </span>
-              <span class="badge badge-mint" style="font-size:0.64rem;">AR / EN</span>
-            </div>
-
-            <div class="reveal d5" style="max-width:36rem; margin-top:0.4rem;">
-              <div style="display:flex; justify-content:space-between; font-size:0.72rem; font-weight:700; margin-bottom:5px;">
-                <span style="color:var(--cool-cyan);">41.0°C · Cool Canopy (Ayat)</span>
-                <span style="color:var(--text-muted);">Cairo Summer LST · 2023–2025</span>
-                <span style="color:var(--heat-crimson);">50.8°C · Al Tibbin</span>
+              <div class="s3-mp-copy">
+                <span class="s3-mp-kicker mono">B2G &amp; B2B NATIONAL MANDATE</span>
+                <span class="s3-mp-val mono">$62.5M <span class="s3-mp-sub">(~EGP 3B) · 7-YR COMMITMENT</span></span>
               </div>
-              <div class="thermal-spectrum-bar"><div class="thermal-scanner-thumb"></div></div>
-            </div>
-
-            <div class="s1-links-bar reveal d6">
-              <a class="link-chip" href="https://naseem-kohl.vercel.app" target="_blank" rel="noopener">🌐 Live Demo · naseem-kohl.vercel.app</a>
-              <a class="link-chip" href="https://github.com/coolcairo/urban-heat-agent" target="_blank" rel="noopener">💻 GitHub · coolcairo/urban-heat-agent</a>
             </div>
           </div>
 
-          <div class="card card-accent-mint card-shimmer reveal d3">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-              <div>
-                <div class="eyebrow mint" style="margin-bottom:2px;">AIN SHAMS UNIVERSITY</div>
-                <h3 style="font-family:var(--font-display); font-size:1.18rem; font-weight:800;">CoolCairo AI · Team Roster</h3>
+          <!-- MIDDLE 4-CARD FULL-HEIGHT VISUAL KPI GRID -->
+          <div class="s3-kpi-grid">
+            <!-- CARD 1: GREEN SPACE DEPLETION -->
+            <article class="card card-accent-crimson s3-kpi-card s3-card-crimson reveal d2">
+              <div class="s3-card-top">
+                <div class="s3-cat">
+                  <span class="s3-cat-icon s3-ic-crimson" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z" />
+                      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                    </svg>
+                  </span>
+                  <span class="s3-cat-label mono">GREEN SPACE</span>
+                </div>
+                <span class="badge badge-coral s3-card-badge mono">-910,894 m²</span>
               </div>
-              <span class="badge badge-amber">5 BUILDERS</span>
+
+              <div class="s3-metric-hero">
+                <span class="s3-kpi-num text-heat" data-count="0.74" data-decimals="2" data-suffix=" m²">0.74 m²</span>
+                <div class="s3-metric-meta mono">
+                  <span class="s3-delta-hot">↓ FROM 0.87</span>
+                  <span class="s3-meta-sub">m² / PERSON</span>
+                </div>
+              </div>
+
+              <div class="s3-viz-box s3-depletion-panel">
+                <div class="s3-viz-head mono">
+                  <span>PER-CAPITA SHARE</span>
+                  <span>2017 → 2020</span>
+                </div>
+                <div class="s3-bars-stack">
+                  <div class="s3-bar-row">
+                    <span class="s3-bar-lbl">2017</span>
+                    <div class="s3-bar-track">
+                      <div class="s3-bar-fill s3-bf-gold" style="--bar-w: 87%;"></div>
+                    </div>
+                    <span class="s3-bar-val mono">0.87</span>
+                  </div>
+                  <div class="s3-bar-row">
+                    <span class="s3-bar-lbl">Cairo Now</span>
+                    <div class="s3-bar-track">
+                      <div class="s3-bar-fill s3-bf-coral" style="--bar-w: 74%;"></div>
+                    </div>
+                    <span class="s3-bar-val mono">0.74</span>
+                  </div>
+                  <div class="s3-bar-row s3-bar-critical">
+                    <span class="s3-bar-lbl">Al-Matariya</span>
+                    <div class="s3-bar-track">
+                      <div class="s3-bar-fill s3-bf-crimson" style="--bar-w: 4%;"></div>
+                    </div>
+                    <span class="s3-bar-val mono">0.01</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="s3-card-foot s3-foot-split">
+                <div class="s3-foot-cell">
+                  <span class="s3-fc-val mono s3-c-coral">-910,894 m²</span>
+                  <span class="s3-fc-lbl">LOST (2017–2020)</span>
+                </div>
+                <div class="s3-foot-cell">
+                  <span class="s3-fc-val mono s3-c-crimson">0.01 m²</span>
+                  <span class="s3-fc-lbl">AL-MATARIYA FLOOR</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 2: CAIRO SUHI HEAT SURGE -->
+            <article class="card card-accent-coral s3-kpi-card s3-card-coral reveal d3">
+              <div class="s3-card-top">
+                <div class="s3-cat">
+                  <span class="s3-cat-icon s3-ic-coral" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+                      <line x1="11.5" y1="9" x2="11.5" y2="17" />
+                    </svg>
+                  </span>
+                  <span class="s3-cat-label mono">CAIRO SUHI</span>
+                </div>
+                <span class="badge badge-amber s3-card-badge mono">3.8°C AVG</span>
+              </div>
+
+              <div class="s3-metric-hero">
+                <span class="s3-kpi-num s3-num-coral" data-count="7.5" data-decimals="1" data-suffix="°C">7.5°C</span>
+                <div class="s3-metric-meta mono">
+                  <span class="s3-delta-gold">MAX PEAK</span>
+                  <span class="s3-meta-sub">3.8°C AVG SUHI</span>
+                </div>
+              </div>
+
+              <div class="s3-viz-box s3-suhi-panel">
+                <svg viewBox="0 0 320 132" class="s3-suhi-svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="s3HeatFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ff2e54" stop-opacity="0.58" />
+                      <stop offset="55%" stop-color="#ff5e3a" stop-opacity="0.22" />
+                      <stop offset="100%" stop-color="#ff5e3a" stop-opacity="0.02" />
+                    </linearGradient>
+                    <linearGradient id="s3HeatStroke" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#ffd447" />
+                      <stop offset="52%" stop-color="#ff5e3a" />
+                      <stop offset="100%" stop-color="#ff2e54" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Subtle horizontal telemetry grid -->
+                  <line x1="12" y1="24" x2="308" y2="24" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                  <line x1="12" y1="68" x2="308" y2="68" stroke="rgba(255,212,71,0.45)" stroke-width="1.2" stroke-dasharray="5 4" />
+                  <line x1="12" y1="112" x2="308" y2="112" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+
+                  <!-- Area & Escalation Curve -->
+                  <path d="M 16 104 C 78 98, 128 86, 184 64 C 232 45, 266 31, 298 22 L 298 112 L 16 112 Z" fill="url(#s3HeatFill)" />
+                  <path class="s3-suhi-curve" d="M 16 104 C 78 98, 128 86, 184 64 C 232 45, 266 31, 298 22" fill="none" stroke="url(#s3HeatStroke)" stroke-width="3.6" stroke-linecap="round" />
+
+                  <!-- Reference & Peak Nodes -->
+                  <circle cx="16" cy="104" r="4.5" fill="#ffd447" />
+                  <circle class="s3-peak-halo" cx="298" cy="22" r="10" fill="rgba(255,46,84,0.28)" />
+                  <circle cx="298" cy="22" r="5.2" fill="#ff2e54" stroke="#ffffff" stroke-width="1.5" />
+
+                  <!-- Clear Auditorium-Scale Annotations -->
+                  <text x="16" y="16" fill="#ff8599" font-size="11.5" font-family="JetBrains Mono, monospace" font-weight="800">SURFACE HEAT ESCALATION</text>
+                  <text x="286" y="16" text-anchor="end" fill="#ffffff" font-size="12" font-family="JetBrains Mono, monospace" font-weight="800">+7.5°C MAX</text>
+                  <text x="16" y="61" fill="#ffd447" font-size="11.5" font-family="JetBrains Mono, monospace" font-weight="800">3.8°C AVG LINE</text>
+                  <text x="16" y="127" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700">BASELINE</text>
+                  <text x="304" y="127" text-anchor="end" fill="#ff8599" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="700">PEAK HOTSPOTS</text>
+                </svg>
+              </div>
+
+              <div class="s3-card-foot s3-foot-split">
+                <div class="s3-foot-cell">
+                  <span class="s3-fc-val mono s3-c-coral">359 → 530 km²</span>
+                  <span class="s3-fc-lbl">HEAT HOTSPOTS</span>
+                </div>
+                <div class="s3-foot-cell">
+                  <span class="s3-fc-val mono s3-c-gold">585 → 1,471 km²</span>
+                  <span class="s3-fc-lbl">URBAN SPRAWL</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 3: WATER SCARCITY TANK -->
+            <article class="card card-accent-cyan s3-kpi-card s3-card-cyan reveal d4">
+              <div class="s3-card-top">
+                <div class="s3-cat">
+                  <span class="s3-cat-icon s3-ic-cyan" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                    </svg>
+                  </span>
+                  <span class="s3-cat-label mono">WATER / CAP</span>
+                </div>
+                <span class="badge badge-cyan s3-card-badge mono">98% NILE</span>
+              </div>
+
+              <div class="s3-metric-hero">
+                <span class="s3-kpi-num text-cool" data-count="500" data-decimals="0" data-suffix=" m³">500 m³</span>
+                <div class="s3-metric-meta mono">
+                  <span class="s3-delta-hot">&lt; ½ UN LINE</span>
+                  <span class="s3-meta-sub">1,000 m³ FLOOR</span>
+                </div>
+              </div>
+
+              <div class="s3-viz-box s3-water-panel">
+                <svg viewBox="0 0 116 132" class="s3-tank-svg" aria-hidden="true">
+                  <defs>
+                    <clipPath id="s3WaterClip">
+                      <rect x="10" y="10" width="96" height="112" rx="12" />
+                    </clipPath>
+                    <linearGradient id="s3WaterFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#00d8ff" stop-opacity="0.88" />
+                      <stop offset="65%" stop-color="#06b6d4" stop-opacity="0.72" />
+                      <stop offset="100%" stop-color="#ff2e54" stop-opacity="0.58" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Tank Shell -->
+                  <rect x="10" y="10" width="96" height="112" rx="12" fill="rgba(4,16,24,0.85)" stroke="rgba(0,216,255,0.42)" stroke-width="2" />
+                  <!-- Animated Water Fill (< 50% of 1,000 m³ line) — 120px seamless wave period -->
+                  <g clip-path="url(#s3WaterClip)">
+                    <path class="s3-water-wave" d="M -20 74 Q 10 68, 40 74 T 100 74 T 160 74 T 220 74 T 280 74 L 280 132 L -20 132 Z" fill="url(#s3WaterFill)" />
+                    <path class="s3-water-wave-2" d="M -30 77 Q 0 72, 30 77 T 90 77 T 150 77 T 210 77 T 270 77 L 270 132 L -30 132 Z" fill="rgba(0,240,168,0.22)" />
+                  </g>
+                  <!-- UN 1,000 m³ Scarcity Line -->
+                  <line x1="12" y1="24" x2="104" y2="24" stroke="#ff2e54" stroke-width="2.2" stroke-dasharray="5 3" />
+                  <!-- Tank Calibration Ticks -->
+                  <line x1="12" y1="50" x2="22" y2="50" stroke="rgba(255,255,255,0.28)" stroke-width="1.4" />
+                  <line x1="12" y1="74" x2="26" y2="74" stroke="#7cecff" stroke-width="1.8" />
+                  <line x1="12" y1="98" x2="22" y2="98" stroke="rgba(255,255,255,0.28)" stroke-width="1.4" />
+                  <text x="58" y="104" text-anchor="middle" fill="#ffffff" font-size="14" font-family="JetBrains Mono, monospace" font-weight="800">500 m³</text>
+                </svg>
+
+                <div class="s3-water-legend">
+                  <div class="s3-wl-item s3-wl-danger">
+                    <span class="s3-wl-tag mono">UN THRESHOLD</span>
+                    <strong class="mono">1,000 m³</strong>
+                    <span class="s3-wl-sub">Water scarcity line</span>
+                  </div>
+                  <div class="s3-wl-item s3-wl-now">
+                    <span class="s3-wl-tag mono">EGYPT SUPPLY</span>
+                    <strong class="mono">500 m³ / cap</strong>
+                    <span class="s3-wl-sub">98% Nile dependent</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="s3-card-foot s3-foot-reuse">
+                <span class="s3-reuse-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                    <path d="M3 3v5h5" />
+                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                    <path d="M16 16h5v5" />
+                  </svg>
+                </span>
+                <div class="s3-foot-cell">
+                  <span class="s3-fc-val mono s3-c-mint">16.4B m³/yr</span>
+                  <span class="s3-fc-lbl">WASTEWATER REUSE POOL</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 4: 100M TREES INITIATIVE -->
+            <article class="card card-accent-mint s3-kpi-card s3-card-mint reveal d5">
+              <div class="s3-card-top">
+                <div class="s3-cat">
+                  <span class="s3-cat-icon s3-ic-mint" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22v-7" />
+                      <path d="M17 15h-10l5-12 5 12z" />
+                      <path d="M15 11H9" />
+                    </svg>
+                  </span>
+                  <span class="s3-cat-label mono">100M TREES</span>
+                </div>
+                <span class="badge badge-mint s3-card-badge mono">7-YR · 15M/YR</span>
+              </div>
+
+              <div class="s3-metric-hero">
+                <span class="s3-kpi-num s3-num-gold" data-count="12.8" data-decimals="1" data-suffix="M">12.8M</span>
+                <div class="s3-metric-meta mono">
+                  <span class="s3-delta-mint">12.8% DONE</span>
+                  <span class="s3-meta-sub">BY FEB 2026</span>
+                </div>
+              </div>
+
+              <div class="s3-viz-box s3-donut-panel">
+                <svg viewBox="0 0 132 132" class="s3-donut-svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="s3DonutGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#ffd447" />
+                      <stop offset="100%" stop-color="#00f0a8" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Outer Calibration Ring -->
+                  <circle cx="66" cy="66" r="59" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.2" stroke-dasharray="3 5" />
+                  <!-- Donut Track -->
+                  <circle cx="66" cy="66" r="47" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="11" />
+                  <!-- 12.8% Progress Arc (circumference = 295.31, 12.8% = 37.80 -> offset = 257.51) -->
+                  <circle class="s3-donut-arc" cx="66" cy="66" r="47" fill="none" stroke="url(#s3DonutGrad)" stroke-width="11" stroke-linecap="round"
+                    stroke-dasharray="295.31" stroke-dashoffset="257.51" transform="rotate(-90 66 66)" />
+                  <text x="66" y="65" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800" font-family="JetBrains Mono, monospace">12.8%</text>
+                  <text x="66" y="83" text-anchor="middle" fill="#5efce8" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">OF 100M</text>
+                </svg>
+
+                <div class="s3-donut-stats">
+                  <div class="s3-ds-row">
+                    <span class="s3-ds-lbl mono">PLANTED</span>
+                    <strong class="mono s3-c-gold">12.8M</strong>
+                  </div>
+                  <div class="s3-ds-row">
+                    <span class="s3-ds-lbl mono">REMAINING</span>
+                    <strong class="mono s3-c-mint">87.2M</strong>
+                  </div>
+                  <div class="s3-ds-row">
+                    <span class="s3-ds-lbl mono">TARGET PACE</span>
+                    <strong class="mono">15M / yr</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="s3-card-foot s3-foot-split">
+                <div class="s3-foot-cell">
+                  <span class="s3-fc-val mono s3-c-mint">9,900 sites</span>
+                  <span class="s3-fc-lbl">6,600 FEDDANS</span>
+                </div>
+                <div class="s3-foot-cell">
+                  <span class="s3-fc-val mono s3-c-gold">$62.5M</span>
+                  <span class="s3-fc-lbl">~EGP 3B BUDGET</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- MANDATE CONTRAST BAND: BLIND PLANTING FAILURES -> NASEEM B2G/B2B MANDATE -->
+          <div class="s3-mandate-band reveal d5">
+            <!-- LEFT: BLIND PLANTING FAILURES -->
+            <div class="s3-panel s3-panel-blind">
+              <div class="s3-panel-head">
+                <span class="s3-ph-icon s3-ic-crimson" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                </span>
+                <span class="badge badge-coral s3-panel-badge mono">WHY BLIND PLANTING FAILS</span>
+                <span class="s3-ph-sub mono">HIGH ATTRITION RISK</span>
+              </div>
+
+              <div class="s3-fail-list">
+                <div class="s3-fail-item">
+                  <span class="s3-fail-x" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                      <line x1="4" y1="4" x2="12" y2="12" /><line x1="12" y1="4" x2="4" y2="12" />
+                    </svg>
+                  </span>
+                  <span class="s3-fail-text">Ignores Soil Salinity &amp; Sidewalk Capacity</span>
+                  <span class="s3-fail-tag mono">SPECIES MISMATCH</span>
+                </div>
+                <div class="s3-fail-item">
+                  <span class="s3-fail-x" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                      <line x1="4" y1="4" x2="12" y2="12" /><line x1="12" y1="4" x2="4" y2="12" />
+                    </svg>
+                  </span>
+                  <span class="s3-fail-text">Water &amp; Maintenance Blindspots</span>
+                  <span class="s3-fail-tag mono">IRRIGATION LOSS</span>
+                </div>
+                <div class="s3-fail-item">
+                  <span class="s3-fail-x" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                      <line x1="4" y1="4" x2="12" y2="12" /><line x1="12" y1="4" x2="4" y2="12" />
+                    </svg>
+                  </span>
+                  <span class="s3-fail-text">Fragmented Silos · No Audits</span>
+                  <span class="s3-fail-tag mono">ZERO TRACEABILITY</span>
+                </div>
+              </div>
             </div>
-            <p style="font-size:0.76rem; color:var(--text-secondary); margin-bottom:6px;">
-              Backend, frontend, AI &amp; data, infrastructure — built as one verified agent system.
-            </p>
-            <div class="team-list">
-              <div class="team-member">
-                <div class="member-left">
-                  <div class="member-avatar" style="background:linear-gradient(135deg,#00f0a8,#00d8ff);">01</div>
-                  <div><div class="member-name">Nada Shaban Badry</div><div class="member-role">Backend &amp; Frontend</div></div>
-                </div>
-                <span class="badge badge-mint">UG</span>
+
+            <!-- CENTER TRANSITION BRIDGE -->
+            <div class="s3-bridge" aria-hidden="true">
+              <div class="s3-bridge-line"></div>
+              <div class="s3-bridge-node">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 17 11 12 6 7" />
+                  <polyline points="13 17 18 12 13 7" />
+                </svg>
               </div>
-              <div class="team-member">
-                <div class="member-left">
-                  <div class="member-avatar" style="background:linear-gradient(135deg,#ffd447,#ff6b2b);">02</div>
-                  <div><div class="member-name">Ahmed Hassan Salah</div><div class="member-role">AI, Data &amp; Backend</div></div>
-                </div>
-                <span class="badge badge-amber">GRAD</span>
+              <div class="s3-bridge-line"></div>
+            </div>
+
+            <!-- RIGHT: NASEEM B2G & B2B MANDATE -->
+            <div class="s3-panel s3-panel-naseem">
+              <div class="s3-panel-head">
+                <span class="s3-ph-icon s3-ic-mint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 17 12 22 22 17" />
+                    <polyline points="2 12 12 17 22 12" />
+                  </svg>
+                </span>
+                <span class="badge badge-mint s3-panel-badge mono">NASEEM · BUILT FOR DECADES</span>
+                <span class="s3-ph-sub mono s3-c-mint">DECISION &amp; AUDIT LAYER</span>
               </div>
-              <div class="team-member">
-                <div class="member-left">
-                  <div class="member-avatar" style="background:linear-gradient(135deg,#00d8ff,#8b5cf6);">03</div>
-                  <div><div class="member-name">Sohila Gamal Amer</div><div class="member-role">Backend Engineering</div></div>
+
+              <div class="s3-naseem-grid">
+                <div class="s3-sector-row">
+                  <!-- B2G Card -->
+                  <div class="s3-sector-card">
+                    <div class="s3-sc-head">
+                      <span class="s3-sc-icon s3-ic-mint" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <line x1="3" y1="22" x2="21" y2="22" />
+                          <line x1="6" y1="18" x2="6" y2="11" />
+                          <line x1="10" y1="18" x2="10" y2="11" />
+                          <line x1="14" y1="18" x2="14" y2="11" />
+                          <line x1="18" y1="18" x2="18" y2="11" />
+                          <polygon points="12 2 20 7 4 7" />
+                        </svg>
+                      </span>
+                      <span class="s3-sc-kicker mono">B2G · PUBLIC SECTOR</span>
+                    </div>
+                    <div class="s3-sc-body">Local Dev · Environment · Housing</div>
+                  </div>
+
+                  <!-- B2B Card -->
+                  <div class="s3-sector-card">
+                    <div class="s3-sc-head">
+                      <span class="s3-sc-icon s3-ic-cyan" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="4" y="2" width="16" height="20" rx="2" />
+                          <path d="M9 22v-4h6v4" />
+                          <path d="M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01" />
+                        </svg>
+                      </span>
+                      <span class="s3-sc-kicker mono">B2B · ENTERPRISE &amp; ESG</span>
+                    </div>
+                    <div class="s3-sc-body">Developers · Industrial · ESG / CSR</div>
+                  </div>
                 </div>
-                <span class="badge badge-cyan">UG</span>
-              </div>
-              <div class="team-member">
-                <div class="member-left">
-                  <div class="member-avatar" style="background:linear-gradient(135deg,#ff5e3a,#ff2e54);">04</div>
-                  <div><div class="member-name">Shahd Gamal Amer</div><div class="member-role">Frontend Engineering</div></div>
+
+                <!-- Policy Governance Strip -->
+                <div class="s3-policy-bar">
+                  <span class="s3-sc-icon s3-ic-gold" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <path d="M9 15l2 2 4-4" />
+                    </svg>
+                  </span>
+                  <div class="s3-policy-items">
+                    <span class="s3-policy-chip"><strong>Aug 2024</strong> Scientific Advisory Committee</span>
+                    <span class="s3-policy-sep" aria-hidden="true"></span>
+                    <span class="s3-policy-chip"><strong>Digital Tree Coding</strong></span>
+                    <span class="s3-policy-sep" aria-hidden="true"></span>
+                    <span class="s3-policy-chip"><strong>Dec 2026</strong> Cutting / Over-Pruning Ban</span>
+                  </div>
                 </div>
-                <span class="badge badge-coral">UG</span>
               </div>
-              <div class="team-member">
-                <div class="member-left">
-                  <div class="member-avatar" style="background:linear-gradient(135deg,#a78bfa,#00f0a8);">05</div>
-                  <div><div class="member-name">Mohammed Hussein</div><div class="member-role">Infrastructure &amp; Ops</div></div>
-                </div>
-                <span class="badge badge-violet">UG</span>
-              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM VERIFIED SOURCES STRIP -->
+          <div class="s3-sources-bar reveal d6">
+            <span class="s3-src-label mono">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              VERIFIED SOURCES
+            </span>
+            <div class="s3-src-links mono">
+              <a href="https://sis.gov.eg/en/media-center/initiatives/100-million-tree-initiative/" target="_blank" rel="noopener">SIS (Aug 2026)</a>
+              <span class="s3-src-dot" aria-hidden="true">·</span>
+              <a href="https://www.arabnews.com/middle-east/egypt-launches-new-phase-of-100-million-trees-initiative-2540156" target="_blank" rel="noopener">Arab News (Jun 2024)</a>
+              <span class="s3-src-dot" aria-hidden="true">·</span>
+              <a href="https://www.egypttoday.com/Article/1/150881/Cabinet-accelerates-100-Million-Trees-initiative-bans-tree-cutting-in" target="_blank" rel="noopener">Egypt Today (Dec 2026)</a>
+              <span class="s3-src-dot" aria-hidden="true">·</span>
+              <a href="https://www.researchgate.net/publication/358263502_Public_green_space_quantity_and_distribution_in_Cairo_Egypt" target="_blank" rel="noopener">Aly &amp; Dimitrijevic</a>
+              <span class="s3-src-dot" aria-hidden="true">·</span>
+              <a href="https://www.hrpub.org/journals/article_info.php?aid=12678" target="_blank" rel="noopener">Horizon SUHI (2023)</a>
+              <span class="s3-src-dot" aria-hidden="true">·</span>
+              <a href="https://sis.gov.eg/en/media-center/news/egypt-faces-water-scarcity-challenges-relies-on-nile-for-98-of-water-resources-min/" target="_blank" rel="noopener">SIS Water (Feb 2026)</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 02: THE URBAN HEAT CRISIS -->
-      <section class="slide" data-index="1" data-mood="heat" data-chapter="02 · THE CRISIS"
-        data-notes="Cairo doesn't need more random trees — it needs smarter decisions. Across 19.35 million residents in 63 districts, median tree cover is just 0.86% and summer surface temperature swings by 9.8°C between the coolest and hottest districts.">
-        <div class="slide-head reveal d1">
+      <!-- SLIDE 04: PHASE 2 — VISUAL DATA FLOW & UNIFIED POSTGIS + H3 ENGINE -->
+      <section class="slide s4-data-slide" data-index="3" data-mood="data" data-chapter="04 · DATA & POSTGIS"
+        data-notes="Phase 2 — Data & Reliable Architecture: Everything lives in one unified PostgreSQL 16 + PostGIS 3.4 engine. On the left, we ingest 8 years of monthly Sentinel-2 & Landsat LST/NDVI, 150K–300K OSM street segments, 5 Cairo soil zones & 35 Egyptian species, and SCD Type 2 CAPMAS demographics, costs, and water quotas. In the center, an H3 hexagonal grid gives zero-duplication spatial inheritance with yearly range partitioning and idempotent UPSERT pipelines. On the right, chained Materialized Views guarantee zero-drift rollups from street to district to governorate while powering Egypt's Digital Tree Coding System.">
+
+        <!-- Top Slide Header -->
+        <div class="slide-head s4-head reveal d1">
           <div>
-            <div class="eyebrow coral">01 · THE URBAN HEAT CRISIS</div>
-            <h2 class="slide-title">Cairo doesn't need more random trees.<br />It needs <span class="text-heat">smarter decisions.</span></h2>
+            <div class="eyebrow cyan s4-eyebrow">PHASE 02 · 8-YEAR DEPTH + LIVE MONTHLY TELEMETRY</div>
+            <h2 class="slide-title s4-title">One Unified Engine: <span class="text-cool">PostGIS 3.4 + H3 Grid.</span></h2>
           </div>
-          <span class="badge badge-coral" style="font-size:0.82rem; padding:7px 14px;">🔥 41.0°C → 50.8°C SPREAD</span>
+          <span class="badge badge-mint s4-head-badge">
+            <span class="s4-live-dot" aria-hidden="true"></span>
+            ZERO SILOS · ZERO DRIFT · DECADE-READY
+          </span>
         </div>
 
-        <div class="kpi-grid-4">
-          <div class="card card-accent-cyan card-shimmer reveal d2">
-            <div class="eyebrow cyan">POPULATION EXPOSED</div>
-            <div class="kpi-num text-cool" data-count="19.35" data-decimals="2" data-suffix="M">19.35M</div>
-            <p style="font-size:0.78rem; color:var(--text-secondary);">
-              <strong style="color:#fff;">2.05M</strong> children under 5 &amp; <strong style="color:#fff;">1.70M</strong> seniors aged 60+
-            </p>
-          </div>
+        <!-- Visual 3-Column Animated Architecture Canvas -->
+        <div class="s4-arch-stage reveal d2">
 
-          <div class="card card-accent-amber card-shimmer reveal d3">
-            <div class="eyebrow amber">MUNICIPAL SCOPE</div>
-            <div class="kpi-num" style="color:var(--heat-gold);" data-count="63" data-decimals="0" data-suffix="">63</div>
-            <p style="font-size:0.78rem; color:var(--text-secondary);">
-              Districts mapped: <strong style="color:#fff;">42 in Cairo</strong> &amp; <strong style="color:#fff;">21 in Giza</strong>
-            </p>
-          </div>
+          <!-- LEFT COLUMN: 3 Expressive Data Input Streams -->
+          <div class="s4-arch-col s4-col-inputs">
 
-          <div class="card card-accent-crimson card-shimmer reveal d4">
-            <div class="eyebrow coral">MEDIAN TREE COVER</div>
-            <div class="kpi-num text-heat" data-count="0.86" data-decimals="2" data-suffix="%">0.86%</div>
-            <p style="font-size:0.78rem; color:var(--text-secondary);">
-              Half of Cairo lives under <strong style="color:#fff;">&lt;1% canopy</strong> (range 0.02%–31.1%)
-            </p>
-          </div>
-
-          <div class="card card-accent-coral card-shimmer reveal d5">
-            <div class="eyebrow coral">SUMMER LST SPREAD</div>
-            <div class="kpi-num" style="color:#ff5e3a;" data-count="9.8" data-decimals="1" data-suffix="°C">9.8°C</div>
-            <p style="font-size:0.78rem; color:var(--text-secondary);">
-              From <strong style="color:var(--cool-cyan);">41.0°C Ayat</strong> to <strong style="color:#ff6b81;">50.8°C Al Tibbin</strong>
-            </p>
-          </div>
-        </div>
-
-        <div class="s2-bottom-grid reveal d6">
-          <div class="card card-accent-coral">
-            <div class="heat-extremes-row">
-              <div>
-                <div class="eyebrow amber" style="margin-bottom:2px;">WHY BLIND PLANTING FAILS</div>
-                <h3 style="font-size:1rem; font-weight:800;">Water is scarce. Heat is uneven. Every tree must count.</h3>
-              </div>
-              <span class="badge badge-amber">105,204 BLOCKS TRACKED</span>
-            </div>
-            <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.5; margin-bottom:12px;">
-              Planting without district-level land-surface temperature, population vulnerability, diminishing canopy returns, and arid irrigation limits wastes limited water budgets while leaving Cairo's hottest, densest neighborhoods uncooled.
-            </p>
-            <div class="thermal-spectrum-bar"><div class="thermal-scanner-thumb"></div></div>
-            <div style="display:flex; justify-content:space-between; font-size:0.72rem; margin-top:6px; font-weight:700;">
-              <span style="color:var(--cool-cyan);">Cooler · Nile &amp; Tree Canopy (41.0°C)</span>
-              <span style="color:var(--heat-gold);">Transition Zone (45.9°C)</span>
-              <span style="color:var(--heat-crimson);">Extreme Urban Heat Island (50.8°C)</span>
-            </div>
-          </div>
-
-          <div class="card" style="background:linear-gradient(155deg, rgba(255,46,84,0.22), rgba(255,140,0,0.16)); border-color:rgba(255,94,58,0.5); display:flex; flex-direction:column; justify-content:space-between;">
-            <div class="eyebrow coral">THE CORE TRADE-OFF</div>
-            <div style="font-family:var(--font-display); font-size:1.35rem; font-weight:800; line-height:1.2; color:#fff;">
-              1 in 2 residents live in blocks with <span class="text-heat">under 1% shade.</span>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-              <span class="badge badge-coral">Heat Exposure</span>
-              <span class="badge badge-amber">Water Cap</span>
-              <span class="badge badge-mint">Vulnerable Pop</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 03: INTERACTIVE GREATER CAIRO HEAT MAP -->
-      <section class="slide" data-index="2" data-mood="heat" data-chapter="03 · THERMAL MAP"
-        data-notes="Here is the real Greater Cairo and Giza Summer Land-Surface Temperature map from 242 Landsat scenes (2023–2025). Click any district pin or toggle map layers to inspect real temperatures, tree cover, and priority status.">
-        <div class="slide-head reveal d1">
-          <div>
-            <div class="eyebrow coral">02 · LIVE GEOSPATIAL INTELLIGENCE</div>
-            <h2 class="slide-title">Greater Cairo thermal reality, <span class="text-thermal">district by district</span></h2>
-          </div>
-          <span class="badge badge-amber">242 LANDSAT SCENES · 2023–2025</span>
-        </div>
-
-        <div class="s3-grid">
-          <div class="map-frame reveal d2" id="cairo-map-frame" data-layer="heat">
-            <img src="assets/extracted/cairo-heat-map.jpg" alt="Greater Cairo & Giza Summer LST Heat Map" />
-            <!-- Interactive District Hotspots -->
-            <button class="map-hotspot hot-pin selected" style="left:69%; top:34%;" data-district="matariyya">Al Matariyya</button>
-            <button class="map-hotspot hot-pin" style="left:45%; top:46%;" data-district="imbaba">Imbaba</button>
-            <button class="map-hotspot amber-pin" style="left:42%; top:58%;" data-district="bulaq">Bulaq Al-Dakrur</button>
-            <button class="map-hotspot amber-pin" style="left:60%; top:44%;" data-district="hadaiq">Hadaiq Al-Qubba</button>
-            <button class="map-hotspot cool-pin" style="left:51%; top:66%;" data-district="maadi">Maadi / Nile</button>
-            <button class="map-hotspot hot-pin" style="left:68%; top:84%;" data-district="tibbin">Al Tibbin</button>
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
-            <div class="reveal d3">
-              <div class="eyebrow mint">INTERACTIVE LAYER SWITCHER</div>
-              <div class="layer-tabs" id="map-layer-tabs">
-                <button class="layer-tab active" data-layer="heat">🔥 Summer LST</button>
-                <button class="layer-tab" data-layer="canopy">🌳 Tree Cover</button>
-                <button class="layer-tab" data-layer="priority">🎯 Planting Plan</button>
-              </div>
-            </div>
-
-            <!-- Live Selected District Inspector Card -->
-            <div class="card card-accent-coral reveal d4" id="district-inspector" style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
-              <div>
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span class="eyebrow coral" id="di-tag">PRIORITY #1 · SELECTED</span>
-                  <span class="badge badge-mint" id="di-trees">800 TREES</span>
+            <!-- Stream 1: Satellite -->
+            <div class="s4-stream-card s4-sc-cyan">
+              <div class="s4-sc-top">
+                <div class="s4-sc-ident">
+                  <span class="s4-icon-box s4-ib-cyan" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13 7 9 3 5 7l4 4" />
+                      <path d="m17 11 4 4-4 4-4-4" />
+                      <path d="m8 12 4 4 6-6-4-4Z" />
+                      <path d="m16 8 3-3" />
+                      <path d="M4 20a6 6 0 0 1 6-6" />
+                      <path d="M4 16a2 2 0 0 1 2-2" />
+                    </svg>
+                  </span>
+                  <span class="s4-stream-tag s4-tag-cyan">DYNAMIC · MONTHLY</span>
                 </div>
-                <h3 id="di-name" style="font-family:var(--font-display); font-size:1.45rem; font-weight:800; margin:4px 0 8px;">Al Matariyya</h3>
-                <p id="di-desc" style="font-size:0.82rem; color:var(--text-secondary); line-height:1.48;">
-                  Dense northeastern Cairo district with extreme summer surface heat, minimal existing canopy, and high child &amp; senior vulnerability — hits the 800-tree municipal cap first.
-                </p>
-              </div>
-              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px;">
-                <div style="padding:9px; border-radius:11px; background:rgba(255,46,84,0.14); border:1px solid rgba(255,46,84,0.35);">
-                  <div style="font-size:0.65rem; color:#ff99aa; font-weight:700;">RESIDENTS</div>
-                  <div class="mono" id="di-pop" style="font-size:0.95rem; font-weight:800; color:#fff;">571,596</div>
-                </div>
-                <div style="padding:9px; border-radius:11px; background:rgba(0,240,168,0.14); border:1px solid rgba(0,240,168,0.35);">
-                  <div style="font-size:0.65rem; color:#7efcd4; font-weight:700;">COOLING</div>
-                  <div class="mono" id="di-cool" style="font-size:0.95rem; font-weight:800; color:#fff;">-0.054°C</div>
-                </div>
-                <div style="padding:9px; border-radius:11px; background:rgba(0,216,255,0.14); border:1px solid rgba(0,216,255,0.35);">
-                  <div style="font-size:0.65rem; color:#7ee8ff; font-weight:700;">WATER / YR</div>
-                  <div class="mono" id="di-water" style="font-size:0.95rem; font-weight:800; color:#fff;">18,832 m³</div>
+                <div class="s4-hero-metric s4-hm-cyan">
+                  <span class="s4-pulse-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="mono">8 YRS</span>
                 </div>
               </div>
-            </div>
-
-            <div class="card card-accent-cyan reveal d5" style="padding:12px 15px;">
-              <div style="font-size:0.78rem; color:var(--text-secondary);">
-                <strong style="color:var(--cool-cyan);">💡 Click any pin on the map</strong> to inspect how Naseem separates extreme heat islands (Al Matariyya, Imbaba, Bulaq Al-Dakrur) from riverside cool zones (Maadi).
+              <h4 class="s4-card-title">Sentinel-2 &amp; Landsat LST / NDVI</h4>
+              <div class="s4-fact-strip">
+                <span class="s4-fact-chip"><strong>530 km²</strong> SUHI</span>
+                <span class="s4-fact-sep">·</span>
+                <span class="s4-fact-chip"><strong>1,471 km²</strong> Growth on H3</span>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- SLIDE 04: THE SOLUTION — 5-STAGE AGENTIC PIPELINE -->
-      <section class="slide" data-index="3" data-mood="canopy" data-chapter="04 · THE SOLUTION"
-        data-notes="NASEEM is an agentic pipeline built with strict separation of powers: one question, five handoffs — and a deterministic refusal whenever the data cannot support an answer.">
-        <div class="slide-head reveal d1">
-          <div>
-            <div class="eyebrow mint">03 · THE SOLUTION · SEPARATION OF POWERS</div>
-            <h2 class="slide-title">From urban heat data to <span class="text-cool">decisions cities can trust.</span></h2>
-          </div>
-          <span class="badge badge-mint">ONE QUESTION · FIVE HANDOFFS</span>
-        </div>
-
-        <!-- Animated Energy Pipeline SVG -->
-        <svg viewBox="0 0 1000 30" style="width:100%; height:28px;" class="reveal d2">
-          <defs>
-            <linearGradient id="flowGrad4" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#00d8ff" />
-              <stop offset="30%" stop-color="#00f0a8" />
-              <stop offset="65%" stop-color="#ffd447" />
-              <stop offset="100%" stop-color="#ff5e3a" />
-            </linearGradient>
-          </defs>
-          <line x1="90" y1="15" x2="910" y2="15" stroke="url(#flowGrad4)" stroke-width="4" class="svg-flow" />
-          <circle cx="90" cy="15" r="7" fill="#00d8ff" />
-          <circle cx="295" cy="15" r="7" fill="#00f0a8" />
-          <circle cx="500" cy="15" r="7" fill="#8b5cf6" />
-          <circle cx="705" cy="15" r="7" fill="#ffd447" />
-          <circle cx="910" cy="15" r="7" fill="#ff5e3a" />
-        </svg>
-
-        <div class="pipeline-cards reveal d3" id="pipeline-cards">
-          <div class="card stage-card card-accent-cyan active-stage" data-stage="0">
-            <div>
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span class="stage-num" style="color:var(--cool-cyan);">01</span>
-                <span style="font-size:1.3rem;">💬</span>
+            <!-- Stream 2: Spatial Streets + Soil + Species -->
+            <div class="s4-stream-card s4-sc-mint">
+              <div class="s4-sc-top">
+                <div class="s4-sc-ident">
+                  <span class="s4-icon-box s4-ib-mint" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                      <polyline points="2 12 12 17 22 12" />
+                      <polyline points="2 17 12 22 22 17" />
+                    </svg>
+                  </span>
+                  <span class="s4-stream-tag s4-tag-mint">STATIC · SPATIAL</span>
+                </div>
+                <div class="s4-hero-metric s4-hm-mint">
+                  <span class="s4-pulse-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="mono">150K–300K</span>
+                </div>
               </div>
-              <h3 style="font-size:1rem; font-weight:800; margin:8px 0 6px;">User Request</h3>
-              <p style="font-size:0.76rem; color:var(--text-secondary); line-height:1.45;">
-                Ask in <strong>Arabic or English</strong>: <em>"5,000 trees, 60,000 m³/yr for Cairo &amp; Giza."</em> Missing tree budget? Automatically refused.
-              </p>
-            </div>
-            <span class="badge badge-cyan" style="margin-top:10px; width:fit-content;">ARABIC · ENGLISH</span>
-          </div>
-
-          <div class="card stage-card card-accent-mint" data-stage="1">
-            <div>
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span class="stage-num" style="color:var(--cool-mint);">02</span>
-                <span style="font-size:1.3rem;">🧭</span>
-              </div>
-              <h3 style="font-size:1rem; font-weight:800; margin:8px 0 6px;">AI Planner</h3>
-              <p style="font-size:0.76rem; color:var(--text-secondary); line-height:1.45;">
-                LLM (or deterministic rules) chooses which read-only tools to invoke. <strong>Never invents a number or limit.</strong>
-              </p>
-            </div>
-            <span class="badge badge-mint" style="margin-top:10px; width:fit-content;">4 READ-ONLY TOOLS</span>
-          </div>
-
-          <div class="card stage-card card-accent-violet" data-stage="2">
-            <div>
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span class="stage-num" style="color:#a78bfa;">03</span>
-                <span style="font-size:1.3rem;">⚙️</span>
-              </div>
-              <h3 style="font-size:1rem; font-weight:800; margin:8px 0 6px;">Compute Tools</h3>
-              <p style="font-size:0.76rem; color:var(--text-secondary); line-height:1.45;">
-                Load 63 districts, model piecewise cooling with 95% CI, calculate irrigation demand, and <strong>allocate in 50-tree chunks.</strong>
-              </p>
-            </div>
-            <span class="badge badge-violet" style="margin-top:10px; width:fit-content;">GREEDY 50 + 95% CI</span>
-          </div>
-
-          <div class="card stage-card card-accent-amber" data-stage="3">
-            <div>
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span class="stage-num" style="color:var(--heat-gold);">04</span>
-                <span style="font-size:1.3rem;">🛡️</span>
-              </div>
-              <h3 style="font-size:1rem; font-weight:800; margin:8px 0 6px;">Independent Verifier</h3>
-              <p style="font-size:0.76rem; color:var(--text-secondary); line-height:1.45;">
-                Separate codebase re-reads raw CSV/JSON files, checks SHA256 hashes, and <strong>recomputes every reported metric.</strong>
-              </p>
-            </div>
-            <span class="badge badge-amber" style="margin-top:10px; width:fit-content;">59 / 59 CHECKS</span>
-          </div>
-
-          <div class="card stage-card card-accent-coral" data-stage="4">
-            <div>
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span class="stage-num" style="color:var(--heat-coral);">05</span>
-                <span style="font-size:1.3rem;">👤</span>
-              </div>
-              <h3 style="font-size:1rem; font-weight:800; margin:8px 0 6px;">Human Approval</h3>
-              <p style="font-size:0.76rem; color:var(--text-secondary); line-height:1.45;">
-                Named municipal reviewer approves or rejects. Approve re-verifies and writes JSON + Markdown; reject writes nothing.
-              </p>
-            </div>
-            <span class="badge badge-coral" style="margin-top:10px; width:fit-content;">HUMAN RELEASE GATE</span>
-          </div>
-        </div>
-
-        <div class="quote-banner reveal d4" id="pipeline-quote">
-          “The planner decides <span style="color:var(--cool-cyan);">how</span>. Tools compute <span style="color:#c4b5fd;">the numbers</span>. The verifier decides <span style="color:var(--cool-mint);">whether they are true</span>. A human decides <span style="color:var(--heat-gold);">if it ships</span>.”
-        </div>
-      </section>
-
-      <!-- SLIDE 05: SYSTEM ARCHITECTURE -->
-      <section class="slide" data-index="4" data-mood="data" data-chapter="05 · ARCHITECTURE"
-        data-notes="Inside Naseem: an offline SHA256-sealed data foundation feeds a live FastAPI SSE pipeline with 4 read-only tools, followed by an independent proof layer and a human release gate. Refusal is a first-class feature.">
-        <div class="slide-head reveal d1" style="margin-bottom:8px;">
-          <div>
-            <div class="eyebrow cyan">04 · SYSTEM ARCHITECTURE · DATA FLOW</div>
-            <h2 class="slide-title">One question to a <span class="text-cool">human-approved plan.</span></h2>
-          </div>
-          <span class="badge badge-cyan">FASTAPI SSE · SHA256 SEALED · ZERO HALLUCINATION</span>
-        </div>
-
-        <div class="arch-lanes">
-          <!-- Lane A -->
-          <div class="arch-lane reveal d2" style="border-left:4px solid var(--cool-mint);">
-            <div class="lane-header">
-              <span class="eyebrow mint" style="margin:0;">A · OFFLINE DATA FOUNDATION (BUILD TIME · NEVER LIVE EARTH ENGINE)</span>
-              <span class="badge badge-mint">SAME SNAPSHOT = SAME ANSWER</span>
-            </div>
-            <div class="lane-nodes cols-3">
-              <div class="arch-node">
-                <h4>🛰️ Earth Engine Pipeline</h4>
-                <p>9 open sources → 63 districts. Joins Landsat summer scenes, census &amp; tree cover; fits piecewise cooling model.</p>
-              </div>
-              <div class="arch-node">
-                <h4>🔒 4 Sealed Files + Manifest</h4>
-                <p><span class="mono" style="color:var(--cool-mint);">districts.csv · urban_tree_cover.csv · model_coefficients.json</span> pinned by SHA256.</p>
-              </div>
-              <div class="arch-node">
-                <h4>🚧 Load-Time Data Gate</h4>
-                <p>Hash mismatch, missing field, or district with &lt;50 built-up pixels (e.g. Bahariya Oasis: 8 px) → refused.</p>
+              <h4 class="s4-card-title">OSM <span class="mono s4-inline-mono">LineString</span>s · Soil · Botany</h4>
+              <div class="s4-fact-strip">
+                <span class="s4-fact-chip"><strong>5</strong> Soils</span>
+                <span class="s4-fact-sep">·</span>
+                <span class="s4-fact-chip"><strong>35</strong> Species</span>
+                <span class="s4-fact-sep">·</span>
+                <span class="s4-fact-chip"><strong>ECP 501</strong> TWW</span>
               </div>
             </div>
-          </div>
 
-          <!-- Lane B -->
-          <div class="arch-lane reveal d3" style="border-left:4px solid var(--cool-cyan);">
-            <div class="lane-header">
-              <span class="eyebrow cyan" style="margin:0;">B · LIVE REQUEST → AI PLANNER → 4 DETERMINISTIC TOOLS</span>
-              <span class="badge badge-cyan">NO SHELL · NO FILE · NO WEB ACCESS</span>
-            </div>
-            <div class="lane-nodes cols-4">
-              <div class="arch-node">
-                <h4>01 · Bilingual Client</h4>
-                <p>Arabic/English request streamed live over FastAPI SSE with real-time step transparency.</p>
+            <!-- Stream 3: SCD Type 2 CAPMAS / Costs / Water -->
+            <div class="s4-stream-card s4-sc-amber">
+              <div class="s4-sc-top">
+                <div class="s4-sc-ident">
+                  <span class="s4-icon-box s4-ib-amber" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                      <path d="M3 3v5h5" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                  </span>
+                  <span class="s4-stream-tag s4-tag-amber">VERSIONED · AUDIT</span>
+                </div>
+                <div class="s4-hero-metric s4-hm-amber">
+                  <span class="s4-pulse-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="mono">SCD-2</span>
+                </div>
               </div>
-              <div class="arch-node">
-                <h4>02 · AI Planning Layer</h4>
-                <p>Gemini / deterministic rules picks the next read-only tool. Never computes a single number itself.</p>
-              </div>
-              <div class="arch-node">
-                <h4>03 · 4 Read-Only Tools</h4>
-                <p><span class="mono" style="color:var(--cool-cyan);">get_district_data · estimate_cooling · estimate_water · allocate_budget</span></p>
-              </div>
-              <div class="arch-node">
-                <h4>04 · Grounded Draft Plan</h4>
-                <p>Returns trees/district, cooling + 95% CI, water, residents &amp; unplaced trees. Ungrounded notes dropped.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Lane C -->
-          <div class="arch-lane reveal d4" style="border-left:4px solid var(--heat-amber);">
-            <div class="lane-header">
-              <span class="eyebrow amber" style="margin:0;">C · INDEPENDENT PROOF &amp; HUMAN RELEASE GATE</span>
-              <span class="badge badge-amber">REPORT ONLY AFTER APPROVAL</span>
-            </div>
-            <div class="lane-nodes cols-3">
-              <div class="arch-node">
-                <h4>05 · Independent Verifier</h4>
-                <p>Never imports tools/model. Re-reads raw files, checks SHA256, recomputes all 59 checks. 1 mismatch = refusal.</p>
-              </div>
-              <div class="arch-node">
-                <h4>06 · Pending Approval Store</h4>
-                <p>Held in memory as <span class="mono" style="color:var(--heat-gold);">awaiting_approval</span>. Report endpoint returns HTTP 409 until human signs off.</p>
-              </div>
-              <div class="arch-node">
-                <h4>07 · Approved JSON + MD</h4>
-                <p>Reviewer approves → re-verifies → writes reproducible <span class="mono" style="color:var(--cool-mint);">reports/{id}.json &amp; .md</span>. Reject writes nothing.</p>
+              <h4 class="s4-card-title">CAPMAS · Costs · Water Quotas</h4>
+              <div class="s4-fact-strip">
+                <span class="s4-fact-chip"><strong>$62.5M</strong></span>
+                <span class="s4-fact-sep">·</span>
+                <span class="s4-fact-chip"><strong>500 m³</strong> Cap</span>
+                <span class="s4-fact-sep">·</span>
+                <span class="s4-fact-chip"><strong>16.4B m³</strong> TWW</span>
               </div>
             </div>
-          </div>
-        </div>
 
-        <div class="refusal-strip reveal d5" style="margin-top:8px;">
-          <strong style="color:#ff8095; letter-spacing:0.04em;">🛑 REFUSAL IS A FEATURE:</strong>
-          <span class="badge badge-coral">No tree budget</span>
-          <span class="badge badge-coral">SHA256 mismatch</span>
-          <span class="badge badge-coral">&lt;50 built-up pixels</span>
-          <span class="badge badge-coral">Ungrounded number</span>
-          <span class="badge badge-coral">Any check fails</span>
-          <span style="margin-left:auto; font-weight:800; color:#fff;">→ NO REPORT IS WRITTEN</span>
-        </div>
-      </section>
-
-      <!-- SLIDE 06: DATA INTELLIGENCE — 9 PUBLIC SOURCES -->
-      <section class="slide" data-index="5" data-mood="data" data-chapter="06 · DATA SOURCES"
-        data-notes="Our reproducible Earth Engine pipeline fuses 9 open public datasets across satellite imagery, demographics, and climate into 92,743 sampled 30m pixels, 63,375 built-up pixels, and 63 districts sealed by SHA256.">
-        <div class="slide-head reveal d1">
-          <div>
-            <div class="eyebrow cyan">05 · DATA INTELLIGENCE · OPEN &amp; REPRODUCIBLE</div>
-            <h2 class="slide-title">9 Public Data Sources. <span class="text-cool">63 Districts.</span> One Decision Engine.</h2>
-          </div>
-          <span class="badge badge-mint">30M GRID · EPSG:32636 · 0 FALLBACKS</span>
-        </div>
-
-        <div class="sources-grid">
-          <!-- Pillar 1 -->
-          <div class="card card-accent-cyan reveal d2">
-            <div class="eyebrow cyan">SATELLITE &amp; ENVIRONMENTAL · 04</div>
-            <h3 style="font-size:0.98rem; font-weight:800; margin-bottom:8px;">What the Earth Looks Like</h3>
-            <div class="source-item">
-              <div class="source-idx" style="background:rgba(0,216,255,0.2); color:var(--cool-cyan);">01</div>
-              <div><strong style="font-size:0.8rem;">Landsat 8/9 C2 L2</strong><div style="font-size:0.7rem; color:var(--text-secondary);">242 summer scenes (2023–25) → LST, NDVI, NDBI, albedo</div></div>
-            </div>
-            <div class="source-item">
-              <div class="source-idx" style="background:rgba(0,216,255,0.2); color:var(--cool-cyan);">02</div>
-              <div><strong style="font-size:0.8rem;">ESA WorldCover 2021</strong><div style="font-size:0.7rem; color:var(--text-secondary);">10m land cover → tree, shrub, grass, crop &amp; built fractions</div></div>
-            </div>
-            <div class="source-item">
-              <div class="source-idx" style="background:rgba(0,216,255,0.2); color:var(--cool-cyan);">03</div>
-              <div><strong style="font-size:0.8rem;">NASADEM Elevation</strong><div style="font-size:0.7rem; color:var(--text-secondary);">Elevation in metres → terrain control in cooling model</div></div>
-            </div>
-            <div class="source-item">
-              <div class="source-idx" style="background:rgba(0,216,255,0.2); color:var(--cool-cyan);">04</div>
-              <div><strong style="font-size:0.8rem;">JRC Surface Water</strong><div style="font-size:0.7rem; color:var(--text-secondary);">Occurrence &gt;50% → distance to Nile &amp; canals (capped 20 km)</div></div>
-            </div>
           </div>
 
-          <!-- Pillar 2 -->
-          <div class="card card-accent-mint reveal d3">
-            <div class="eyebrow mint">POPULATION &amp; URBAN INFRA · 03</div>
-            <h3 style="font-size:0.98rem; font-weight:800; margin-bottom:8px;">Who Lives Where &amp; What's Built</h3>
-            <div class="source-item">
-              <div class="source-idx" style="background:rgba(0,240,168,0.2); color:var(--cool-mint);">05</div>
-              <div><strong style="font-size:0.8rem;">WorldPop 2020</strong><div style="font-size:0.7rem; color:var(--text-secondary);">100m age/sex grid → total population, under-5 &amp; 60+ shares</div></div>
-            </div>
-            <div class="source-item">
-              <div class="source-idx" style="background:rgba(0,240,168,0.2); color:var(--cool-mint);">06</div>
-              <div><strong style="font-size:0.8rem;">HDX / CAPMAS COD-AB</strong><div style="font-size:0.7rem; color:var(--text-secondary);">Admin-2 boundaries → 63 districts with stable pcode IDs</div></div>
-            </div>
-            <div class="source-item">
-              <div class="source-idx" style="background:rgba(0,240,168,0.2); color:var(--cool-mint);">07</div>
-              <div><strong style="font-size:0.8rem;">GHSL Built-Up 2020</strong><div style="font-size:0.7rem; color:var(--text-secondary);">Built surface &amp; building height → 30m urban built-up mask</div></div>
-            </div>
-            <div style="margin-top:10px; padding:8px 10px; border-radius:10px; background:rgba(0,240,168,0.1); font-size:0.71rem; color:var(--cool-mint); font-weight:600;">
-              ✓ Zonal stats fuse all 9 sources into <strong>63 × 51 features</strong>.
-            </div>
-          </div>
+          <!-- Animated Connector Arrows: Left -> Center -->
+          <svg viewBox="0 0 56 300" class="s4-flow-svg" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <filter id="s4FlowGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.2" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <!-- Faint guide rails -->
+            <path d="M 2 48 C 28 48, 26 134, 52 134" stroke="rgba(0,216,255,0.22)" stroke-width="3.5" fill="none" />
+            <path d="M 2 150 L 52 150" stroke="rgba(0,240,168,0.22)" stroke-width="3.5" fill="none" />
+            <path d="M 2 252 C 28 252, 26 166, 52 166" stroke="rgba(255,212,71,0.22)" stroke-width="3.5" fill="none" />
+            <!-- Animated kinetic streams -->
+            <path d="M 2 48 C 28 48, 26 134, 52 134" stroke="#00d8ff" stroke-width="2.6" fill="none" class="s4-flow-line" filter="url(#s4FlowGlow)" />
+            <path d="M 2 150 L 52 150" stroke="#00f0a8" stroke-width="2.6" fill="none" class="s4-flow-line s4-flow-delay-1" filter="url(#s4FlowGlow)" />
+            <path d="M 2 252 C 28 252, 26 166, 52 166" stroke="#ffd447" stroke-width="2.6" fill="none" class="s4-flow-line s4-flow-delay-2" filter="url(#s4FlowGlow)" />
+            <!-- Target arrival nodes -->
+            <circle cx="52" cy="134" r="3.4" fill="#00d8ff" />
+            <circle cx="52" cy="150" r="3.4" fill="#00f0a8" />
+            <circle cx="52" cy="166" r="3.4" fill="#ffd447" />
+          </svg>
 
-          <!-- Pillar 3 -->
-          <div class="card card-accent-amber reveal d4">
-            <div class="eyebrow amber">CLIMATE &amp; GREEN INFRA · 02</div>
-            <h3 style="font-size:0.98rem; font-weight:800; margin-bottom:8px;">How Hot &amp; How Thirsty</h3>
-            <div class="source-item">
-              <div class="source-idx" style="background:rgba(255,184,0,0.2); color:var(--heat-gold);">08</div>
-              <div><strong style="font-size:0.8rem;">Open-Meteo Archive</strong><div style="font-size:0.7rem; color:var(--text-secondary);">Daily 2023–25 → annual ET₀ &amp; summer Tmax (29 grid cells)</div></div>
-            </div>
-            <div class="source-item">
-              <div class="source-idx" style="background:rgba(255,184,0,0.2); color:var(--heat-gold);">09</div>
-              <div><strong style="font-size:0.8rem;">OpenStreetMap Overpass</strong><div style="font-size:0.7rem; color:var(--text-secondary);">8,866 park &amp; green polygons for independent cross-check</div></div>
-            </div>
-            <div style="margin-top:14px; padding:10px 12px; border-radius:12px; background:rgba(255,184,0,0.12); border:1px solid rgba(255,184,0,0.35);">
-              <div style="font-size:0.7rem; font-weight:800; color:var(--heat-gold);">EGYPTIAN ECOLOGY EXTENSION</div>
-              <p style="font-size:0.71rem; color:var(--text-secondary); margin-top:3px;">
-                Backed by 35 native/urban species &amp; 5 Cairo geological soil zones to ensure shade-per-water efficiency.
-              </p>
-            </div>
-          </div>
-        </div>
+          <!-- CENTER COLUMN: Glowing H3 Hexagonal + PostGIS Production Core -->
+          <div class="s4-core-hub">
+            <div class="s4-core-eyebrow mono">UNIFIED SPATIAL CORE</div>
 
-        <!-- Animated Data Funnel Strip -->
-        <div class="funnel-bar reveal d5">
-          <div>
-            <div class="eyebrow cyan" style="margin-bottom:2px;">30M SAMPLE GRID</div>
-            <div class="mono" style="font-size:1.45rem; font-weight:800; color:#fff;">92,743</div>
-            <div style="font-size:0.7rem; color:var(--text-secondary);">~1,500 pixels / district</div>
-          </div>
-          <div style="font-size:1.3rem; color:var(--cool-mint);">➜</div>
-          <div>
-            <div class="eyebrow amber" style="margin-bottom:2px;">URBAN MASK SUBSET</div>
-            <div class="mono" style="font-size:1.45rem; font-weight:800; color:var(--heat-gold);">63,375</div>
-            <div style="font-size:0.7rem; color:var(--text-secondary);">Built-up pixels for model</div>
-          </div>
-          <div style="font-size:1.3rem; color:var(--cool-mint);">➜</div>
-          <div>
-            <div class="eyebrow mint" style="margin-bottom:2px;">DECISION UNITS</div>
-            <div class="mono" style="font-size:1.45rem; font-weight:800; color:var(--cool-mint);">63</div>
-            <div style="font-size:0.7rem; color:var(--text-secondary);">42 Cairo · 21 Giza · 0 missing</div>
-          </div>
-          <div style="font-size:1.3rem; color:var(--cool-mint);">➜</div>
-          <div style="text-align:right;">
-            <span class="badge badge-mint" style="font-size:0.76rem; padding:6px 12px;">✓ SHA256 SEALED</span>
-            <div class="mono" style="font-size:0.68rem; color:var(--text-muted); margin-top:4px;">manifest.json · 4 outputs</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 07: SCIENTIFIC INNOVATION — INTERACTIVE PIECEWISE COOLING CURVE -->
-      <section class="slide" data-index="6" data-mood="canopy" data-chapter="07 · COOLING SCIENCE"
-        data-notes="Our scientific finding across 63,375 built-up pixels: more trees don't always mean equal cooling. The relationship is non-linear! The first 10 percentage points of canopy deliver -2.07°C (-0.207°C/pp), while 10–25% flattens sharply to -0.013°C/pp. Drag the interactive slider live to demonstrate!">
-        <div class="slide-head reveal d1">
-          <div>
-            <div class="eyebrow mint">06 · SCIENTIFIC INNOVATION · DIMINISHING RETURNS</div>
-            <h2 class="slide-title">More trees don't always mean <span class="text-cool">more cooling.</span></h2>
-          </div>
-          <span class="badge badge-cyan">63,375 BUILT-UP 30M PIXELS · PIECEWISE FIT</span>
-        </div>
-
-        <div class="s7-grid">
-          <div class="card chart-card card-accent-mint reveal d2">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <div style="font-size:0.78rem; font-weight:800; letter-spacing:0.04em;">TREE COVER (%) VS. SUMMER LAND-SURFACE TEMP CHANGE (°C)</div>
-              <span class="badge badge-mint">95% CONFIDENCE BAND</span>
-            </div>
-
-            <!-- Interactive Animated SVG Chart -->
-            <svg id="cooling-svg" viewBox="0 0 680 300" style="width:100%; height:auto; flex:1;">
+            <!-- Larger Glowing H3 Hex Cluster SVG (exact mathematical honeycomb) -->
+            <svg viewBox="0 0 244 108" class="s4-h3-svg" aria-hidden="true">
               <defs>
-                <linearGradient id="ciGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#00f0a8" stop-opacity="0.34" />
-                  <stop offset="100%" stop-color="#00d8ff" stop-opacity="0.22" />
+                <linearGradient id="s4HexGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff2e54" />
+                  <stop offset="48%" stop-color="#ffd447" />
+                  <stop offset="100%" stop-color="#00f0a8" />
                 </linearGradient>
-                <linearGradient id="steepZone" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#ffb800" stop-opacity="0.18" />
-                  <stop offset="100%" stop-color="#ff5e3a" stop-opacity="0.03" />
-                </linearGradient>
+                <radialGradient id="s4CoreAura" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(0,240,168,0.3)" />
+                  <stop offset="65%" stop-color="rgba(0,216,255,0.09)" />
+                  <stop offset="100%" stop-color="rgba(0,240,168,0)" />
+                </radialGradient>
               </defs>
+              <ellipse cx="122" cy="54" rx="110" ry="48" fill="url(#s4CoreAura)" />
 
-              <!-- Steep 0-10% Highlight Zone -->
-              <rect x="65" y="25" width="116" height="230" fill="url(#steepZone)" rx="6" />
-              <text x="123" y="42" fill="#ffd447" font-size="10" font-weight="800" text-anchor="middle" font-family="JetBrains Mono">STEEPEST ZONE (0–10%)</text>
-
-              <!-- Grid lines (Y: 0 to -4°C -> y=35 to 255, 55px per °C) -->
-              <g stroke="rgba(255,255,255,0.1)" stroke-width="1">
-                <line x1="65" y1="35" x2="645" y2="35" />
-                <line x1="65" y1="90" x2="645" y2="90" />
-                <line x1="65" y1="145" x2="645" y2="145" />
-                <line x1="65" y1="200" x2="645" y2="200" />
-                <line x1="65" y1="255" x2="645" y2="255" />
+              <!-- Outer subtle H3 context cells -->
+              <g fill="rgba(0,216,255,0.06)" stroke="rgba(0,216,255,0.34)" stroke-width="1.35">
+                <polygon points="56,12 78,24 78,48 56,60 34,48 34,24" />
+                <polygon points="188,12 210,24 210,48 188,60 166,48 166,24" />
               </g>
 
-              <!-- Y labels -->
-              <g fill="#94a3b8" font-size="11" font-family="JetBrains Mono" text-anchor="end">
-                <text x="55" y="39">0°C</text>
-                <text x="55" y="94">-1°C</text>
-                <text x="55" y="149">-2°C</text>
-                <text x="55" y="204">-3°C</text>
-                <text x="55" y="259">-4°C</text>
+              <!-- Primary Active 5-Hex Thermal-to-Canopy Core -->
+              <g stroke="url(#s4HexGrad)" stroke-width="2.2" stroke-linejoin="round">
+                <!-- LST Heat Hex -->
+                <polygon points="100,12 122,24 122,48 100,60 78,48 78,24" fill="rgba(255,46,84,0.26)" />
+                <!-- PostGIS Spatial Hex -->
+                <polygon points="144,12 166,24 166,48 144,60 122,48 122,24" fill="rgba(0,216,255,0.16)" />
+                <!-- H3 Inheritance Hex -->
+                <polygon points="78,48 100,60 100,84 78,96 56,84 56,60" fill="rgba(255,184,0,0.24)" class="s4-hex-pulse" />
+                <!-- NDVI Canopy Hex -->
+                <polygon points="122,48 144,60 144,84 122,96 100,84 100,60" fill="rgba(0,240,168,0.28)" />
+                <!-- SQL Engine Hex -->
+                <polygon points="166,48 188,60 188,84 166,96 144,84 144,60" fill="rgba(0,216,255,0.14)" />
               </g>
 
-              <!-- X labels (0 to 50% -> x=65 to 645, 11.6px per %) -->
-              <g fill="#94a3b8" font-size="11" font-family="JetBrains Mono" text-anchor="middle">
-                <text x="65" y="278">0%</text>
-                <text x="181" y="278" fill="#ffd447" font-weight="800">10%</text>
-                <text x="297" y="278">20%</text>
-                <text x="355" y="278" fill="#00d8ff" font-weight="800">25%</text>
-                <text x="413" y="278">30%</text>
-                <text x="529" y="278">40%</text>
-                <text x="587" y="278" fill="#00f0a8" font-weight="800">45%</text>
-                <text x="645" y="278">50%</text>
-              </g>
-
-              <!-- Linear Fit Comparison (dashed muted) -->
-              <line x1="65" y1="35" x2="587" y2="255" stroke="rgba(255,94,58,0.45)" stroke-width="2" stroke-dasharray="5 5" />
-              <text x="475" y="110" fill="rgba(255,130,100,0.85)" font-size="10" font-family="JetBrains Mono">Naive linear fit (-0.89°C / 10pp)</text>
-
-              <!-- 95% CI Ribbon -->
-              <polygon points="65,35 181,132 355,143 587,188 645,204 645,256 587,246 355,180 181,166 65,35" fill="url(#ciGrad)" />
-
-              <!-- Piecewise Fit Polyline: (0,0)->(65,35), (10,-2.07)->(181,148.8), (25,-2.27)->(355,159.8), (45,-3.33)->(587,218.2), (50,-3.59)->(645,232.7) -->
-              <polyline id="piecewise-line" points="65,35 181,149 355,160 587,218 645,233"
-                fill="none" stroke="#00f0a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-
-              <!-- Knot markers -->
-              <circle cx="181" cy="149" r="6" fill="#ffd447" stroke="#051118" stroke-width="2.5" />
-              <circle cx="355" cy="160" r="6" fill="#00d8ff" stroke="#051118" stroke-width="2.5" />
-              <circle cx="587" cy="218" r="6" fill="#00f0a8" stroke="#051118" stroke-width="2.5" />
-
-              <!-- Annotations -->
-              <rect x="192" y="122" width="128" height="24" rx="6" fill="rgba(5,17,24,0.9)" stroke="#ffd447" stroke-width="1.2" />
-              <text x="256" y="138" fill="#ffd447" font-size="11" font-weight="800" text-anchor="middle" font-family="JetBrains Mono">-2.07°C at 10%</text>
-
-              <rect x="445" y="224" width="132" height="24" rx="6" fill="rgba(5,17,24,0.9)" stroke="#00f0a8" stroke-width="1.2" />
-              <text x="511" y="240" fill="#00f0a8" font-size="11" font-weight="800" text-anchor="middle" font-family="JetBrains Mono">-3.33°C at 45%</text>
-
-              <!-- Interactive Live Probe Marker -->
-              <line id="probe-vline" x1="181" y1="35" x2="181" y2="255" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6" />
-              <circle id="probe-dot" cx="181" cy="149" r="9" fill="#ff5e3a" stroke="#ffffff" stroke-width="3" />
+              <!-- Crisp, Presentation-Legible Labels -->
+              <text x="100" y="41" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800" font-family="JetBrains Mono">LST</text>
+              <text x="144" y="41" text-anchor="middle" fill="#7cecff" font-size="12" font-weight="800" font-family="JetBrains Mono">GIS</text>
+              <text x="78" y="77" text-anchor="middle" fill="#ffd447" font-size="14" font-weight="800" font-family="JetBrains Mono">H3</text>
+              <text x="122" y="77" text-anchor="middle" fill="#7efce8" font-size="13" font-weight="800" font-family="JetBrains Mono">NDVI</text>
+              <text x="166" y="77" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="800" font-family="JetBrains Mono">SQL</text>
             </svg>
 
-            <!-- Live Canopy Explorer Slider -->
-            <div class="slider-control-box">
-              <span style="font-size:0.74rem; font-weight:800; color:var(--cool-mint); white-space:nowrap;">🎛️ SIMULATE CANOPY:</span>
-              <input type="range" id="canopy-slider" class="canopy-slider" min="0" max="50" step="1" value="10" />
-              <div class="mono" style="font-size:0.84rem; font-weight:800; color:#fff; min-width:152px; text-align:right;">
-                <span id="slider-pct" style="color:var(--heat-gold);">10%</span> → <span id="slider-delta" style="color:var(--cool-mint);">-2.07°C</span>
+            <div class="s4-core-title">PostgreSQL 16 + PostGIS 3.4</div>
+            <div class="s4-core-sub">Single Normalized Engine · Spatial JOINs</div>
+
+            <!-- 4 Super-Scannable Reliability Chips -->
+            <div class="s4-core-pills">
+              <div class="s4-cp">
+                <span class="s4-cp-dot s4-dot-cyan"></span>
+                <div>
+                  <strong>H3 Inheritance</strong>
+                  <span>Zero duplication</span>
+                </div>
+              </div>
+              <div class="s4-cp">
+                <span class="s4-cp-dot s4-dot-mint"></span>
+                <div>
+                  <strong>Yearly Partitioning</strong>
+                  <span>20–30M rows / dec</span>
+                </div>
+              </div>
+              <div class="s4-cp">
+                <span class="s4-cp-dot s4-dot-amber"></span>
+                <div>
+                  <strong>Idempotent UPSERT</strong>
+                  <span>Safe monthly sync</span>
+                </div>
+              </div>
+              <div class="s4-cp">
+                <span class="s4-cp-dot s4-dot-mint"></span>
+                <div>
+                  <strong>Digital Tree Coding</strong>
+                  <span>Anti-cut audit ledger</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:11px; justify-content:space-between;">
-            <div class="card card-accent-amber reveal d3" style="background:linear-gradient(155deg, rgba(255,184,0,0.18), rgba(10,28,38,0.88));">
-              <div class="eyebrow amber">FIRST 10 PERCENTAGE POINTS</div>
-              <div class="mono" style="font-size:2.55rem; font-weight:900; color:var(--heat-gold); line-height:1.05;">-2.07°C</div>
-              <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:6px; line-height:1.45;">
-                <strong>2.3× steeper</strong> than a naive linear fit (-0.89°C/10pp). Adding trees to bare blocks yields dramatically higher cooling per drop of water!
-              </p>
+          <!-- Animated Connector Arrows: Center -> Right -->
+          <svg viewBox="0 0 56 300" class="s4-flow-svg" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <filter id="s4FlowGlowR" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.2" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path d="M 4 134 C 30 134, 28 48, 54 48" stroke="rgba(0,216,255,0.22)" stroke-width="3.5" fill="none" />
+            <path d="M 4 150 L 54 150" stroke="rgba(0,240,168,0.22)" stroke-width="3.5" fill="none" />
+            <path d="M 4 166 C 30 166, 28 252, 54 252" stroke="rgba(255,212,71,0.22)" stroke-width="3.5" fill="none" />
+
+            <path d="M 4 134 C 30 134, 28 48, 54 48" stroke="#00d8ff" stroke-width="2.6" fill="none" class="s4-flow-line" filter="url(#s4FlowGlowR)" />
+            <path d="M 4 150 L 54 150" stroke="#00f0a8" stroke-width="2.6" fill="none" class="s4-flow-line s4-flow-delay-1" filter="url(#s4FlowGlowR)" />
+            <path d="M 4 166 C 30 166, 28 252, 54 252" stroke="#ffd447" stroke-width="2.6" fill="none" class="s4-flow-line s4-flow-delay-2" filter="url(#s4FlowGlowR)" />
+
+            <circle cx="54" cy="48" r="3.4" fill="#00d8ff" />
+            <circle cx="54" cy="150" r="3.4" fill="#00f0a8" />
+            <circle cx="54" cy="252" r="3.4" fill="#ffd447" />
+          </svg>
+
+          <!-- RIGHT COLUMN: 3-Tier Chained Materialized Views Cascade -->
+          <div class="s4-arch-col s4-col-mvs">
+
+            <!-- Tier 01: Street -->
+            <div class="s4-mv-card s4-mc-cyan">
+              <div class="s4-mv-head">
+                <div class="s4-mv-title-group">
+                  <span class="s4-tier-num s4-tn-cyan mono">01</span>
+                  <h4 class="s4-mv-title">Street State</h4>
+                </div>
+                <div class="s4-scale-bars s4-sb-1" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+              <div class="s4-mv-view mono s4-mv-cyan">mv_street_monthly_state</div>
+              <p class="s4-mv-desc">Capacity + H3 LST/NDVI + <strong class="mono">SUM(planted - lost)</strong></p>
             </div>
 
-            <div class="card card-accent-cyan reveal d4" style="padding:13px 15px;">
-              <div class="eyebrow cyan" style="margin-bottom:6px;">SLOPE BY CANOPY BAND</div>
-              <div style="display:flex; flex-direction:column; gap:6px; font-size:0.78rem;">
-                <div style="display:flex; justify-content:space-between;"><span>0–10% (bare urban)</span><strong class="mono" style="color:var(--heat-gold);">-0.207 °C/pp 🔥</strong></div>
-                <div style="display:flex; justify-content:space-between;"><span>10–25% (moderate)</span><strong class="mono" style="color:var(--cool-cyan);">-0.013 °C/pp</strong></div>
-                <div style="display:flex; justify-content:space-between;"><span>25–50% (lush)</span><strong class="mono" style="color:var(--cool-mint);">-0.053 °C/pp</strong></div>
+            <div class="s4-mv-connector" aria-hidden="true">
+              <svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 4 12 10 18 4" />
+                <polyline points="6 11 12 17 18 11" />
+              </svg>
+            </div>
+
+            <!-- Tier 02: District -->
+            <div class="s4-mv-card s4-mc-mint">
+              <div class="s4-mv-head">
+                <div class="s4-mv-title-group">
+                  <span class="s4-tier-num s4-tn-mint mono">02</span>
+                  <h4 class="s4-mv-title">District Rollup</h4>
+                </div>
+                <div class="s4-scale-bars s4-sb-2" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+              <div class="s4-mv-view mono s4-mv-mint">mv_district_monthly_summary</div>
+              <p class="s4-mv-desc">Budgets, <strong>0.01 m²</strong> equity &amp; water rollups</p>
+            </div>
+
+            <div class="s4-mv-connector" aria-hidden="true">
+              <svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 4 12 10 18 4" />
+                <polyline points="6 11 12 17 18 11" />
+              </svg>
+            </div>
+
+            <!-- Tier 03: Governorate -->
+            <div class="s4-mv-card s4-mc-amber">
+              <div class="s4-mv-head">
+                <div class="s4-mv-title-group">
+                  <span class="s4-tier-num s4-tn-amber mono">03</span>
+                  <h4 class="s4-mv-title">Governorate View</h4>
+                </div>
+                <div class="s4-scale-bars s4-sb-3" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+              <div class="s4-mv-view mono s4-mv-amber">mv_governorate_summary</div>
+              <p class="s4-mv-desc">National view: <strong>9,900 sites · 6,600 fed</strong></p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Bottom Presentation Telemetry Bar -->
+        <div class="s4-telemetry reveal d4">
+          <div class="s4-tel-item">
+            <div class="s4-tel-val mono">150K–300K</div>
+            <div class="s4-tel-label">Cairo Street Segments</div>
+          </div>
+
+          <span class="s4-tel-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+            </svg>
+          </span>
+
+          <div class="s4-tel-item">
+            <div class="s4-tel-val mono s4-val-cyan">8 YEARS</div>
+            <div class="s4-tel-label">Monthly LST + NDVI History</div>
+          </div>
+
+          <span class="s4-tel-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+            </svg>
+          </span>
+
+          <div class="s4-tel-item">
+            <div class="s4-tel-val mono s4-val-gold">ZERO DRIFT</div>
+            <div class="s4-tel-label">Chained Materialized Views</div>
+          </div>
+
+          <span class="s4-tel-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+            </svg>
+          </span>
+
+          <div class="s4-guard-pill">
+            <svg class="s4-lock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="11" width="16" height="10" rx="2.5" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            <span class="mono">READ-ONLY <strong>ai_reader</strong> · 15s LIMIT</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SLIDE 05: PHASE 3 — AI ENGINE, OPTIMIZER & ZERO-HALLUCINATION AUDIT -->
+      <section class="slide s5-ai-slide" data-index="4" data-mood="trust" data-chapter="05 · AI & TRUST"
+        data-notes="Phase 3 — How the AI Works & Why It's Accurate: Given 15M trees/year, $62.5M (~EGP 3B), and 500 m³/capita water scarcity, we separate math from language. The mathematical optimization algorithm and SQL constraints handle 100% of hard limits — sidewalk capacity, water quotas, soil compatibility, and budgets — while live PostGIS tools feed a RAG+LLM grounded in the Aug 2024 Scientific Committee rules to explain every street-level plan with zero hallucinated math.">
+
+        <!-- Editorial Header -->
+        <div class="s5-header reveal d1">
+          <div>
+            <div class="eyebrow amber s5-eyebrow">PHASE 03 · MATHEMATICAL OPTIMIZATION + LIVE POSTGIS + RAG</div>
+            <h2 class="slide-title s5-title">Optimizer Does <span class="text-heat">the Math.</span> AI Explains <span class="text-cool">the Why.</span></h2>
+          </div>
+          <div class="s5-header-principle">
+            <span class="s5-principle-dot"></span>
+            <span>Deterministic math first · LLM never invents numbers</span>
+          </div>
+        </div>
+
+        <!-- Centerpiece Hero: The Planner's Question -->
+        <div class="s5-question-hero reveal d2">
+          <div class="s5-question-meta">
+            <span class="s5-question-label">THE PLANNER&rsquo;S QUESTION</span>
+            <span class="s5-question-rule" aria-hidden="true"></span>
+            <span class="s5-question-scope">CAIRO URBAN FORESTRY DECISION BRIEF</span>
+          </div>
+          <blockquote class="s5-question-quote">
+            &ldquo;Given
+            <span class="s5-q-metric s5-q-mint">15M trees/yr</span>,
+            <span class="s5-q-metric s5-q-gold">$62.5M (~EGP 3B)</span>, and
+            <span class="s5-q-metric s5-q-cyan">500 m&sup3;/cap</span> water across
+            <span class="s5-q-metric s5-q-coral">9,900 sites</span> &mdash;
+            <br class="s5-q-break" />
+            <span class="s5-q-ask">where do we start, how many per street, and why?&rdquo;</span>
+          </blockquote>
+        </div>
+
+        <!-- Asymmetrical Two-Column Engineering Body -->
+        <div class="s5-body">
+
+          <!-- Left (~56%): Connected Vertical Step-Track -->
+          <div class="s5-pipeline-panel reveal d3">
+            <div class="s5-panel-head">
+              <div>
+                <h3 class="s5-panel-title">How Naseem Solves It</h3>
+              </div>
+              <div class="s5-domain-legend">
+                <span class="s5-legend-math">01&ndash;03 Math &amp; SQL</span>
+                <span class="s5-legend-sep">/</span>
+                <span class="s5-legend-lang">04 Language</span>
               </div>
             </div>
 
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;" class="reveal d5">
-              <div class="card" style="padding:12px;">
-                <div class="eyebrow mint" style="font-size:0.64rem;">SPATIAL CV R²</div>
-                <div class="mono" style="font-size:1.55rem; font-weight:800; color:#fff;">0.465</div>
-                <div style="font-size:0.65rem; color:var(--text-muted);">Urban subset 0.506</div>
+            <div class="s5-step-track" id="pipeline-cards">
+              <!-- Step 01 -->
+              <div class="s5-step stage-card active-stage" data-stage="0" data-domain="math">
+                <div class="s5-step-node s5-node-coral">01</div>
+                <div class="s5-step-copy">
+                  <h4>8-Yr History + Live Limits</h4>
+                  <p>Ingests <strong>530 km&sup2;</strong> SUHI heatwaves, Al-Matariya&rsquo;s <strong>0.01 m&sup2;</strong> green deficit, soil salinity &amp; <strong>16.4B m&sup3;</strong> TWW supply.</p>
+                </div>
+                <span class="s5-step-pill s5-pill-coral">8-YR BASELINE</span>
               </div>
-              <div class="card" style="padding:12px;">
-                <div class="eyebrow coral" style="font-size:0.64rem;">CV RMSE</div>
-                <div class="mono" style="font-size:1.55rem; font-weight:800; color:#fff;">1.43°C</div>
-                <div style="font-size:0.65rem; color:var(--text-muted);">Cross-sectional LST</div>
+
+              <!-- Step 02 -->
+              <div class="s5-step stage-card" data-stage="1" data-domain="math">
+                <div class="s5-step-node s5-node-amber">02</div>
+                <div class="s5-step-copy">
+                  <h4>Mathematical Optimization Algorithm</h4>
+                  <p>Computes exact street allocations enforcing sidewalk capacity, water quotas, soil match &amp; EGP budget.</p>
+                </div>
+                <span class="s5-step-pill s5-pill-amber">EXACT SOLVER</span>
               </div>
+
+              <!-- Step 03 -->
+              <div class="s5-step stage-card" data-stage="2" data-domain="math">
+                <div class="s5-step-node s5-node-cyan">03</div>
+                <div class="s5-step-copy">
+                  <h4>Live PostGIS Tools</h4>
+                  <p>Queries serving views (<span class="s5-inline-code">mv_street_monthly_state</span>) and updates street &amp; district ledgers in real time.</p>
+                </div>
+                <span class="s5-step-pill s5-pill-cyan">LIVE POSTGIS</span>
+              </div>
+
+              <!-- Clear Architectural Boundary: Math -> Language -->
+              <div class="s5-domain-divider" aria-label="Boundary between mathematical execution and language synthesis">
+                <span class="s5-divider-line"></span>
+                <span class="s5-divider-tag">VERIFIED MATH HANDOFF &rarr; LANGUAGE LAYER</span>
+                <span class="s5-divider-line"></span>
+              </div>
+
+              <!-- Step 04 -->
+              <div class="s5-step s5-step-lang stage-card" data-stage="3" data-domain="lang">
+                <div class="s5-step-node s5-node-mint">04</div>
+                <div class="s5-step-copy">
+                  <h4>RAG + LLM Synthesis</h4>
+                  <p>Grounded in <strong>Aug 2024 Scientific Advisory Committee</strong> guidelines + exact math to brief planners clearly.</p>
+                </div>
+                <span class="s5-step-pill s5-pill-mint">EXPLAIN ONLY</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right (~44%): Deep Obsidian Verification Panel (6/6 Hard Gates) -->
+          <div class="s5-audit-panel reveal d4" id="verification-receipt">
+            <div class="s5-audit-head">
+              <div class="s5-audit-score-group">
+                <div class="s5-audit-eyebrow">ZERO HALLUCINATED MATH</div>
+                <div class="s5-audit-metric-row">
+                  <div class="s5-audit-fraction">
+                    <span id="audit-count">6</span><span class="s5-audit-denom">/6</span>
+                  </div>
+                  <div class="s5-audit-metric-copy">
+                    <span class="s5-audit-metric-title">Hard Gates Enforced</span>
+                    <span class="s5-audit-metric-sub">Verified by SQL &amp; Optimizer</span>
+                  </div>
+                </div>
+              </div>
+
+              <button class="s5-rerun-btn" id="rerun-audit-btn" type="button">
+                <svg class="s5-rerun-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M13.5 8a5.5 5.5 0 1 1-1.35-3.6M13.5 2.75v2.75h-2.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Re-Run Audit</span>
+              </button>
+            </div>
+
+            <div class="s5-gate-table">
+              <div class="s5-gate-colheads">
+                <span>CONSTRAINT GATE</span>
+                <span>ENFORCED BY</span>
+                <span>STATUS</span>
+                <span></span>
+              </div>
+
+              <div class="s5-gate-list">
+                <div class="s5-gate-row audit-item">
+                  <span class="s5-gate-name">sidewalk_capacity</span>
+                  <span class="s5-gate-owner">PostGIS / Opt</span>
+                  <span class="s5-gate-status">&le; max_cap</span>
+                  <span class="s5-gate-check" aria-label="Passed">
+                    <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </div>
+
+                <div class="s5-gate-row audit-item">
+                  <span class="s5-gate-name">water_500m3_cap</span>
+                  <span class="s5-gate-owner">Opt + 16.4B TWW</span>
+                  <span class="s5-gate-status">within quota</span>
+                  <span class="s5-gate-check" aria-label="Passed">
+                    <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </div>
+
+                <div class="s5-gate-row audit-item">
+                  <span class="s5-gate-name">soil_species_match</span>
+                  <span class="s5-gate-owner">SQL Bridge</span>
+                  <span class="s5-gate-status">validated</span>
+                  <span class="s5-gate-check" aria-label="Passed">
+                    <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </div>
+
+                <div class="s5-gate-row audit-item">
+                  <span class="s5-gate-name">budget_egp3b_scd2</span>
+                  <span class="s5-gate-owner">SCD Type 2</span>
+                  <span class="s5-gate-status">audited</span>
+                  <span class="s5-gate-check" aria-label="Passed">
+                    <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </div>
+
+                <div class="s5-gate-row audit-item">
+                  <span class="s5-gate-name">tree_coding_ledger</span>
+                  <span class="s5-gate-owner">Append-Only</span>
+                  <span class="s5-gate-status">anti-cut</span>
+                  <span class="s5-gate-check" aria-label="Passed">
+                    <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </div>
+
+                <div class="s5-gate-row audit-item">
+                  <span class="s5-gate-name">mv_rollup_parity</span>
+                  <span class="s5-gate-owner">Chained MVs</span>
+                  <span class="s5-gate-status">zero drift</span>
+                  <span class="s5-gate-check" aria-label="Passed">
+                    <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="s5-audit-foot">
+              <span class="s5-foot-label">EXPLAINABLE</span>
+              <span class="s5-foot-text">Every street cites live soil, 8-yr LST, cost &amp; ledger history directly from PostgreSQL.</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SLIDE 06: PHASE 4 — LIVE PRODUCTION DEMO (THE MAIN EVENT) -->
+      <section class="slide s6-demo-slide" data-index="5" data-mood="spectrum" data-chapter="06 · LIVE DEMO"
+        data-notes="Phase 4 — Live Demo (Main Event): Switch to the live full-stack web platform integrating PostgreSQL/PostGIS, the optimization engine, and RAG/LLM assistant (pre-recorded backup ready). Walk through the 4 live steps: (1) Explore Cairo district-to-street with 8-yr heat/NDVI context, (2) Set real-world tree/budget/water constraints, (3) Trigger optimization + RAG/LLM pipeline, (4) Inspect live remaining budget, water quotas, and district rollups.">
+        <div class="slide-head s6-head reveal d1">
+          <div>
+            <div class="eyebrow mint">PHASE 04 · LIVE FULL-STACK PLATFORM</div>
+            <h2 class="slide-title">Live Demo: <span class="text-cool">District to Street-Level</span> Control.</h2>
+          </div>
+          <a class="ctrl-btn primary s6-launch-btn" href="https://naseem-kohl.vercel.app" target="_blank" rel="noopener">
+            <span>Launch Live App</span>
+            <svg class="s6-launch-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="s6-grid">
+          <div class="s6-stage-col reveal d2">
+            <div class="s6-window">
+              <div class="s6-topbar">
+                <div class="s6-url-pill">
+                  <span class="s6-live-dot" aria-hidden="true"></span>
+                  <span class="s6-url-text">naseem-kohl.vercel.app</span>
+                </div>
+                <span class="s6-live-tag">LIVE</span>
+              </div>
+              <div class="s6-screen">
+                <img src="assets/extracted/naseem-live-ui.jpg" alt="NASEEM live platform interface showing verified recommendations, Greater Cairo district map, and Ask Naseem assistant" />
+              </div>
+            </div>
+          </div>
+
+          <div class="s6-walkthrough reveal d3">
+            <div class="s6-kicker">LIVE WALKTHROUGH</div>
+            <div class="tour-list" id="tour-list">
+              <button type="button" class="tour-item active" data-tour="1">
+                <span class="tour-num">01</span>
+                <span class="s6-step-copy">
+                  <strong class="s6-step-title">Explore Cairo</strong>
+                  <span class="s6-step-sub">Zoom from 530 km² heat hotspots to streets.</span>
+                </span>
+              </button>
+              <button type="button" class="tour-item" data-tour="2">
+                <span class="tour-num">02</span>
+                <span class="s6-step-copy">
+                  <strong class="s6-step-title">Set Constraints</strong>
+                  <span class="s6-step-sub">Cap trees, EGP budget, and water quotas.</span>
+                </span>
+              </button>
+              <button type="button" class="tour-item" data-tour="3">
+                <span class="tour-num">03</span>
+                <span class="s6-step-copy">
+                  <strong class="s6-step-title">Run Optimizer + AI</strong>
+                  <span class="s6-step-sub">Generate soil-matched plans with cited logic.</span>
+                </span>
+              </button>
+              <button type="button" class="tour-item" data-tour="4">
+                <span class="tour-num">04</span>
+                <span class="s6-step-copy">
+                  <strong class="s6-step-title">Live Rollups</strong>
+                  <span class="s6-step-sub">Verify cooling, water limits, and approvals.</span>
+                </span>
+              </button>
+            </div>
+            <div class="s6-status-line">
+              <span class="s6-status-dot" aria-hidden="true"></span>
+              <span>Live PostGIS + Backup Ready</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 08: OPTIMIZATION ENGINE — INTERACTIVE GREEDY ALLOCATOR -->
-      <section class="slide" data-index="7" data-mood="canopy" data-chapter="08 · OPTIMIZATION"
-        data-notes="Every tree must earn its place. Our marginal greedy allocator balances three forces — vulnerable population, marginal piecewise cooling, and water consumption — allocating 50-tree chunks one by one until water runs out at 59,986 m³. Watch the live chunk simulation!">
-        <div class="slide-head reveal d1" style="margin-bottom:10px;">
-          <div>
-            <div class="eyebrow mint">07 · OPTIMIZATION ENGINE · MARGINAL GREEDY ALLOCATOR</div>
-            <h2 class="slide-title">Every tree must <span class="text-thermal">earn its place.</span></h2>
-          </div>
-          <button class="ctrl-btn primary" id="replay-alloc-btn">▶ Replay 50-Tree Allocation</button>
-        </div>
-
-        <div class="forces-grid reveal d2">
-          <div class="card card-accent-cyan" style="padding:12px 14px;">
-            <div class="eyebrow cyan">FORCE 01 · PEOPLE</div>
-            <h4 style="font-size:0.88rem; font-weight:800;">Population Vulnerability</h4>
-            <div class="formula-pill">w_pop = pop × (1 + u5 + 2×60+)</div>
-            <p style="font-size:0.7rem; color:var(--text-secondary);">Each child adds +1 weight; each senior 60+ adds +2 weight.</p>
-          </div>
-          <div class="card card-accent-mint" style="padding:12px 14px;">
-            <div class="eyebrow mint">FORCE 02 · COOLING</div>
-            <h4 style="font-size:0.88rem; font-weight:800;">Marginal Cooling</h4>
-            <div class="formula-pill">Δbenefit = Δcooling(n) × w_pop</div>
-            <p style="font-size:0.7rem; color:var(--text-secondary);">Piecewise diminishing returns recomputed after every chunk.</p>
-          </div>
-          <div class="card card-accent-amber" style="padding:12px 14px;">
-            <div class="eyebrow amber">FORCE 03 · WATER</div>
-            <h4 style="font-size:0.88rem; font-weight:800;">Irrigation Cost</h4>
-            <div class="formula-pill">m³/tree = (ET₀/1000)×0.5×20÷0.81</div>
-            <p style="font-size:0.7rem; color:var(--text-secondary);">Drip efficiency 0.81 → 23.4–26.4 m³/tree/yr across districts.</p>
-          </div>
-          <div class="card" style="padding:12px 14px; background:linear-gradient(145deg, rgba(0,240,168,0.22), rgba(0,216,255,0.16)); border-color:var(--cool-mint);">
-            <div class="eyebrow mint">ONE UNIFIED SCORE</div>
-            <h4 style="font-size:0.88rem; font-weight:800; color:#fff;">Highest Score Wins</h4>
-            <div class="formula-pill" style="border-color:var(--cool-mint); color:var(--cool-mint);">score = Δbenefit ÷ resource_share</div>
-            <p style="font-size:0.7rem; color:#e2e8f0;">Step 50 trees · Cap 800/district · Deterministic tie-break.</p>
-          </div>
-        </div>
-
-        <!-- Live Interactive Allocation Replay -->
-        <div class="card alloc-sim-card card-accent-mint reveal d3" style="flex:1;">
-          <div>
-            <div class="eyebrow amber">LIVE DEMO TRACE</div>
-            <div class="mono" style="font-size:2.3rem; font-weight:900; line-height:1;">
-              <span class="text-cool" id="sim-chunks">50</span> <span style="color:var(--heat-gold);">+ 1</span>
-            </div>
-            <div style="font-size:0.78rem; font-weight:700; color:#fff; margin-top:4px;">50 full 50-tree chunks + 1 top-up (29)</div>
-            <div style="margin-top:10px; padding:10px 12px; border-radius:12px; background:rgba(255,184,0,0.14); border:1px solid rgba(255,184,0,0.45);">
-              <div style="display:flex; justify-content:space-between; font-size:0.72rem; font-weight:800;">
-                <span style="color:var(--heat-gold);">💧 WATER USED</span>
-                <span class="mono" id="sim-water-text" style="color:#fff;">59,986 / 60,000 m³</span>
-              </div>
-              <div class="bar-meter" style="margin-top:6px; height:9px;">
-                <div class="bar-fill" id="sim-water-bar" style="width:99.98%; background:var(--grad-heat);"></div>
-              </div>
-              <div style="font-size:0.68rem; color:var(--text-secondary); margin-top:5px;">
-                Water ran out first (99.98%) — 3 districts hit the 800-tree cap!
-              </div>
-            </div>
-          </div>
-
-          <div id="chunk-visualizer">
-            <div class="chunk-row">
-              <div><strong style="font-size:0.82rem;">Al Matariyya</strong><div class="mono" style="font-size:0.66rem; color:var(--cool-mint);">-0.054°C cooling</div></div>
-              <div class="chunk-track" data-district="0" data-count="16"></div>
-              <div class="mono" style="text-align:right; font-size:0.78rem; font-weight:800; color:var(--cool-mint);">800 <span style="font-size:0.6rem; color:var(--text-muted);">CAP</span></div>
-            </div>
-            <div class="chunk-row">
-              <div><strong style="font-size:0.82rem;">Imbaba</strong><div class="mono" style="font-size:0.66rem; color:var(--cool-mint);">-0.040°C cooling</div></div>
-              <div class="chunk-track" data-district="1" data-count="16"></div>
-              <div class="mono" style="text-align:right; font-size:0.78rem; font-weight:800; color:var(--cool-mint);">800 <span style="font-size:0.6rem; color:var(--text-muted);">CAP</span></div>
-            </div>
-            <div class="chunk-row">
-              <div><strong style="font-size:0.82rem;">Bulaq Al-Dakrur</strong><div class="mono" style="font-size:0.66rem; color:var(--cool-mint);">-0.040°C cooling</div></div>
-              <div class="chunk-track" data-district="2" data-count="16"></div>
-              <div class="mono" style="text-align:right; font-size:0.78rem; font-weight:800; color:var(--cool-mint);">800 <span style="font-size:0.6rem; color:var(--text-muted);">CAP</span></div>
-            </div>
-            <div class="chunk-row" style="margin-bottom:0;">
-              <div><strong style="font-size:0.82rem;">Hadaiq Al-Qubba</strong><div class="mono" style="font-size:0.66rem; color:var(--heat-gold);">-0.014°C cooling</div></div>
-              <div class="chunk-track" data-district="3" data-count="3" data-topup="true"></div>
-              <div class="mono" style="text-align:right; font-size:0.78rem; font-weight:800; color:var(--heat-gold);">129 <span style="font-size:0.6rem; color:var(--text-muted);">+29</span></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 09: TRUST BY DESIGN — 59/59 VERIFICATION RECEIPT -->
-      <section class="slide" data-index="8" data-mood="trust" data-chapter="09 · TRUST & AUDIT"
-        data-notes="AI can suggest, but it can never approve its own answer. Our independent verifier never imports the tools or cooling model it audits — it re-reads raw files, checks SHA256 hashes, and recomputes all 59 checks from scratch.">
+      <!-- SLIDE 07: PHASE 4 — INTERACTIVE ALL-EGYPT NATIONAL GRID (15M -> 100M) -->
+      <section class="slide s7-egypt-slide" data-index="6" data-mood="canopy" data-chapter="07 · ALL-EGYPT SCALE"
+        data-notes="Nationwide Scalability — The Holistic Egypt Grid: You just saw Greater Cairo's 15M-tree blueprint live. Our exact PostgreSQL + PostGIS hierarchy expands across all Egyptian governorates (Governorate to District to Street Segment), helping the Ministries of Local Development, Environment, and Housing prioritize which governorate starts first and close the gap from ~12.8M planted by Feb 2026 to 100M trees across 9,900 sites and 6,600 feddans.">
         <div class="slide-head reveal d1">
           <div>
-            <div class="eyebrow amber">08 · TRUST BY DESIGN · ZERO SELF-GRADING</div>
-            <h2 class="slide-title">AI can <span class="text-heat">suggest.</span> But it <span class="text-cool">cannot approve</span> its own answer.</h2>
+            <div class="eyebrow s7-eyebrow">PHASE 04 · NATIONWIDE SCALABILITY · HOLISTIC EGYPT GRID</div>
+            <h2 class="slide-title">From Greater Cairo <span class="s7-accent-warm">(15M)</span> to <span class="s7-accent-mint">All of Egypt (100M).</span></h2>
           </div>
-          <button class="ctrl-btn primary" id="rerun-audit-btn">🛡️ Re-Run 59/59 Audit</button>
+          <span class="s7-scope-pill mono">9,900 SITES · 6,600 FEDDANS · 7 YRS</span>
         </div>
 
-        <div class="s9-grid">
-          <div class="trust-stack reveal d2">
-            <div class="trust-step" style="border-left:4px solid var(--cool-cyan);">
-              <div>
-                <div class="eyebrow cyan" style="margin-bottom:2px;">01 · LLM PLANNER</div>
-                <div style="font-size:0.84rem; font-weight:700;">Reads intent · picks tools · writes ≤120-word summary</div>
-                <div class="mono" style="font-size:0.66rem; color:var(--text-muted); margin-top:2px;">NO SHELL · NO FILE · NO WEB · READ-ONLY</div>
-              </div>
-              <span class="badge badge-cyan">SUGGESTS</span>
-            </div>
+        <!-- Visual Split: Interactive Calibrated Egypt SVG Map (Left) + Wave Command Panel (Right) -->
+        <div class="v-egypt-stage">
+          <!-- Left: Interactive Stylized Egypt Map -->
+          <div class="v-egypt-map-card reveal d2">
+            <div class="v-emap-label mono">CLICK ANY REGION TO PRIORITIZE</div>
 
-            <div class="trust-step" style="border-left:4px solid #a78bfa;">
-              <div>
-                <div class="eyebrow" style="color:#c4b5fd; margin-bottom:2px;">02 · FOUR READ-ONLY TOOLS</div>
-                <div class="mono" style="font-size:0.74rem; color:#fff;">get_district_data · estimate_cooling · estimate_water · allocate_budget</div>
-                <div class="mono" style="font-size:0.66rem; color:var(--text-muted); margin-top:2px;">SHA256 OF 4 INPUT FILES CHECKED BEFORE READ</div>
-              </div>
-              <span class="badge badge-violet">COMPUTES</span>
-            </div>
+            <svg viewBox="0 0 420 380" class="v-egypt-svg" aria-label="Interactive All-Egypt National Reforestation Grid">
+              <defs>
+                <linearGradient id="s7EgyptLand" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#122b3a" />
+                  <stop offset="55%" stop-color="#0b1f2c" />
+                  <stop offset="100%" stop-color="#132631" />
+                </linearGradient>
+                <linearGradient id="s7EgyptBorder" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55" />
+                  <stop offset="52%" stop-color="#5eead4" stop-opacity="0.68" />
+                  <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.55" />
+                </linearGradient>
+                <radialGradient id="s7GlowCairo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#34d399" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="s7GlowUpper" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.38" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                </radialGradient>
+              </defs>
 
-            <div class="trust-step" style="border-left:4px solid var(--cool-mint);">
-              <div>
-                <div class="eyebrow mint" style="margin-bottom:2px;">03 · INDEPENDENT VERIFIER</div>
-                <div style="font-size:0.84rem; font-weight:700;">Own code · re-reads raw CSV/JSON · recomputes every claim</div>
-                <div class="mono" style="font-size:0.66rem; color:var(--text-muted); margin-top:2px;">REPORT ENDPOINT RETURNS HTTP 409 UNTIL HUMAN APPROVES</div>
-              </div>
-              <span class="badge badge-mint">PROVES</span>
-            </div>
+              <!-- Calm Geospatial Grid -->
+              <g stroke="rgba(148, 198, 214, 0.08)" stroke-width="1">
+                <line x1="70" y1="14" x2="70" y2="366" />
+                <line x1="158" y1="14" x2="158" y2="366" />
+                <line x1="246" y1="14" x2="246" y2="366" />
+                <line x1="334" y1="14" x2="334" y2="366" />
+                <line x1="14" y1="86" x2="406" y2="86" />
+                <line x1="14" y1="186" x2="406" y2="186" />
+                <line x1="14" y1="286" x2="406" y2="286" />
+              </g>
 
-            <div class="trust-step" style="border-left:4px solid var(--heat-amber); background:linear-gradient(135deg, rgba(255,184,0,0.16), rgba(12,32,44,0.88));">
-              <div>
-                <div class="eyebrow amber" style="margin-bottom:2px;">04 · HUMAN APPROVAL</div>
-                <div style="font-size:0.84rem; font-weight:700;">Approve re-verifies &amp; writes JSON + Markdown · Reject writes nothing</div>
-              </div>
-              <span class="badge badge-amber">DECIDES</span>
+              <!-- Stylized Silhouette of Egypt + Sinai -->
+              <path d="M 68 62 L 146 58 L 180 70 L 214 48 L 254 50 L 278 68 L 302 62 L 338 68 L 348 118 L 322 174 L 298 138 L 282 104 L 294 166 L 322 234 L 356 320 L 316 342 L 80 342 L 68 188 Z"
+                fill="url(#s7EgyptLand)" stroke="url(#s7EgyptBorder)" stroke-width="2" stroke-linejoin="round" />
+
+              <!-- Nile River & Delta Fan (Calm Coastal Sky-Teal) -->
+              <path d="M 214 50 L 232 102 M 254 52 L 232 102 M 232 102 C 222 146, 244 190, 256 234 C 264 270, 258 304, 246 342"
+                fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" opacity="0.78" />
+              <path d="M 214 50 L 232 102 L 254 52 Z" fill="rgba(52, 211, 153, 0.22)" />
+
+              <!-- Rollout Corridors from Greater Cairo Hub -->
+              <path d="M 232 106 Q 208 82, 194 68" stroke="#38bdf8" stroke-width="1.8" fill="none" opacity="0.8" class="svg-flow" />
+              <path d="M 232 106 Q 258 110, 278 114" stroke="#fbbf24" stroke-width="1.8" fill="none" opacity="0.82" class="svg-flow" />
+              <path d="M 232 106 Q 250 184, 264 248" stroke="#f59e0b" stroke-width="1.8" fill="none" opacity="0.82" class="svg-flow" />
+
+              <!-- Soft Ambient Regional Halos -->
+              <circle cx="232" cy="106" r="36" fill="url(#s7GlowCairo)" />
+              <circle cx="264" cy="248" r="34" fill="url(#s7GlowUpper)" />
+
+              <!-- Interactive Clickable Wave Beacons with High-Contrast Pill Labels -->
+              <g class="v-emap-node s7-node-cairo active" data-wave="cairo" transform="translate(232, 106)" role="button" tabindex="0" aria-label="Wave 01 Greater Cairo">
+                <circle r="15" class="v-node-ring" fill="rgba(52, 211, 153, 0.22)" stroke="#34d399" stroke-width="2" />
+                <circle r="5.5" fill="#5eead4" />
+                <g class="s7-map-pill" transform="translate(-194, -15)">
+                  <rect width="170" height="30" rx="8" />
+                  <circle cx="14" cy="15" r="4" fill="#34d399" />
+                  <text x="26" y="19" text-anchor="start">Greater Cairo · 15M</text>
+                </g>
+              </g>
+
+              <g class="v-emap-node s7-node-delta" data-wave="delta" transform="translate(194, 66)" role="button" tabindex="0" aria-label="Wave 02 Alex and Delta">
+                <circle r="12.5" class="v-node-ring" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" stroke-width="1.8" />
+                <circle r="4.8" fill="#7dd3fc" />
+                <g class="s7-map-pill" transform="translate(-150, -16)">
+                  <rect width="126" height="30" rx="8" />
+                  <circle cx="14" cy="15" r="4" fill="#38bdf8" />
+                  <text x="26" y="19" text-anchor="start">Alex &amp; Delta</text>
+                </g>
+              </g>
+
+              <g class="v-emap-node s7-node-canal" data-wave="canal" transform="translate(278, 114)" role="button" tabindex="0" aria-label="Wave 03 Suez and Canal">
+                <circle r="12.5" class="v-node-ring" fill="rgba(251, 191, 36, 0.2)" stroke="#fbbf24" stroke-width="1.8" />
+                <circle r="4.8" fill="#fcd34d" />
+                <g class="s7-map-pill" transform="translate(20, -15)">
+                  <rect width="116" height="30" rx="8" />
+                  <circle cx="13" cy="15" r="4" fill="#fbbf24" />
+                  <text x="24" y="19" text-anchor="start">Suez &amp; Canal</text>
+                </g>
+              </g>
+
+              <g class="v-emap-node s7-node-upper" data-wave="upper" transform="translate(264, 248)" role="button" tabindex="0" aria-label="Wave 04 Upper Egypt">
+                <circle r="13.5" class="v-node-ring" fill="rgba(245, 158, 11, 0.22)" stroke="#f59e0b" stroke-width="1.8" />
+                <circle r="5" fill="#fbbf24" />
+                <g class="s7-map-pill" transform="translate(-214, -15)">
+                  <rect width="192" height="30" rx="8" />
+                  <circle cx="14" cy="15" r="4" fill="#f59e0b" />
+                  <text x="26" y="19" text-anchor="start">Upper Egypt · +58% ET₀</text>
+                </g>
+              </g>
+            </svg>
+
+            <div class="s7-map-legend mono">
+              <span><i class="s7-dot s7-dot-mint"></i>Launch Hub</span>
+              <span><i class="s7-dot s7-dot-sky"></i>Nile &amp; Coastal</span>
+              <span><i class="s7-dot s7-dot-sand"></i>Arid &amp; High ET₀</span>
             </div>
           </div>
 
-          <!-- Crisp Luminous Verification Receipt -->
-          <div class="card receipt-card reveal d3" id="verification-receipt" style="display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-              <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid rgba(15,23,42,0.12); padding-bottom:10px; margin-bottom:8px;">
-                <div>
-                  <div class="mono" style="font-size:0.68rem; font-weight:800; color:#0f766e; letter-spacing:0.08em;">VERIFICATION RECEIPT</div>
-                  <div class="mono" style="font-size:2.1rem; font-weight:900; line-height:1.05; color:#064e3b;">
-                    <span id="audit-count">59</span><span style="color:#64748b; font-size:1.3rem;">/59</span>
+          <!-- Right: 3-Tier National Hierarchy + Wave Selector + Live Inspector -->
+          <div class="v-egypt-right reveal d3">
+            <div class="k-hierarchy-bar">
+              <div class="k-h-tier">
+                <span class="s7-tier-tag mono">TIER 1</span>
+                <strong>Governorates</strong>
+              </div>
+              <div class="k-mv-arrow" aria-hidden="true">→</div>
+              <div class="k-h-tier">
+                <span class="s7-tier-tag mono">TIER 2</span>
+                <strong>Districts</strong>
+              </div>
+              <div class="k-mv-arrow" aria-hidden="true">→</div>
+              <div class="k-h-tier">
+                <span class="s7-tier-tag s7-tier-tag-mint mono">TIER 3</span>
+                <strong>Street Segments</strong>
+              </div>
+            </div>
+
+            <div class="v-wave-pills" id="k-wave-list">
+              <button type="button" class="k-wave-btn active" data-wave="cairo">
+                <strong>01 · Greater Cairo</strong>
+                <span class="s7-wtag s7-wtag-mint mono">15M/YR</span>
+              </button>
+              <button type="button" class="k-wave-btn" data-wave="delta">
+                <strong>02 · Delta &amp; Coastal</strong>
+                <span class="s7-wtag s7-wtag-sky mono">SALINE</span>
+              </button>
+              <button type="button" class="k-wave-btn" data-wave="canal">
+                <strong>03 · Canal &amp; Oasis</strong>
+                <span class="s7-wtag s7-wtag-sand mono">16.4B TWW</span>
+              </button>
+              <button type="button" class="k-wave-btn" data-wave="upper">
+                <strong>04 · Upper Egypt</strong>
+                <span class="s7-wtag s7-wtag-sand mono">+58% ET₀</span>
+              </button>
+            </div>
+
+            <div class="card k-wave-detail" id="k-wave-detail">
+              <div class="s7-wd-top">
+                <span class="eyebrow s7-wd-eyebrow" id="wd-tag">WAVE 01 · LAUNCH BLUEPRINT</span>
+                <span class="s7-scale-pill mono" id="wd-scale">15M / YR · 7-YR TIMELINE</span>
+              </div>
+
+              <div class="s7-wd-body">
+                <h3 id="wd-title">Greater Cairo Metropolitan Grid</h3>
+                <p id="wd-desc">
+                  Closes Cairo’s 0.74 m²/person green deficit (0.01 m² in Al-Matariya) and 530 km² heat hotspots while proving our PostGIS + H3 schema at 15M-tree scale before nationwide rollout across all 9,900 sites.
+                </p>
+              </div>
+
+              <div class="k-wd-metrics">
+                <div class="k-wd-box s7-metric-water">
+                  <span class="k-wd-lbl">WATER STRATEGY</span>
+                  <strong class="mono" id="wd-water">500 m³ Cap + TWW</strong>
+                </div>
+                <div class="k-wd-box s7-metric-soil">
+                  <span class="k-wd-lbl">DOMINANT SOILS</span>
+                  <strong id="wd-soil">Alluvial + Calcareous</strong>
+                </div>
+                <div class="k-wd-box s7-metric-species">
+                  <span class="k-wd-lbl">CHAMPION SPECIES</span>
+                  <strong id="wd-species">Jacaranda · Neem · Tecoma</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 08: PHASE 4 — GRAND FINALE, KEY Q&A & VERIFIED REFERENCES -->
+      <section class="slide s8-finale-slide" data-index="7" data-mood="spectrum" data-chapter="08 · Q&A & VISION"
+        data-notes="Thank you! Ready for your live questions. Two core takeaways for Q&A: (1) At 500 m³/capita water availability and 98% Nile reliance, monthly satellite cycles match biological/seasonal reality and 16.4B m³/yr wastewater routing without costly IoT overhead. (2) With ~12.8M of 100M trees planted by Feb 2026 and 910,894 m² of Cairo green space lost, Naseem protects Egypt's $62.5M (~EGP 3B) spend and operationalizes Digital Tree Coding and the Dec 2026 anti-cutting decree.">
+        <div class="s8-stage">
+          <!-- TOP: DYNAMIC ANIMATED NASEEM WIND LOGO + CLOSING HEADLINE -->
+          <div class="s8-hero-header">
+            <!-- Grand Finale Living NASEEM | نسيم Wind Logo (clickable for breeze gust) -->
+            <div class="s8-logo-wrap reveal d1">
+              <button type="button" class="s8-hero-logo" id="s8-hero-logo" title="Click to send a cool Naseem breeze">
+                <svg class="s8-hero-ribbons" viewBox="0 0 420 84" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="s8RibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#ff2e54" stop-opacity="0.58" />
+                      <stop offset="45%" stop-color="#ffd447" stop-opacity="0.48" />
+                      <stop offset="100%" stop-color="#00f0a8" stop-opacity="0.78" />
+                    </linearGradient>
+                  </defs>
+                  <path class="s8-ribbon s8-sr1" d="M 18 20 Q 130 8, 250 22 T 410 15" stroke="url(#s8RibbonGrad)" />
+                  <path class="s8-ribbon s8-sr2" d="M 38 44 Q 165 32, 285 48 T 414 39" stroke="url(#s8RibbonGrad)" />
+                  <path class="s8-ribbon s8-sr3" d="M 10 66 Q 148 73, 274 59 T 406 64" stroke="url(#s8RibbonGrad)" />
+                </svg>
+
+                <div class="s8-emblem-box" aria-hidden="true">
+                  <svg class="s8-emblem-svg" viewBox="0 0 44 44" fill="none">
+                    <defs>
+                      <linearGradient id="s8BadgeGrad" x1="4" y1="2" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#14bd96" />
+                        <stop offset="55%" stop-color="#0a846b" />
+                        <stop offset="100%" stop-color="#054e40" />
+                      </linearGradient>
+                      <linearGradient id="s8WindGlowGrad" x1="6" y1="22" x2="36" y2="22" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#7efce8" />
+                        <stop offset="50%" stop-color="#ffffff" />
+                        <stop offset="100%" stop-color="#00f0a8" />
+                      </linearGradient>
+                      <radialGradient id="s8SunEmberGrad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ffe169" />
+                        <stop offset="55%" stop-color="#ff6b2b" />
+                        <stop offset="100%" stop-color="#ff2e54" />
+                      </radialGradient>
+                    </defs>
+                    <rect x="2" y="2" width="40" height="40" rx="11" fill="url(#s8BadgeGrad)" stroke="rgba(126, 252, 232, 0.72)" stroke-width="1.3" />
+                    <g class="s8-wind-group-top">
+                      <path class="s8-wind-base" d="M 9.5 18.5 H 25.2 C 28.4 18.5 30.6 16.4 30.6 13.7 C 30.6 11.2 28.7 9.4 26.3 9.4 C 24.3 9.4 22.8 10.8 22.8 12.6" />
+                      <path class="s8-wind-flow s8-wf-1" stroke="url(#s8WindGlowGrad)" d="M 9.5 18.5 H 25.2 C 28.4 18.5 30.6 16.4 30.6 13.7 C 30.6 11.2 28.7 9.4 26.3 9.4 C 24.3 9.4 22.8 10.8 22.8 12.6" />
+                    </g>
+                    <g class="s8-wind-group-mid">
+                      <path class="s8-wind-base" d="M 8 24.5 H 28.2 C 31.4 24.5 33.6 26.6 33.6 29.2 C 33.6 31.7 31.7 33.5 29.3 33.5 C 27.3 33.5 25.8 32.1 25.8 30.3" />
+                      <path class="s8-wind-flow s8-wf-2" stroke="url(#s8WindGlowGrad)" d="M 8 24.5 H 28.2 C 31.4 24.5 33.6 26.6 33.6 29.2 C 33.6 31.7 31.7 33.5 29.3 33.5 C 27.3 33.5 25.8 32.1 25.8 30.3" />
+                    </g>
+                    <g class="s8-wind-group-low">
+                      <path class="s8-wind-base s8-wind-base-soft" d="M 11.5 30.6 H 22.2" />
+                      <path class="s8-wind-flow s8-wf-3" stroke="url(#s8WindGlowGrad)" d="M 11.5 30.6 H 22.2" />
+                    </g>
+                    <circle class="s8-sun-halo" cx="33.5" cy="17.8" r="5" fill="rgba(255, 62, 84, 0.4)" />
+                    <circle class="s8-sun-dot" cx="33.5" cy="17.8" r="2.8" fill="url(#s8SunEmberGrad)" />
+                  </svg>
+                  <span class="s8-mote s8-sm1"></span>
+                  <span class="s8-mote s8-sm2"></span>
+                  <span class="s8-mote s8-sm3"></span>
+                </div>
+
+                <div class="s8-wordmark-stack">
+                  <div class="s8-wordmark-row">
+                    <span class="s8-brand-en">NASEEM</span>
+                    <span class="s8-brand-sep" aria-hidden="true"></span>
+                    <span class="s8-brand-ar arabic-text">نسيم</span>
                   </div>
-                  <div style="font-size:0.7rem; font-weight:700; color:#334155;">CHECKS PASSED · 4-DISTRICT DEMO</div>
                 </div>
-                <div style="width:78px; height:78px; border-radius:50%; border:3px dashed #059669; display:grid; place-items:center; text-align:center; background:rgba(16,185,129,0.12); color:#065f46; font-family:var(--font-mono); font-size:0.64rem; font-weight:900; transform:rotate(-8deg);">
-                  PASSED<br />4 / 4<br />VERIFIED
+              </button>
+            </div>
+
+            <h2 class="s8-headline reveal d2">
+              Make <span class="text-heat">Cairo</span> Cooler Again —
+              Scale Across <span class="text-cool">All of Egypt.</span>
+            </h2>
+          </div>
+
+          <!-- MIDDLE: TWO HIGH-IMPACT VISUAL Q&A DASHBOARD CARDS -->
+          <div class="s8-visual-grid reveal d3">
+            <!-- VISUAL CARD 1: WATER & MONTHLY DISCIPLINE -->
+            <div class="card card-accent-cyan s8-vcard s8-vcard-water">
+              <div class="s8-vcard-head">
+                <div class="s8-vcard-title-group">
+                  <span class="s8-icon-badge s8-icon-cyan" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="s8-eyebrow s8-eyebrow-cyan">Q&amp;A PILLAR 01</div>
+                    <h3 class="s8-vcard-h3">Water &amp; Monthly Discipline</h3>
+                  </div>
+                </div>
+                <span class="s8-tag-pill s8-tag-cyan">BIOLOGICAL CADENCE</span>
+              </div>
+
+              <!-- Metric Strip: 500 m³ Mini Gauge + 98% Nile Donut + 16.4B m³/yr TWW Pool -->
+              <div class="s8-water-metrics">
+                <!-- Stat 1: 500 m³ vs UN 1,000 m³ Scarcity Gauge -->
+                <div class="s8-metric-tile s8-tile-alert">
+                  <div class="s8-metric-top">
+                    <span class="s8-metric-num s8-num-heat">500<small> m³</small></span>
+                    <span class="s8-metric-badge s8-mb-heat">&lt;½ UN LINE</span>
+                  </div>
+                  <div class="s8-metric-lbl">Per Capita Water / yr</div>
+                  <div class="s8-mini-gauge" aria-label="500 m3 compared to UN 1,000 m3 scarcity line">
+                    <div class="s8-gauge-track">
+                      <div class="s8-gauge-fill"></div>
+                      <span class="s8-gauge-un-mark" title="UN 1,000 m³ Water Scarcity Threshold"></span>
+                    </div>
+                    <div class="s8-gauge-scale">
+                      <span>0</span>
+                      <strong class="s8-scale-cur">500</strong>
+                      <span>UN 1,000 m³</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Stat 2: 98% Nile Reliance Ring -->
+                <div class="s8-metric-tile s8-tile-cyan">
+                  <div class="s8-ring-row">
+                    <div class="s8-ring-wrap" aria-hidden="true">
+                      <svg class="s8-ring-svg" viewBox="0 0 52 52">
+                        <defs>
+                          <linearGradient id="s8NileRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00d8ff" />
+                            <stop offset="100%" stop-color="#ff5e3a" />
+                          </linearGradient>
+                        </defs>
+                        <circle class="s8-ring-bg" cx="26" cy="26" r="20" />
+                        <circle class="s8-ring-val" cx="26" cy="26" r="20" stroke="url(#s8NileRingGrad)" />
+                      </svg>
+                      <span class="s8-ring-center">98%</span>
+                    </div>
+                    <div class="s8-ring-meta">
+                      <div class="s8-metric-num s8-num-cyan">98%</div>
+                      <div class="s8-metric-lbl">Nile Reliance</div>
+                      <div class="s8-metric-sub">Single-basin risk</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Stat 3: 16.4B m³/yr TWW Pool -->
+                <div class="s8-metric-tile s8-tile-mint">
+                  <div class="s8-metric-top">
+                    <span class="s8-metric-num s8-num-cyan">16.4B</span>
+                    <span class="s8-metric-unit">m³/yr</span>
+                  </div>
+                  <div class="s8-metric-lbl">Treated Wastewater Pool</div>
+                  <div class="s8-wave-bars" aria-hidden="true">
+                    <span style="--h:55%"></span>
+                    <span style="--h:78%"></span>
+                    <span style="--h:94%"></span>
+                    <span style="--h:72%"></span>
+                    <span style="--h:88%"></span>
+                    <span style="--h:64%"></span>
+                  </div>
                 </div>
               </div>
 
-              <div class="receipt-row" style="font-weight:800; color:#64748b; font-size:0.64rem; border-bottom:1.5px solid #cbd5e1;">
-                <span>CHECK</span><span>REPORTED</span><span>RECOMPUTED</span><span></span>
-              </div>
-              <div class="receipt-row audit-item"><span>sha256 · 4 inputs</span><span>recorded</span><span style="color:#047857; font-weight:700;">matched</span><span class="receipt-check">✓</span></div>
-              <div class="receipt-row audit-item"><span>EG0125.tree_cover_pp</span><span>0.25940</span><span style="color:#047857; font-weight:700;">0.25940</span><span class="receipt-check">✓</span></div>
-              <div class="receipt-row audit-item"><span>EG0125.cooling_c</span><span>0.05353</span><span style="color:#047857; font-weight:700;">0.05353</span><span class="receipt-check">✓</span></div>
-              <div class="receipt-row audit-item"><span>EG0125.cooling_ci_low</span><span>0.04546</span><span style="color:#047857; font-weight:700;">0.04546</span><span class="receipt-check">✓</span></div>
-              <div class="receipt-row audit-item"><span>EG0125.water_m3</span><span>18,832.20</span><span style="color:#047857; font-weight:700;">18,832.20</span><span class="receipt-check">✓</span></div>
-              <div class="receipt-row audit-item"><span>totals.trees</span><span>2,529</span><span style="color:#047857; font-weight:700;">2,529</span><span class="receipt-check">✓</span></div>
-              <div class="receipt-row audit-item"><span>totals.water_m3</span><span>59,985.51</span><span style="color:#047857; font-weight:700;">59,985.51</span><span class="receipt-check">✓</span></div>
-              <div class="receipt-row audit-item" style="border-bottom:none;"><span>water_m3 ≤ limit</span><span>59,985.51</span><span style="color:#047857; font-weight:700;">≤ 60,000</span><span class="receipt-check">✓</span></div>
-            </div>
+              <!-- Visual Pill Flow: Monthly Satellite Cycle -> Seasonal Planting -> Zero IoT Bloat -->
+              <div class="s8-flow-strip">
+                <div class="s8-flow-pill">
+                  <span class="s8-flow-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18" />
+                    </svg>
+                  </span>
+                  <div class="s8-flow-txt">
+                    <strong>Monthly Satellite Cycle</strong>
+                    <span>Sentinel-2 &amp; Landsat cadence</span>
+                  </div>
+                </div>
 
-            <div style="margin-top:8px; padding:8px 10px; border-radius:10px; background:#d1fae5; color:#064e3b; font-size:0.7rem; font-weight:700;">
-              <strong>WHY IT MATTERS:</strong> Fails closed on any mismatch — the model never grades its own work.
-            </div>
-          </div>
-        </div>
-      </section>
+                <span class="s8-flow-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 10h12M11 5l5 5-5 5" />
+                  </svg>
+                </span>
 
-      <!-- SLIDE 10: LIVE PRODUCT SHOWCASE (INTERACTIVE HOTSPOT TOUR) -->
-      <section class="slide" data-index="9" data-mood="spectrum" data-chapter="10 · LIVE PRODUCT"
-        data-notes="Here is the live NASEEM web application running on our demo query: 'I have 5,000 trees and 60,000 m³ of water per year.' Click pins 1 through 5 to walk judges through the complete bilingual user journey.">
-        <div class="slide-head reveal d1" style="margin-bottom:10px;">
-          <div>
-            <div class="eyebrow mint">09 · LIVE PRODUCT · BILINGUAL WEB INTERFACE</div>
-            <h2 class="slide-title">One question. <span class="text-cool">A verified planting plan.</span></h2>
-          </div>
-          <span class="badge badge-amber">“5,000 trees &amp; 60,000 m³/yr across Cairo &amp; Giza”</span>
-        </div>
+                <div class="s8-flow-pill">
+                  <span class="s8-flow-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z" />
+                      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                    </svg>
+                  </span>
+                  <div class="s8-flow-txt">
+                    <strong>Seasonal Planting</strong>
+                    <span>TWW-matched species routing</span>
+                  </div>
+                </div>
 
-        <div class="s10-grid">
-          <div class="ui-showcase-frame reveal d2">
-            <img src="assets/extracted/naseem-live-ui.jpg" alt="NASEEM Live Web Application Interface" />
-            <!-- 5 Interactive Tour Pins -->
-            <button class="ui-pin active" style="left:75%; top:18%;" data-tour="1">1</button>
-            <button class="ui-pin" style="left:78%; top:56%;" data-tour="2">2</button>
-            <button class="ui-pin" style="left:54%; top:58%;" data-tour="3">3</button>
-            <button class="ui-pin" style="left:26%; top:14%;" data-tour="4">4</button>
-            <button class="ui-pin" style="left:17%; top:89%;" data-tour="5">5</button>
-          </div>
+                <span class="s8-flow-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 10h12M11 5l5 5-5 5" />
+                  </svg>
+                </span>
 
-          <div class="tour-list reveal d3" id="tour-list">
-            <div class="tour-item active" data-tour="1">
-              <div class="tour-num">1</div>
-              <div>
-                <strong style="font-size:0.84rem; color:#fff;">Ask in Arabic or English</strong>
-                <p style="font-size:0.72rem; color:var(--text-secondary); margin-top:2px;">Free-text RTL/LTR prompt box plus one-click municipal demo presets.</p>
-              </div>
-            </div>
-            <div class="tour-item" data-tour="2">
-              <div class="tour-num">2</div>
-              <div>
-                <strong style="font-size:0.84rem; color:#fff;">Watch Agent Steps Live (SSE)</strong>
-                <p style="font-size:0.72rem; color:var(--text-secondary); margin-top:2px;">Planner → district data → cooling → water → allocation → 59/59 verification streamed live.</p>
+                <div class="s8-flow-pill s8-flow-pill-highlight">
+                  <span class="s8-flow-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6L9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <div class="s8-flow-txt">
+                    <strong>Zero IoT Bloat</strong>
+                    <span>Zero field-sensor CAPEX</span>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="tour-item" data-tour="3">
-              <div class="tour-num">3</div>
-              <div>
-                <strong style="font-size:0.84rem; color:#fff;">Explore Selected Districts Map</strong>
-                <p style="font-size:0.72rem; color:var(--text-secondary); margin-top:2px;">Interactive Leaflet layers (Heat, Tree Cover, Planting Plan) ranking chosen districts 1–4.</p>
+
+            <!-- VISUAL CARD 2: PROTECTING SPEND & SCALING TO 100M -->
+            <div class="card card-accent-mint s8-vcard s8-vcard-scale">
+              <div class="s8-vcard-head">
+                <div class="s8-vcard-title-group">
+                  <span class="s8-icon-badge s8-icon-mint" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="M9 12l2 2 4-4" />
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="s8-eyebrow s8-eyebrow-mint">Q&amp;A PILLAR 02</div>
+                    <h3 class="s8-vcard-h3">Protecting Spend &amp; Scaling to 100M</h3>
+                  </div>
+                </div>
+                <span class="s8-tag-pill s8-tag-mint">NATIONAL MANDATE</span>
+              </div>
+
+              <!-- Top Impact KPI Duo -->
+              <div class="s8-scale-kpis">
+                <div class="s8-impact-tile s8-impact-gold">
+                  <div class="s8-impact-label">PROTECTED PUBLIC SPEND</div>
+                  <div class="s8-impact-row">
+                    <span class="s8-impact-num s8-num-gold">$62.5M</span>
+                    <span class="s8-impact-eq">~EGP 3B</span>
+                  </div>
+                  <div class="s8-impact-sub">100 Million Trees investment safeguarded</div>
+                </div>
+
+                <div class="s8-impact-tile s8-impact-mint">
+                  <div class="s8-impact-label">CAIRO SHADE RECOVERY</div>
+                  <div class="s8-impact-row">
+                    <span class="s8-impact-num s8-num-mint">910,894</span>
+                    <span class="s8-impact-eq">m²</span>
+                  </div>
+                  <div class="s8-impact-sub">Lost green canopy targeted for restoration</div>
+                </div>
+              </div>
+
+              <!-- Animated 12.8M -> 100M National Progress Bar -->
+              <div class="s8-progress-panel">
+                <div class="s8-progress-meta">
+                  <span class="s8-prog-left">
+                    <strong class="s8-prog-val">12.8M</strong> PLANTED (FEB 2026)
+                  </span>
+                  <span class="s8-prog-gap">87.2M GAP · NASEEM ACCELERATES</span>
+                  <span class="s8-prog-right">
+                    <strong class="s8-prog-target">100M</strong> TARGET
+                  </span>
+                </div>
+                <div class="s8-progress-track" role="progressbar" aria-valuenow="12.8" aria-valuemin="0" aria-valuemax="100" aria-label="12.8 million of 100 million trees planted">
+                  <div class="s8-progress-planted">
+                    <span class="s8-progress-dot"></span>
+                  </div>
+                  <div class="s8-progress-future"></div>
+                </div>
+              </div>
+
+              <!-- Governance Pills: Digital Tree Coding + Dec 2026 Anti-Cutting Decree -->
+              <div class="s8-gov-grid">
+                <div class="s8-gov-pill">
+                  <span class="s8-gov-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                      <path d="M14 14h3v3h-3zM20 14v7M14 20h3" />
+                    </svg>
+                  </span>
+                  <div class="s8-gov-txt">
+                    <strong>Digital Tree Coding</strong>
+                    <span>H3 geo-registry &amp; survival tracking</span>
+                  </div>
+                </div>
+
+                <div class="s8-gov-pill">
+                  <span class="s8-gov-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="M8 11l3 3 5-5" />
+                    </svg>
+                  </span>
+                  <div class="s8-gov-txt">
+                    <strong>Dec 2026 Anti-Cutting Decree</strong>
+                    <span>Automated canopy-loss alerts</span>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="tour-item" data-tour="4">
-              <div class="tour-num">4</div>
-              <div>
-                <strong style="font-size:0.84rem; color:#fff;">Inspect Verification Badge</strong>
-                <p style="font-size:0.72rem; color:var(--text-secondary); margin-top:2px;">Verified 59/59 stamp + transparent list of refused districts (Bahariya Oasis) &amp; assumptions.</p>
-              </div>
-            </div>
-            <div class="tour-item" data-tour="5">
-              <div class="tour-num">5</div>
-              <div>
-                <strong style="font-size:0.84rem; color:#fff;">Human Approve or Reject</strong>
-                <p style="font-size:0.72rem; color:var(--text-secondary); margin-top:2px;">Named reviewer + optional note — official JSON/Markdown report exists only after approval.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 11: DEMONSTRATED IMPACT & NATIONAL ALIGNMENT -->
-      <section class="slide" data-index="10" data-mood="trust" data-chapter="11 · IMPACT & SCALE"
-        data-notes="On the 5,000-tree / 60,000 m³ water demo, NASEEM places 2,529 trees across 4 high-impact districts serving 2.86 million residents, using 99.98% of the water cap — and transparently reveals why 2,471 trees remain unplaced. It also aligns directly with Egypt's 100 Million Trees Initiative.">
-        <div class="slide-head reveal d1" style="margin-bottom:8px;">
-          <div>
-            <div class="eyebrow mint">10 · DEMONSTRATED IMPACT &amp; NATIONAL SCALE</div>
-            <h2 class="slide-title">Turning limited resources into <span class="text-cool">measurable decisions.</span></h2>
-          </div>
-          <span class="badge badge-amber">PROTOTYPE OUTPUT · 100M TREES READY</span>
-        </div>
-
-        <div class="kpi-grid-4" style="margin:6px 0;">
-          <div class="card card-accent-mint reveal d2" style="padding:12px 15px;">
-            <div class="eyebrow mint">TREES ALLOCATED</div>
-            <div class="kpi-num" style="font-size:2.15rem; color:#fff;">2,529</div>
-            <div style="font-size:0.72rem; color:var(--text-secondary);">of 5,000 budget · 2,471 unplaced</div>
-          </div>
-          <div class="card card-accent-cyan reveal d3" style="padding:12px 15px;">
-            <div class="eyebrow cyan">WATER / YEAR</div>
-            <div class="kpi-num text-cool" style="font-size:2.15rem;">59,986<span style="font-size:1rem;">m³</span></div>
-            <div style="font-size:0.72rem; color:var(--text-secondary);">99.98% of 60,000 m³ limit</div>
-          </div>
-          <div class="card card-accent-amber reveal d4" style="padding:12px 15px;">
-            <div class="eyebrow amber">RESIDENTS SERVED</div>
-            <div class="kpi-num" style="font-size:2.15rem; color:var(--heat-gold);">2.86M</div>
-            <div style="font-size:0.72rem; color:var(--text-secondary);">268.9k under 5 · 250.8k aged 60+</div>
-          </div>
-          <div class="card card-accent-violet reveal d5" style="padding:12px 15px;">
-            <div class="eyebrow" style="color:#c4b5fd;">AUDIT SCORE</div>
-            <div class="kpi-num" style="font-size:2.15rem; color:var(--cool-mint);">59/59</div>
-            <div style="font-size:0.72rem; color:var(--text-secondary);">Independent recomputation</div>
-          </div>
-        </div>
-
-        <div class="s11-bottom reveal d6">
-          <div class="card card-accent-mint" style="padding:13px 16px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <span class="eyebrow mint" style="margin:0;">WHERE THE 2,529 TREES WENT</span>
-              <span class="mono" style="font-size:0.68rem; color:var(--text-muted);">COOLING (95% CI) · WATER · RESIDENTS</span>
-            </div>
-            <div class="impact-bar-row">
-              <strong>Al Matariyya</strong>
-              <div class="bar-meter"><div class="bar-fill" style="width:100%;"></div></div>
-              <span class="mono" style="font-weight:800;">800</span>
-              <span class="mono" style="color:var(--cool-mint); font-weight:700;">-0.054°C</span>
-              <span class="mono" style="text-align:right; color:var(--text-secondary);">571,596</span>
-            </div>
-            <div class="impact-bar-row">
-              <strong>Imbaba</strong>
-              <div class="bar-meter"><div class="bar-fill" style="width:100%;"></div></div>
-              <span class="mono" style="font-weight:800;">800</span>
-              <span class="mono" style="color:var(--cool-mint); font-weight:700;">-0.040°C</span>
-              <span class="mono" style="text-align:right; color:var(--text-secondary);">1,004,823</span>
-            </div>
-            <div class="impact-bar-row">
-              <strong>Bulaq Al-Dakrur</strong>
-              <div class="bar-meter"><div class="bar-fill" style="width:100%;"></div></div>
-              <span class="mono" style="font-weight:800;">800</span>
-              <span class="mono" style="color:var(--cool-mint); font-weight:700;">-0.040°C</span>
-              <span class="mono" style="text-align:right; color:var(--text-secondary);">948,764</span>
-            </div>
-            <div class="impact-bar-row" style="border-bottom:none;">
-              <strong>Hadaiq Al-Qubba</strong>
-              <div class="bar-meter"><div class="bar-fill" style="width:16%; background:var(--grad-heat);"></div></div>
-              <span class="mono" style="font-weight:800; color:var(--heat-gold);">129</span>
-              <span class="mono" style="color:var(--heat-gold); font-weight:700;">-0.014°C</span>
-              <span class="mono" style="text-align:right; color:var(--text-secondary);">330,145</span>
-            </div>
-
-            <!-- National 100M Trees Alignment Strip -->
-            <div style="margin-top:8px; padding-top:8px; border-top:1px dashed rgba(255,255,255,0.14);">
-              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem;">
-                <strong style="color:var(--cool-cyan);">🇪🇬 Ready for Egypt's 100M Trees Initiative (EGP 3B · ~EGP 30/tree)</strong>
-                <span class="mono" style="color:var(--heat-gold);">7 Priority Governorates</span>
-              </div>
-              <div class="gov-pills">
-                <span class="badge badge-mint" style="font-size:0.65rem; padding:3px 9px;">Faiyum</span>
-                <span class="badge badge-cyan" style="font-size:0.65rem; padding:3px 9px;">Dakahlia</span>
-                <span class="badge badge-cyan" style="font-size:0.65rem; padding:3px 9px;">Alexandria</span>
-                <span class="badge badge-amber" style="font-size:0.65rem; padding:3px 9px;">Suez</span>
-                <span class="badge badge-amber" style="font-size:0.65rem; padding:3px 9px;">Sharqia</span>
-                <span class="badge badge-coral" style="font-size:0.65rem; padding:3px 9px;">Red Sea</span>
-                <span class="badge badge-violet" style="font-size:0.65rem; padding:3px 9px;">Qena</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="card gold-callout" style="display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-              <div class="mono" style="font-size:0.68rem; font-weight:800; letter-spacing:0.08em; opacity:0.85;">WATER WAS THE BINDING CONSTRAINT</div>
-              <div class="mono" style="font-size:2.4rem; font-weight:900; line-height:1; margin:4px 0;">2,471</div>
-              <div style="font-size:0.84rem; font-weight:800; line-height:1.25;">TREES LEFT UNPLACED — HONEST CONSTRAINT REPORTING</div>
-            </div>
-            <ul style="font-size:0.74rem; font-weight:600; line-height:1.45; padding-left:16px; margin-top:8px;">
-              <li>3 districts hit the 800-tree cap; 4th took the final 129 trees water could buy.</li>
-              <li><strong>Bahariya Oasis refused</strong> (only 8 built-up pixels &lt; 50 min).</li>
-              <li>Recommends <strong>cool roofs &amp; shade structures</strong> for remaining budget.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 12: GRAND FINALE & LIVE Q&A -->
-      <section class="slide" data-index="11" data-mood="spectrum" data-chapter="12 · GRAND FINALE"
-        data-notes="Thank you! A smarter city doesn't just plant more trees — it knows where every tree matters. Ask NASEEM anything in Arabic or English; we are ready for your live questions and demo!">
-        <div class="s12-center">
-          <div class="reveal d1" style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-            <span class="badge badge-coral">TEAM T2-07</span>
-            <span class="badge badge-mint">HUMAN-APPROVED</span>
-            <span class="badge badge-cyan">INDEPENDENTLY VERIFIED</span>
-            <span class="badge badge-amber">OPEN DATA</span>
-          </div>
-
-          <h2 class="s12-headline reveal d2">
-            A smarter city doesn't just plant more trees.<br />
-            It knows <span class="text-thermal">where every tree matters.</span>
-          </h2>
-
-          <div class="s12-brand-giant reveal d3">
-            <span style="color:#ffffff;">NASEEM<span style="color:var(--heat-gold);">.</span></span>
-            <span class="arabic-text text-cool">نسيم</span>
-          </div>
-
-          <p class="reveal d4" style="font-size:1.15rem; color:var(--text-secondary); font-weight:600;">
-            Ask where to plant. <span style="color:var(--heat-gold); font-weight:800;">Verify every number.</span>
-          </p>
-
-          <div class="arabic-prompt-box reveal d5" id="finale-prompt-toggle" style="margin:4px 0;">
-            <span class="prompt-pulse"></span>
-            <span id="finale-prompt-text" class="arabic-text" style="font-size:1.2rem; font-weight:800; color:#ffffff;">
-              « يا نسيم، نزرع فين الأول في المعادي؟ »
-            </span>
-            <span class="badge badge-cyan">LIVE Q&amp;A</span>
-          </div>
-
-          <div style="width:100%; max-width:30rem;" class="reveal d5">
-            <div class="thermal-spectrum-bar"><div class="thermal-scanner-thumb"></div></div>
-          </div>
-
-          <div class="s1-links-bar reveal d6" style="justify-content:center;">
-            <a class="link-chip" href="https://naseem-kohl.vercel.app" target="_blank" rel="noopener">🚀 Live App · naseem-kohl.vercel.app</a>
-            <a class="link-chip" href="https://github.com/coolcairo/urban-heat-agent" target="_blank" rel="noopener">⭐ GitHub · coolcairo/urban-heat-agent</a>
-            <span class="link-chip" style="border-color:rgba(0,240,168,0.4); color:var(--cool-mint);">🏛️ Ain Shams University · #AISummit2026</span>
           </div>
         </div>
       </section>
