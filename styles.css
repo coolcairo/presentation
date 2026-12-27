@@ -7299,7 +7299,7 @@ body[data-mood="spectrum"] .orb-3 { background: radial-gradient(circle, #00d8ff,
    ========================================================================== */
 
 .s8-finale-slide {
-  padding: 1rem 1.65rem 0.9rem;
+  padding: 1.45rem 1.85rem 1.35rem;
   background:
     radial-gradient(ellipse 54% 58% at 14% 20%, rgba(255, 46, 84, 0.14), transparent 68%),
     radial-gradient(ellipse 56% 62% at 86% 22%, rgba(0, 216, 255, 0.12), transparent 66%),
@@ -7317,7 +7317,7 @@ body[data-mood="spectrum"] .orb-3 { background: radial-gradient(circle, #00d8ff,
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  gap: 0.85rem;
+  gap: 1.4rem;
   width: 100%;
   height: 100%;
   min-height: 0;
@@ -7329,7 +7329,7 @@ body[data-mood="spectrum"] .orb-3 { background: radial-gradient(circle, #00d8ff,
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.62rem;
+  gap: 1rem;
   width: 100%;
   flex-shrink: 0;
 }
@@ -7420,8 +7420,8 @@ body[data-mood="spectrum"] .orb-3 { background: radial-gradient(circle, #00d8ff,
 
 .s8-finale-slide .s8-emblem-box {
   position: relative;
-  width: 4.25rem;
-  height: 4.25rem;
+  width: 4.85rem;
+  height: 4.85rem;
   flex-shrink: 0;
   z-index: 2;
 }
@@ -7547,7 +7547,7 @@ body[data-mood="spectrum"] .orb-3 { background: radial-gradient(circle, #00d8ff,
 
 .s8-finale-slide .s8-brand-en {
   font-family: var(--font-display);
-  font-size: 2.5rem;
+  font-size: 2.95rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -7568,14 +7568,14 @@ body[data-mood="spectrum"] .orb-3 { background: radial-gradient(circle, #00d8ff,
 
 .s8-finale-slide .s8-brand-sep {
   width: 2.5px;
-  height: 1.85rem;
+  height: 2.15rem;
   border-radius: 999px;
   background: linear-gradient(180deg, #ff2e54, #ffd447, #00f0a8);
   opacity: 0.9;
 }
 
 .s8-finale-slide .s8-brand-ar {
-  font-size: 2.38rem;
+  font-size: 2.8rem;
   font-weight: 800;
   line-height: 1;
   color: #3ef6c6;
@@ -7620,12 +7620,12 @@ body[data-mood="spectrum"] .orb-3 { background: radial-gradient(circle, #00d8ff,
 
 .s8-finale-slide .s8-headline {
   font-family: var(--font-display);
-  font-size: 2.45rem;
+  font-size: 2.85rem;
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.025em;
   color: #ffffff;
-  max-width: 74rem;
+  max-width: 78rem;
 }
 
 /* ---------- MIDDLE: TWO VISUAL INFOGRAPHIC Q&A CARDS ---------- */
@@ -7633,10 +7633,10 @@ body[data-mood="spectrum"] .orb-3 { background: radial-gradient(circle, #00d8ff,
   flex: 1;
   min-height: 0;
   width: 100%;
-  max-width: 82rem;
+  max-width: 84rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.15rem;
+  gap: 1.35rem;
   align-items: stretch;
 }
 
@@ -7644,8 +7644,8 @@ body[data-mood="spectrum"] .orb-3 { background: radial-gradient(circle, #00d8ff,
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.85rem;
-  padding: 1.05rem 1.25rem;
+  gap: 1.05rem;
+  padding: 1.3rem 1.45rem;
   text-align: left;
   min-height: 0;
   background: linear-gradient(160deg, rgba(13, 35, 48, 0.84), rgba(6, 18, 27, 0.92));
