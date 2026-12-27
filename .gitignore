@@ -1,0 +1,24 @@
+# Local context & large reference files for enhancing the presentation
+context/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor & IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & temporary files
+*.log
+*.tmp
+.cache/
+
+# Dependencies & environment (if added later)
+node_modules/
+.env
+.env.local
