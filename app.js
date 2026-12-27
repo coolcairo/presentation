@@ -30,20 +30,16 @@
   }
   naseemLiveLogo?.addEventListener('click', triggerLogoGust);
 
-  // Slide metadata for Overview Grid (12-Slide 4-Phase Master Deck)
+  // Slide metadata for Overview Grid (8-Slide Visual Demo-First Master Deck)
   const slideSummaries = [
     { num: '01', title: 'NASEEM · Make Cairo Cooler', tag: '15M / yr Plan', accent: '#00f0a8' },
     { num: '02', title: 'Meet Our Team', tag: '5 Builders · T2-07', accent: '#ff5e3a' },
-    { num: '03', title: 'Who We Are & Mission', tag: 'B2G & B2B · 100M', accent: '#00f0a8' },
-    { num: '04', title: 'The Problem We Solve', tag: 'Blind Planting Fails', accent: '#ff2e54' },
-    { num: '05', title: 'Data Collection', tag: '8 Yrs + Monthly H3', accent: '#00d8ff' },
-    { num: '06', title: 'Cairo Soil & Species', tag: '5 Zones · 35 Trees', accent: '#00f0a8' },
-    { num: '07', title: 'PostgreSQL + PostGIS', tag: 'Zero-Drift MVs', accent: '#00d8ff' },
-    { num: '08', title: 'AI + RAG + Optimizer', tag: '15M Street Plans', accent: '#ffd447' },
-    { num: '09', title: 'Accuracy & Trust', tag: 'Zero Hallucinated Math', accent: '#ffb800' },
-    { num: '10', title: 'Live Production Demo', tag: '4-Step Walkthrough', accent: '#00d8ff' },
-    { num: '11', title: 'All-Egypt National Grid', tag: '15M → 100M Trees', accent: '#00f0a8' },
-    { num: '12', title: 'Q&A & Closing Vision', tag: 'NASEEM · نسيم', accent: '#00f0a8' },
+    { num: '03', title: 'Crisis & National Mandate', tag: '0.74 m² · 500 m³', accent: '#ff2e54' },
+    { num: '04', title: 'Data & PostGIS + H3 Engine', tag: '8 Yrs · Zero Drift', accent: '#00d8ff' },
+    { num: '05', title: 'AI, Optimizer & 6/6 Trust', tag: 'Zero Hallucinated Math', accent: '#ffd447' },
+    { num: '06', title: 'Live Production Demo', tag: 'Main Event', accent: '#00f0a8' },
+    { num: '07', title: 'All-Egypt National Grid', tag: '15M → 100M Trees', accent: '#00f0a8' },
+    { num: '08', title: 'Q&A & Closing Vision', tag: 'NASEEM · نسيم', accent: '#00f0a8' },
   ];
 
   // Build Header Pips & Overview Tiles
@@ -118,8 +114,8 @@
     // Trigger slide-specific dynamic animations
     triggerLogoGust();
     if (current === 0) onHeroSlideEnter();
-    if (current === 3) animateCounters(activeSlide);
-    if (current === 8) runAuditAnimation();
+    if (current === 2) animateCounters(activeSlide);
+    if (current === 4) runAuditAnimation();
   }
 
   // Animated KPI Count-up (Slide 2)
@@ -148,6 +144,8 @@
   // (Grounded in context/public-trees-list.json & context/soil-type.json)
   // =========================================================================
   const s1Canvas = document.getElementById('s1-cairo-canvas');
+  const s1ThermalCanvas = document.getElementById('s1-thermal-canvas');
+  const s1BasemapEl = document.getElementById('s1-basemap-img');
   const s1Slider = document.getElementById('s1-thermal-slider');
   const s1ScrubberFill = document.getElementById('s1-scrubber-fill');
   const s1LiveTemp = document.getElementById('s1-live-temp');
@@ -168,15 +166,23 @@
   const s1TargetDec = document.getElementById('s1-target-dec');
   const s1TargetInc = document.getElementById('s1-target-inc');
 
-  // Load actual dark-mode cartographic basemap of Greater Cairo (1024x1024)
-  const s1BasemapImg = new Image();
-  let s1BasemapReady = false;
-  s1BasemapImg.onload = () => { s1BasemapReady = true; };
-  s1BasemapImg.src = 'assets/cairo-dark-basemap.jpg';
+  // Fallback Image object only used if #s1-basemap-img is absent from DOM
+  const s1BasemapImg = s1BasemapEl || new Image();
+  let s1BasemapReady = Boolean(s1BasemapEl && s1BasemapEl.complete && s1BasemapEl.naturalWidth > 0);
+  if (s1BasemapEl) {
+    s1BasemapEl.addEventListener('load', () => {
+      s1BasemapReady = true;
+      resizeS1Canvas();
+    });
+  } else {
+    s1BasemapImg.onload = () => { s1BasemapReady = true; };
+    s1BasemapImg.src = 'assets/cairo-dark-basemap.jpg';
+  }
 
-  // Source crop on cairo-dark-basemap.jpg optimized for the full-height hero map frame
-  const MAP_CROP = { sx: 0.08, sy: 0.08, sw: 0.92, sh: 0.89 };
+  // Minimal-zoom widescreen crop on 1024x1024 cairo-dark-basemap.jpg (keeps ~1:1 native pixel sharpness)
+  const MAP_CROP = { sx: 0.02, sy: 0.12, sw: 0.98, sh: 0.85 };
   let s1MapRect = { x: 0, y: 0, w: 1, h: 1 };
+  let s1LastDpr = 1;
 
   // Seasonal 12-Month Cairo Planting Distribution (sum = 150 units -> at 150K: Jan=5K, Feb=15K, Mar=18K, ..., Nov=22K, Dec=15K)
   // Models real Cairo seasonality: strong cool-season planting (Feb-Apr, Oct-Dec), reduced summer heat stress (Jun-Aug)
@@ -480,6 +486,17 @@
     return [MAP_CROP.sx + relX * MAP_CROP.sw, MAP_CROP.sy + relY * MAP_CROP.sh];
   }
 
+  function syncBasemapTransform() {
+    if (!s1BasemapEl || s1MapRect.w < 10 || s1MapRect.h < 10) return;
+    const fullW = s1MapRect.w / MAP_CROP.sw;
+    const fullH = s1MapRect.h / MAP_CROP.sh;
+    const fullX = s1MapRect.x - MAP_CROP.sx * fullW;
+    const fullY = s1MapRect.y - MAP_CROP.sy * fullH;
+    s1BasemapEl.style.width = `${fullW.toFixed(2)}px`;
+    s1BasemapEl.style.height = `${fullH.toFixed(2)}px`;
+    s1BasemapEl.style.transform = `translate3d(${fullX.toFixed(2)}px, ${fullY.toFixed(2)}px, 0)`;
+  }
+
   function computeMapRect(w, h) {
     const cropAspect = MAP_CROP.sw / MAP_CROP.sh;
     const viewAspect = w / h;
@@ -488,14 +505,15 @@
       dw = w;
       dh = w / cropAspect;
       dx = 0;
-      dy = (h - dh) * 0.48;
+      dy = (h - dh) * 0.56;
     } else {
       dh = h;
       dw = h * cropAspect;
-      dx = (w - dw) * 0.54;
+      dx = (w - dw) * 0.72;
       dy = 0;
     }
     s1MapRect = { x: dx, y: dy, w: dw, h: dh };
+    syncBasemapTransform();
   }
 
   // Rich Red -> Coral -> Amber -> Emerald -> Mint thermal color ramp
@@ -552,19 +570,49 @@
 
   function resizeS1Canvas() {
     if (!s1Canvas) return;
-    const rect = s1Canvas.getBoundingClientRect();
-    if (rect.width < 10 || rect.height < 10) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    s1CanvasW = rect.width;
-    s1CanvasH = rect.height;
-    s1Canvas.width = Math.round(rect.width * dpr);
-    s1Canvas.height = Math.round(rect.height * dpr);
+    // Use un-transformed layout clientWidth/clientHeight so .slide scale(0.975) transitions NEVER bake blur into canvas buffers
+    const w = s1MapShell ? s1MapShell.clientWidth : s1Canvas.clientWidth;
+    const h = s1MapShell ? s1MapShell.clientHeight : s1Canvas.clientHeight;
+    if (w < 10 || h < 10) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const targetW = Math.round(w * dpr);
+    const targetH = Math.round(h * dpr);
+
+    s1CanvasW = w;
+    s1CanvasH = h;
+    s1LastDpr = dpr;
+
+    if (s1Canvas.width !== targetW || s1Canvas.height !== targetH) {
+      s1Canvas.width = targetW;
+      s1Canvas.height = targetH;
+    }
     const s1Ctx = s1Canvas.getContext('2d');
     s1Ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    s1Ctx.imageSmoothingEnabled = true;
+    s1Ctx.imageSmoothingQuality = 'high';
+
+    if (s1ThermalCanvas) {
+      const tDpr = Math.min(dpr, 2);
+      const tW = Math.round(w * tDpr);
+      const tH = Math.round(h * tDpr);
+      if (s1ThermalCanvas.width !== tW || s1ThermalCanvas.height !== tH) {
+        s1ThermalCanvas.width = tW;
+        s1ThermalCanvas.height = tH;
+      }
+      const tCtx = s1ThermalCanvas.getContext('2d');
+      tCtx.setTransform(tDpr, 0, 0, tDpr, 0, 0);
+    }
+
     computeMapRect(s1CanvasW, s1CanvasH);
   }
 
   window.addEventListener('resize', resizeS1Canvas);
+  document.addEventListener('fullscreenchange', () => requestAnimationFrame(resizeS1Canvas));
+  if (typeof ResizeObserver !== 'undefined' && s1MapShell) {
+    const s1RO = new ResizeObserver(() => resizeS1Canvas());
+    s1RO.observe(s1MapShell);
+  }
 
   function spawnCoolingRipple(imgX, imgY, maxR = 62, strong = false) {
     s1Ripples.push({
@@ -727,8 +775,9 @@
 
   s1Canvas?.addEventListener('click', (e) => {
     const rect = s1Canvas.getBoundingClientRect();
-    const cx = e.clientX - rect.left;
-    const cy = e.clientY - rect.top;
+    if (rect.width < 1 || rect.height < 1) return;
+    const cx = (e.clientX - rect.left) * (s1CanvasW / rect.width);
+    const cy = (e.clientY - rect.top) * (s1CanvasH / rect.height);
     const [ix, iy] = canvasToImg(cx, cy);
     const nearest = findNearestDistrict(ix, iy);
     const spId = s1SelectedSpecies === 'auto' ? nearest.species : s1SelectedSpecies;
@@ -754,6 +803,7 @@
 
   function onHeroSlideEnter() {
     resizeS1Canvas();
+    requestAnimationFrame(resizeS1Canvas);
     s1LastFrameTime = performance.now();
   }
 
@@ -884,7 +934,13 @@
       return;
     }
 
-    if (s1CanvasW < 10) resizeS1Canvas();
+    const curW = s1MapShell ? s1MapShell.clientWidth : s1Canvas.clientWidth;
+    const curH = s1MapShell ? s1MapShell.clientHeight : s1Canvas.clientHeight;
+    const curDpr = Math.min(window.devicePixelRatio || 1, 3);
+    if (curW !== s1CanvasW || curH !== s1CanvasH || curDpr !== s1LastDpr) {
+      resizeS1Canvas();
+    }
+
     const w = s1CanvasW;
     const h = s1CanvasH;
     if (w < 10 || h < 10) return;
@@ -928,9 +984,12 @@
     const c = s1Canvas.getContext('2d');
     c.clearRect(0, 0, w, h);
 
-    // 1. Draw the ACTUAL Dark-Mode Greater Cairo Basemap (pixel-sharp, aligned crop)
-    if (s1BasemapReady) {
+    // 1. Native <img id="s1-basemap-img"> renders Greater Cairo basemap underneath at full browser sharpness.
+    // Fallback drawImage only runs if the DOM <img> is absent.
+    if (!s1BasemapEl && s1BasemapReady) {
       c.save();
+      c.imageSmoothingEnabled = true;
+      c.imageSmoothingQuality = 'high';
       c.drawImage(
         s1BasemapImg,
         MAP_CROP.sx * s1BasemapImg.naturalWidth,
@@ -942,9 +1001,6 @@
         s1MapRect.w,
         s1MapRect.h
       );
-      // Slight contrast veil so glowing thermal fields & trees pop cleanly
-      c.fillStyle = 'rgba(4, 14, 22, 0.18)';
-      c.fillRect(0, 0, w, h);
       c.restore();
     }
 
@@ -969,26 +1025,32 @@
     const avgCool = clamp01((totalCoolAccum / districtStates.length - 0.08) / 0.86);
     syncS1UI(avgCool);
 
-    // 2. Dynamic Red -> Amber -> Green Thermal Field Over Real Greater Cairo Districts
-    c.save();
-    c.globalCompositeOperation = 'screen';
+    // 2. Dynamic Red -> Amber -> Green Thermal Field on dedicated screen-blended thermal canvas
+    // Calibrated radius & alpha preserve crisp roads, Nile channels, and city labels even across dense Central Cairo
+    const tCtx = s1ThermalCanvas ? s1ThermalCanvas.getContext('2d') : c;
+    if (s1ThermalCanvas) {
+      tCtx.clearRect(0, 0, w, h);
+    }
+    tCtx.save();
+    tCtx.globalCompositeOperation = 'screen';
     districtStates.forEach(({ d, localCool, rgb }) => {
       const [cx, cy] = imgToCanvas(d.imgX, d.imgY);
-      const rad = d.r * s1MapRect.w * (1.22 + Math.sin(now * 0.0018 + d.imgX * 14) * 0.04);
-      const grad = c.createRadialGradient(cx, cy, 0, cx, cy, rad);
-      const peakAlpha = lerp(0.54, 0.38, localCool);
+      const rad = d.r * s1MapRect.w * (0.94 + Math.sin(now * 0.0018 + d.imgX * 14) * 0.03);
+      const grad = tCtx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+      const peakAlpha = lerp(0.32, 0.22, localCool);
       grad.addColorStop(0, rgbStr(rgb, peakAlpha));
-      grad.addColorStop(0.52, rgbStr(rgb, peakAlpha * 0.45));
+      grad.addColorStop(0.42, rgbStr(rgb, peakAlpha * 0.44));
+      grad.addColorStop(0.76, rgbStr(rgb, peakAlpha * 0.12));
       grad.addColorStop(1, rgbStr(rgb, 0));
-      c.fillStyle = grad;
-      c.beginPath();
-      c.arc(cx, cy, rad, 0, Math.PI * 2);
-      c.fill();
+      tCtx.fillStyle = grad;
+      tCtx.beginPath();
+      tCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+      tCtx.fill();
     });
-    c.restore();
+    tCtx.restore();
 
     // 3. Sweeping Naseem Cool Breeze Streamlines across the real city
-    const breezeVis = 0.14 + avgCool * 0.48 + s1GustBoost * 0.38;
+    const breezeVis = 0.14 + avgCool * 0.46 + s1GustBoost * 0.36;
     c.save();
     c.lineCap = 'round';
     s1Breezes.forEach((b) => {
@@ -1028,7 +1090,7 @@
       const [rx, ry] = imgToCanvas(rp.imgX, rp.imgY);
       c.save();
       c.strokeStyle = `rgba(0, 240, 168, ${rp.alpha})`;
-      c.lineWidth = 1.9;
+      c.lineWidth = 1.8;
       c.beginPath();
       c.arc(rx, ry, rp.r, 0, Math.PI * 2);
       c.stroke();
@@ -1069,7 +1131,7 @@
       drawRealEgyptianTree(c, tx, ty, baseTreeSize * ut.scale * grow * pop, sp, sway, grow);
     });
 
-    // 7. Crisp Priority District Thermal Callouts (gliding Red -> Green)
+    // 7. Crisp Priority District Thermal Callouts (pixel-snapped, proportional height, gliding Red -> Green)
     const drawPillRect = (ctx2d, x, y, rw, rh, rad) => {
       ctx2d.beginPath();
       ctx2d.moveTo(x + rad, y);
@@ -1084,8 +1146,12 @@
       ctx2d.closePath();
     };
 
+    const fontPx = Math.max(10, Math.min(13, Math.round(w * 0.0125)));
+    const pillH = Math.round(fontPx * 1.85);
+    const pillPadX = Math.round(fontPx * 1.25);
+
     c.save();
-    c.font = `700 ${Math.max(9, Math.round(w * 0.0175))}px "JetBrains Mono", monospace`;
+    c.font = `700 ${fontPx}px "JetBrains Mono", monospace`;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
 
@@ -1094,15 +1160,16 @@
       const [bx, by] = imgToCanvas(d.imgX + (d.lx || 0), d.imgY + (d.ly || 0));
       const liveTemp = lerp(d.baseTemp, d.baseTemp - 5.4 * (d.baseTemp >= 48 ? 1.0 : 0.42), localCool);
       const text = `${d.name} · ${liveTemp.toFixed(1)}°C`;
-      const tw = c.measureText(text).width + 12;
-      const th = 18;
-      const lx = Math.max(tw / 2 + 10, Math.min(w - tw / 2 - 10, bx));
-      const ly = Math.max(46, Math.min(h - 76, by));
+      const tw = Math.ceil(c.measureText(text).width) + pillPadX;
+      const lx = Math.round(Math.max(tw / 2 + 10, Math.min(w - tw / 2 - 10, bx)));
+      const ly = Math.round(Math.max(46, Math.min(h - 76, by)));
+      const rx = Math.round(lx - tw / 2) + 0.5;
+      const ry = Math.round(ly - pillH / 2) + 0.5;
 
-      c.fillStyle = 'rgba(4, 14, 21, 0.86)';
-      c.strokeStyle = rgbStr(rgb, 0.72);
+      c.fillStyle = 'rgba(4, 14, 21, 0.88)';
+      c.strokeStyle = rgbStr(rgb, 0.78);
       c.lineWidth = 1;
-      drawPillRect(c, lx - tw / 2, ly - th / 2, tw, th, 6);
+      drawPillRect(c, rx, ry, tw, pillH, 6);
       c.fill();
       c.stroke();
 
@@ -1474,20 +1541,23 @@
     }
   };
 
-  document.querySelectorAll('.k-wave-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.k-wave-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const d = egyptWaves[btn.dataset.wave];
-      if (!d) return;
-      document.getElementById('wd-tag').textContent = d.tag;
-      document.getElementById('wd-scale').textContent = d.scale;
-      document.getElementById('wd-title').textContent = d.title;
-      document.getElementById('wd-desc').textContent = d.desc;
-      document.getElementById('wd-water').textContent = d.water;
-      document.getElementById('wd-soil').textContent = d.soil;
-      document.getElementById('wd-species').textContent = d.species;
+  function selectEgyptWave(waveKey) {
+    const d = egyptWaves[waveKey];
+    if (!d) return;
+    document.querySelectorAll('.k-wave-btn, .v-emap-node').forEach((el) => {
+      el.classList.toggle('active', el.dataset.wave === waveKey);
     });
+    document.getElementById('wd-tag').textContent = d.tag;
+    document.getElementById('wd-scale').textContent = d.scale;
+    document.getElementById('wd-title').textContent = d.title;
+    document.getElementById('wd-desc').textContent = d.desc;
+    document.getElementById('wd-water').textContent = d.water;
+    document.getElementById('wd-soil').textContent = d.soil;
+    document.getElementById('wd-species').textContent = d.species;
+  }
+
+  document.querySelectorAll('.k-wave-btn, .v-emap-node').forEach((el) => {
+    el.addEventListener('click', () => selectEgyptWave(el.dataset.wave));
   });
 
   // =========================================================================
@@ -1682,6 +1752,45 @@
     requestAnimationFrame(renderParticles);
   }
   renderParticles();
+
+  // =========================================================================
+  // SLIDE 08: Interactive Cool Breeze Gust for Finale Dynamic NASEEM Wind Logo
+  // =========================================================================
+  (() => {
+    const s8Slide = document.querySelector('.s8-finale-slide');
+    const s8HeroLogo = document.getElementById('s8-hero-logo');
+    if (!s8HeroLogo) return;
+
+    let s8GustTimer = null;
+
+    function triggerS8BreezeGust() {
+      s8HeroLogo.classList.remove('gust');
+      s8Slide?.classList.remove('s8-breeze-burst');
+      void s8HeroLogo.offsetWidth;
+      s8HeroLogo.classList.add('gust');
+      s8Slide?.classList.add('s8-breeze-burst');
+
+      clearTimeout(s8GustTimer);
+      s8GustTimer = setTimeout(() => {
+        s8HeroLogo.classList.remove('gust');
+        s8Slide?.classList.remove('s8-breeze-burst');
+      }, 1050);
+    }
+
+    s8HeroLogo.addEventListener('click', triggerS8BreezeGust);
+
+    if (s8Slide && typeof MutationObserver !== 'undefined') {
+      let wasActive = s8Slide.classList.contains('active');
+      const observer = new MutationObserver(() => {
+        const isActive = s8Slide.classList.contains('active');
+        if (isActive && !wasActive) {
+          setTimeout(triggerS8BreezeGust, 260);
+        }
+        wasActive = isActive;
+      });
+      observer.observe(s8Slide, { attributes: true, attributeFilter: ['class'] });
+    }
+  })();
 
   // Initialize from URL hash if present
   const hashMatch = location.hash.match(/#slide-(\d+)/);
