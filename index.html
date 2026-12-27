@@ -51,97 +51,219 @@
     <!-- ==================== 12-SLIDE STAGE ==================== -->
     <main class="slides-viewport" id="slides-viewport">
 
-      <!-- SLIDE 01: HERO TITLE & TEAM SHOWCASE -->
-      <section class="slide active" data-index="0" data-mood="spectrum" data-chapter="01 · HERO & TEAM"
-        data-notes="Welcome everyone! We are Team T2-07, CoolCairo AI, from Ain Shams University. Our project NASEEM (نسيم) is an AI agent that decides where Cairo's trees cool the most people — using real satellite data, independent code verification, and human approval.">
-        <div class="s1-grid">
-          <div>
-            <div class="reveal d1" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span class="badge badge-coral">TEAM T2-07</span>
-              <span class="badge badge-mint">COOLCAIRO AI</span>
-              <span class="badge badge-cyan">63 DISTRICTS · CAIRO &amp; GIZA</span>
-            </div>
+      <!-- SLIDE 01: HERO TITLE, LIVING THERMAL MAP & TEAM -->
+      <section class="slide active s1-hero-slide" data-index="0" data-mood="spectrum" data-chapter="01 · HERO & TEAM"
+        data-notes="Welcome everyone! We are CoolCairo AI — Team T2-07. Our project NASEEM (نسيم) has one simple promise: Make Cairo Cooler Again. Watch Cairo shift from burning red urban heat islands into living green canopy corridors as trees are planted where they cool the most people.">
+        <div class="s1-stage" id="s1-stage" style="--cool-p: 0;">
+          <div class="s1-main">
+            <!-- LEFT: Dynamic NASEEM Hero Logo + Promise + Thermal Glide Controls -->
+            <div class="s1-narrative">
+              <!-- Hero-Scale Living NASEEM — نسيم Wind Logo (amplified from footer mark) -->
+              <div class="s1-logo-wrap reveal d1">
+                <button type="button" class="s1-hero-logo" id="s1-hero-logo" title="Click to send a cool Naseem breeze across Cairo">
+                  <svg class="s1-hero-ribbons" viewBox="0 0 360 76" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="heroRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#ff2e54" stop-opacity="0.55" />
+                        <stop offset="45%" stop-color="#ffd447" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#00f0a8" stop-opacity="0.7" />
+                      </linearGradient>
+                    </defs>
+                    <path class="s1-ribbon sr1" d="M 18 18 Q 110 8, 210 20 T 350 14" stroke="url(#heroRibbonGrad)" />
+                    <path class="s1-ribbon sr2" d="M 36 40 Q 140 30, 240 44 T 354 36" stroke="url(#heroRibbonGrad)" />
+                    <path class="s1-ribbon sr3" d="M 10 60 Q 125 66, 232 54 T 348 58" stroke="url(#heroRibbonGrad)" />
+                  </svg>
 
-            <h1 class="s1-hero-title reveal d2">
-              <span class="text-heat">5,000 Trees.</span><br />
-              <span class="text-cool">60,000 m³ Water.</span><br />
-              One <span class="text-thermal">Critical Decision.</span>
-            </h1>
+                  <div class="s1-emblem-box" aria-hidden="true">
+                    <svg class="s1-emblem-svg" viewBox="0 0 44 44" fill="none">
+                      <defs>
+                        <linearGradient id="heroNaseemBadgeGrad" x1="4" y1="2" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#14bd96" />
+                          <stop offset="55%" stop-color="#0a846b" />
+                          <stop offset="100%" stop-color="#054e40" />
+                        </linearGradient>
+                        <linearGradient id="heroWindGlowGrad" x1="6" y1="22" x2="36" y2="22" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#7efce8" />
+                          <stop offset="50%" stop-color="#ffffff" />
+                          <stop offset="100%" stop-color="#00f0a8" />
+                        </linearGradient>
+                        <radialGradient id="heroSunEmberGrad" cx="50%" cy="50%" r="50%">
+                          <stop offset="0%" stop-color="#ffe169" />
+                          <stop offset="55%" stop-color="#ff6b2b" />
+                          <stop offset="100%" stop-color="#ff2e54" />
+                        </radialGradient>
+                      </defs>
+                      <rect x="2" y="2" width="40" height="40" rx="11" fill="url(#heroNaseemBadgeGrad)" stroke="rgba(126, 252, 232, 0.7)" stroke-width="1.3" />
+                      <g class="wind-group-top">
+                        <path class="wind-base" d="M 9.5 18.5 H 25.2 C 28.4 18.5 30.6 16.4 30.6 13.7 C 30.6 11.2 28.7 9.4 26.3 9.4 C 24.3 9.4 22.8 10.8 22.8 12.6" />
+                        <path class="wind-flow wf-1" stroke="url(#heroWindGlowGrad)" d="M 9.5 18.5 H 25.2 C 28.4 18.5 30.6 16.4 30.6 13.7 C 30.6 11.2 28.7 9.4 26.3 9.4 C 24.3 9.4 22.8 10.8 22.8 12.6" />
+                      </g>
+                      <g class="wind-group-mid">
+                        <path class="wind-base" d="M 8 24.5 H 28.2 C 31.4 24.5 33.6 26.6 33.6 29.2 C 33.6 31.7 31.7 33.5 29.3 33.5 C 27.3 33.5 25.8 32.1 25.8 30.3" />
+                        <path class="wind-flow wf-2" stroke="url(#heroWindGlowGrad)" d="M 8 24.5 H 28.2 C 31.4 24.5 33.6 26.6 33.6 29.2 C 33.6 31.7 31.7 33.5 29.3 33.5 C 27.3 33.5 25.8 32.1 25.8 30.3" />
+                      </g>
+                      <g class="wind-group-low">
+                        <path class="wind-base wind-base-soft" d="M 11.5 30.6 H 22.2" />
+                        <path class="wind-flow wf-3" stroke="url(#heroWindGlowGrad)" d="M 11.5 30.6 H 22.2" />
+                      </g>
+                      <circle class="sun-halo" cx="33.5" cy="17.8" r="5" fill="rgba(255, 62, 84, 0.38)" />
+                      <circle class="sun-dot" cx="33.5" cy="17.8" r="2.8" fill="url(#heroSunEmberGrad)" />
+                    </svg>
+                    <span class="s1-mote sm1"></span>
+                    <span class="s1-mote sm2"></span>
+                    <span class="s1-mote sm3"></span>
+                  </div>
 
-            <p class="slide-subtitle reveal d3" style="max-width:38rem;">
-              <strong style="color:#fff;">NASEEM — <span class="arabic-text" style="color:var(--cool-mint);">نسيم</span></strong> is an agentic urban-heat AI that pinpoints where Cairo should plant its next trees to cool the most vulnerable residents — and proves every single number with independent code.
-            </p>
-
-            <!-- Interactive Bilingual Prompt Pill -->
-            <div class="arabic-prompt-box reveal d4" id="hero-prompt-toggle" title="Click to toggle Arabic / English prompt">
-              <span class="prompt-pulse"></span>
-              <span id="hero-prompt-text" class="arabic-text" style="font-size:1.1rem; font-weight:800; color:#ffffff;">
-                « يا نسيم، معايا 5,000 شجرة و60,000 م³ ميه — نزرع فين الأول في القاهرة والجيزة؟ »
-              </span>
-              <span class="badge badge-mint" style="font-size:0.64rem;">AR / EN</span>
-            </div>
-
-            <div class="reveal d5" style="max-width:36rem; margin-top:0.4rem;">
-              <div style="display:flex; justify-content:space-between; font-size:0.72rem; font-weight:700; margin-bottom:5px;">
-                <span style="color:var(--cool-cyan);">41.0°C · Cool Canopy (Ayat)</span>
-                <span style="color:var(--text-muted);">Cairo Summer LST · 2023–2025</span>
-                <span style="color:var(--heat-crimson);">50.8°C · Al Tibbin</span>
+                  <div class="s1-wordmark-stack">
+                    <div class="s1-wordmark-row">
+                      <span class="s1-brand-en">NASEEM</span>
+                      <span class="s1-brand-sep" aria-hidden="true"></span>
+                      <span class="s1-brand-ar arabic-text">نسيم</span>
+                    </div>
+                  </div>
+                </button>
               </div>
-              <div class="thermal-spectrum-bar"><div class="thermal-scanner-thumb"></div></div>
+
+              <!-- The Promise -->
+              <h1 class="s1-promise-title reveal d2">
+                <span class="s1-line-hot">Make <span class="s1-cairo-glow">Cairo</span></span>
+                <span class="s1-line-cool">Cooler Again<span class="s1-period">.</span></span>
+              </h1>
+
+              <!-- Expanded Yearly Planting Plan & Red -> Green Slider Console -->
+              <div class="s1-glide-console reveal d3">
+                <!-- Row 1: Annual Target Scale Selector -->
+                <div class="s1-target-row">
+                  <span class="s1-metric-label">YEARLY TARGET</span>
+                  <div class="s1-target-controls">
+                    <button type="button" class="s1-step-btn" id="s1-target-dec" title="Decrease yearly target">−</button>
+                    <button type="button" class="s1-target-chip active" data-target="150000">150K</button>
+                    <button type="button" class="s1-target-chip" data-target="1000000">1M</button>
+                    <button type="button" class="s1-target-chip" data-target="5000000">5M</button>
+                    <button type="button" class="s1-target-chip" data-target="15000000">15M</button>
+                    <button type="button" class="s1-step-btn" id="s1-target-inc" title="Increase yearly target">+</button>
+                  </div>
+                </div>
+
+                <!-- Row 2: Live Monthly Snapshot Telemetry -->
+                <div class="s1-glide-top">
+                  <div class="s1-metric-pill">
+                    <span class="s1-metric-label" id="s1-month-label">JAN · +5K</span>
+                    <span class="s1-metric-val s1-val-trees mono" id="s1-live-trees">5K <span class="s1-metric-denom">/ 150K</span></span>
+                  </div>
+                  <div class="s1-metric-pill">
+                    <span class="s1-metric-label">PEAK LST</span>
+                    <span class="s1-metric-val mono" id="s1-live-temp">50.8°C</span>
+                  </div>
+                  <div class="s1-console-actions">
+                    <button type="button" class="s1-mini-btn active" id="s1-auto-btn" title="Toggle automatic 12-month planting cycle">
+                      <span class="s1-mini-dot"></span>Auto
+                    </button>
+                    <button type="button" class="s1-mini-btn" id="s1-replay-btn" title="Replay yearly planting plan from January">
+                      ↻
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Row 3: Interactive 12-Month Planting Schedule (JAN -> DEC) -->
+                <div class="s1-months-chart" id="s1-months-chart" role="group" aria-label="12-month Cairo tree planting schedule"></div>
+
+                <!-- Row 4: Big Continuous Red -> Green Thermal Glide Slider -->
+                <div class="s1-scrubber-wrap">
+                  <span class="s1-scrub-edge s1-edge-hot">JAN</span>
+                  <div class="s1-scrubber-track">
+                    <div class="s1-scrubber-fill" id="s1-scrubber-fill"></div>
+                    <input type="range" id="s1-thermal-slider" class="s1-thermal-slider" min="0" max="100" step="0.5" value="0" aria-label="Scrub across the 12-month yearly planting plan" />
+                  </div>
+                  <span class="s1-scrub-edge s1-edge-cool">DEC</span>
+                </div>
+              </div>
             </div>
 
-            <div class="s1-links-bar reveal d6">
-              <a class="link-chip" href="https://naseem-kohl.vercel.app" target="_blank" rel="noopener">🌐 Live Demo · naseem-kohl.vercel.app</a>
-              <a class="link-chip" href="https://github.com/coolcairo/urban-heat-agent" target="_blank" rel="noopener">💻 GitHub · coolcairo/urban-heat-agent</a>
+            <!-- RIGHT: Enlarged Interactive Actual Greater Cairo Thermal-to-Canopy Map -->
+            <div class="s1-map-stage reveal d3" id="s1-map-stage">
+              <div class="s1-map-shell">
+                <canvas id="s1-cairo-canvas" aria-label="Interactive Greater Cairo map transforming from red heat to green canopy as real Egyptian trees are planted across the yearly schedule"></canvas>
+
+                <!-- Floating Top Telemetry HUD -->
+                <div class="s1-map-hud-top">
+                  <div class="s1-hud-chip">
+                    <span class="s1-hud-pulse" id="s1-hud-pulse"></span>
+                    <span>GREATER CAIRO · <span id="s1-hud-month">JAN (+5K)</span></span>
+                  </div>
+                  <div class="s1-hud-temp-badge" id="s1-hud-badge">
+                    <span class="s1-hud-state" id="s1-hud-state">EXTREME HEAT</span>
+                    <span class="mono s1-hud-delta" id="s1-hud-delta">0.0°C</span>
+                  </div>
+                </div>
+
+                <!-- Floating Bottom Botanical Feed & Real Species Picker -->
+                <div class="s1-map-hud-bottom">
+                  <div class="s1-plant-feed" id="s1-plant-feed">
+                    <span class="s1-feed-icon">🌿</span>
+                    <span class="s1-feed-text" id="s1-feed-text">Click Cairo to plant soil-matched Egyptian trees</span>
+                  </div>
+
+                  <div class="s1-map-bottom-row">
+                    <div class="s1-species-bar" id="s1-species-bar" role="group" aria-label="Select Egyptian tree species to plant">
+                      <button type="button" class="s1-sp-btn active" data-species="auto" title="Auto-match best tree species to each district's real soil">⚡ Soil Match</button>
+                      <button type="button" class="s1-sp-btn" data-species="jacaranda" title="Jacaranda (جاكرندا) · 23.7 m²/10m³ · 18.3m canopy">Jacaranda</button>
+                      <button type="button" class="s1-sp-btn" data-species="neem" title="Neem (نيم) · 22.7 m²/10m³ · Very High Drought Tolerance">Neem</button>
+                      <button type="button" class="s1-sp-btn" data-species="poinciana" title="Royal Poinciana (بونسيانا) · 20.8 m²/10m³ · 18.3m canopy">Poinciana</button>
+                      <button type="button" class="s1-sp-btn" data-species="tecoma" title="Yellow Bells / Tecoma (تيكوما) · 22.5 m²/10m³ · Low Water">Tecoma</button>
+                    </div>
+                    <div class="s1-legend-pill">
+                      <span class="mono" style="color:#ff6b81;">50.8°</span>
+                      <span class="s1-legend-grad"></span>
+                      <span class="mono" style="color:#00f0a8;">41.0°</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="card card-accent-mint card-shimmer reveal d3">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-              <div>
-                <div class="eyebrow mint" style="margin-bottom:2px;">AIN SHAMS UNIVERSITY</div>
-                <h3 style="font-family:var(--font-display); font-size:1.18rem; font-weight:800;">CoolCairo AI · Team Roster</h3>
-              </div>
-              <span class="badge badge-amber">5 BUILDERS</span>
+          <!-- BOTTOM: Sleek Team Roster Dock (First Name & Role Only, Red -> Green Glide) -->
+          <div class="s1-team-dock reveal d6" aria-label="Team CoolCairo AI">
+            <div class="s1-team-label">
+              <span class="s1-team-kicker">THE TEAM</span>
+              <span class="s1-team-sub">CoolCairo AI</span>
             </div>
-            <p style="font-size:0.76rem; color:var(--text-secondary); margin-bottom:6px;">
-              Backend, frontend, AI &amp; data, infrastructure — built as one verified agent system.
-            </p>
-            <div class="team-list">
-              <div class="team-member">
-                <div class="member-left">
-                  <div class="member-avatar" style="background:linear-gradient(135deg,#00f0a8,#00d8ff);">01</div>
-                  <div><div class="member-name">Nada Shaban Badry</div><div class="member-role">Backend &amp; Frontend</div></div>
+            <div class="s1-team-grid">
+              <div class="s1-member-chip mc-1">
+                <span class="s1-member-dot"></span>
+                <div class="s1-member-info">
+                  <span class="s1-member-first">Nada</span>
+                  <span class="s1-member-title">Backend &amp; Frontend</span>
                 </div>
-                <span class="badge badge-mint">UG</span>
               </div>
-              <div class="team-member">
-                <div class="member-left">
-                  <div class="member-avatar" style="background:linear-gradient(135deg,#ffd447,#ff6b2b);">02</div>
-                  <div><div class="member-name">Ahmed Hassan Salah</div><div class="member-role">AI, Data &amp; Backend</div></div>
+              <div class="s1-member-chip mc-2">
+                <span class="s1-member-dot"></span>
+                <div class="s1-member-info">
+                  <span class="s1-member-first">Ahmed</span>
+                  <span class="s1-member-title">AI, Data &amp; Backend</span>
                 </div>
-                <span class="badge badge-amber">GRAD</span>
               </div>
-              <div class="team-member">
-                <div class="member-left">
-                  <div class="member-avatar" style="background:linear-gradient(135deg,#00d8ff,#8b5cf6);">03</div>
-                  <div><div class="member-name">Sohila Gamal Amer</div><div class="member-role">Backend Engineering</div></div>
+              <div class="s1-member-chip mc-3">
+                <span class="s1-member-dot"></span>
+                <div class="s1-member-info">
+                  <span class="s1-member-first">Sohila</span>
+                  <span class="s1-member-title">Backend Engineering</span>
                 </div>
-                <span class="badge badge-cyan">UG</span>
               </div>
-              <div class="team-member">
-                <div class="member-left">
-                  <div class="member-avatar" style="background:linear-gradient(135deg,#ff5e3a,#ff2e54);">04</div>
-                  <div><div class="member-name">Shahd Gamal Amer</div><div class="member-role">Frontend Engineering</div></div>
+              <div class="s1-member-chip mc-4">
+                <span class="s1-member-dot"></span>
+                <div class="s1-member-info">
+                  <span class="s1-member-first">Shahd</span>
+                  <span class="s1-member-title">Frontend Engineering</span>
                 </div>
-                <span class="badge badge-coral">UG</span>
               </div>
-              <div class="team-member">
-                <div class="member-left">
-                  <div class="member-avatar" style="background:linear-gradient(135deg,#a78bfa,#00f0a8);">05</div>
-                  <div><div class="member-name">Mohammed Hussein</div><div class="member-role">Infrastructure &amp; Ops</div></div>
+              <div class="s1-member-chip mc-5">
+                <span class="s1-member-dot"></span>
+                <div class="s1-member-info">
+                  <span class="s1-member-first">Mohammed</span>
+                  <span class="s1-member-title">Infrastructure &amp; Ops</span>
                 </div>
-                <span class="badge badge-violet">UG</span>
               </div>
             </div>
           </div>
