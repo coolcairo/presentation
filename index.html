@@ -21,39 +21,28 @@
 
   <!-- Main Presentation Chrome -->
   <div class="deck-shell">
-    <!-- ==================== COORDINATED HEADER ==================== -->
-    <header class="deck-header">
-      <div class="header-summit">
-        <div class="summit-logo-wrap" title="AI Summit 2026">
-          <img src="assets/ai-summit-2026-logo.png" alt="AI Summit 2026" />
-        </div>
-        <div class="header-chapter-pill" id="header-chapter">
-          <span class="chapter-dot"></span>
-          <span id="chapter-label">01 · HERO &amp; TEAM</span>
-        </div>
-      </div>
-
-      <div class="header-progress-zone" aria-label="Slide Progress">
-        <div class="thermal-track">
-          <div class="thermal-fill" id="thermal-fill"></div>
-        </div>
-        <div class="chapter-pips" id="chapter-pips"></div>
-      </div>
-
-      <div class="header-unis" title="Arab Open University – Egypt & Ain Shams University">
-        <div class="uni-badge aou">
-          <img src="assets/auo-logo.jpg" alt="Arab Open University – Egypt" />
-          <div class="uni-label">
-            <strong>Arab Open Univ.</strong>
-            <span>Egypt · Host</span>
+    <!-- ==================== INSTITUTIONAL HEADER ==================== -->
+    <header class="deck-header" aria-label="Presentation Institutions &amp; Summit">
+      <div class="header-slot header-left">
+        <div class="header-uni-shield shield-aou" title="Arab Open University – Egypt">
+          <div class="logo-crop aou-crop">
+            <img src="assets/auo-logo.jpg" alt="Arab Open University – Egypt" />
           </div>
         </div>
-        <div class="uni-divider"></div>
-        <div class="uni-badge asu">
-          <img src="assets/ain-shams-logo.jpeg" alt="Ain Shams University" />
-          <div class="uni-label">
-            <strong>Ain Shams Univ.</strong>
-            <span>Team T2-07</span>
+      </div>
+
+      <div class="header-slot header-center">
+        <div class="header-summit-stage" title="AI Summit 2026">
+          <div class="logo-crop summit-crop">
+            <img src="assets/ai-summit-2026-logo.png" alt="AI Summit 2026 — Esports · Gaming · AI Innovation" />
+          </div>
+        </div>
+      </div>
+
+      <div class="header-slot header-right">
+        <div class="header-uni-shield shield-asu" title="Ain Shams University – Faculty of Science">
+          <div class="logo-crop asu-crop">
+            <img src="assets/ain-shams-logo.jpeg" alt="Ain Shams University – Faculty of Science" />
           </div>
         </div>
       </div>
@@ -1129,30 +1118,133 @@
 
     </main>
 
-    <!-- ==================== COORDINATED FOOTER ==================== -->
-    <footer class="deck-footer">
-      <div class="footer-identity">
-        <span class="team-id-pill">T2-07</span>
-        <div class="project-logo-pill" title="NASEEM — نسيم">
-          <img src="assets/project-logo.png" alt="NASEEM Project Logo" />
-        </div>
-        <div class="footer-meta">
-          <strong>CoolCairo AI</strong>
-          <span class="footer-sep">·</span>
-          <span class="hide-md">NASEEM Urban Heat Agent</span>
-          <span class="footer-sep hide-md">·</span>
-          <span class="hide-md" style="color:var(--cool-mint);">Cairo &amp; Giza</span>
+    <!-- ==================== EXECUTIVE CONTROL FOOTER ==================== -->
+    <footer class="deck-footer" aria-label="Presentation Navigation &amp; Controls">
+      <div class="footer-progress-rail" aria-hidden="true">
+        <div class="thermal-fill" id="thermal-fill"></div>
+      </div>
+
+      <!-- LEFT: Team ID Anchor -->
+      <div class="footer-left">
+        <div class="footer-team-anchor" title="Team T2-07 · CoolCairo AI">
+          <span class="team-id-pill">
+            <span class="team-live-dot" aria-hidden="true"></span>
+            <span>T2-07</span>
+          </span>
+          <div class="team-meta-stack">
+            <strong class="footer-team-name">CoolCairo AI</strong>
+            <span class="footer-team-sub">Team ID</span>
+          </div>
         </div>
       </div>
 
-      <div class="footer-controls">
-        <span class="slide-counter" id="slide-counter">01 / 12</span>
-        <button class="ctrl-btn" id="btn-prev" title="Previous Slide (←)">←</button>
-        <button class="ctrl-btn primary" id="btn-next" title="Next Slide (→ / Space)">Next →</button>
-        <button class="ctrl-btn" id="btn-grid" title="Slide Overview Grid (G)">⊞ Grid</button>
-        <button class="ctrl-btn" id="btn-notes" title="Speaker Notes (N)">📝 Notes</button>
-        <button class="ctrl-btn" id="btn-fx" title="Toggle Particle FX (P)">✨ FX</button>
-        <button class="ctrl-btn" id="btn-fs" title="Fullscreen (F)">⛶</button>
+      <!-- CENTER: Sleek Presenter Navigation & Progress Console -->
+      <div class="footer-center">
+        <button class="ctrl-btn icon-btn" id="btn-prev" title="Previous Slide (←)" aria-label="Previous Slide">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+
+        <div class="footer-progress-zone" aria-label="Slide Progress">
+          <div class="footer-chapter-row">
+            <span class="footer-chapter-pill" id="header-chapter">
+              <span class="chapter-dot"></span>
+              <span id="chapter-label">01 · HERO &amp; TEAM</span>
+            </span>
+            <span class="slide-counter" id="slide-counter">01 / 12</span>
+          </div>
+          <div class="chapter-pips" id="chapter-pips"></div>
+        </div>
+
+        <button class="ctrl-btn primary" id="btn-next" title="Next Slide (→ / Space)" aria-label="Next Slide">
+          <span>Next</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <span class="ctrl-divider" aria-hidden="true"></span>
+
+        <div class="footer-util-group">
+          <button class="ctrl-btn icon-btn" id="btn-grid" title="Slide Overview Grid (G)" aria-label="Slide Overview Grid">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </button>
+          <button class="ctrl-btn icon-btn" id="btn-notes" title="Speaker Notes (N)" aria-label="Speaker Notes">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </button>
+          <button class="ctrl-btn icon-btn" id="btn-fx" title="Toggle Particle FX (P)" aria-label="Toggle Particle FX">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
+          </button>
+          <button class="ctrl-btn icon-btn" id="btn-fs" title="Fullscreen (F)" aria-label="Fullscreen">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Live Animated NASEEM Wind Logo -->
+      <div class="footer-right">
+        <div class="naseem-live-logo" id="naseem-live-logo" title="NASEEM — نسيم · Living Urban Breeze AI (Click for breeze gust)">
+          <!-- Animated ambient wind ribbons sweeping gently behind the logo -->
+          <svg class="naseem-breeze-ribbons" viewBox="0 0 220 44" fill="none" aria-hidden="true">
+            <path class="breeze-ribbon r1" d="M 18 12 Q 72 6, 128 13 T 216 10" />
+            <path class="breeze-ribbon r2" d="M 28 24 Q 90 19, 146 25 T 218 22" />
+            <path class="breeze-ribbon r3" d="M 14 34 Q 82 38, 138 32 T 214 35" />
+          </svg>
+
+          <!-- Living Emerald Wind Emblem SVG (faithful live recreation of NASEEM mark) -->
+          <div class="naseem-emblem-wrap" aria-hidden="true">
+            <svg class="naseem-emblem-svg" viewBox="0 0 44 44" fill="none">
+              <defs>
+                <linearGradient id="naseemBadgeGrad" x1="4" y1="2" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#12a886" />
+                  <stop offset="55%" stop-color="#0a846b" />
+                  <stop offset="100%" stop-color="#065e4d" />
+                </linearGradient>
+                <linearGradient id="windGlowGrad" x1="6" y1="22" x2="36" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#7efce8" />
+                  <stop offset="50%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#00f0a8" />
+                </linearGradient>
+                <radialGradient id="sunEmberGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffe169" />
+                  <stop offset="65%" stop-color="#ffa81a" />
+                  <stop offset="100%" stop-color="#ff7a00" />
+                </radialGradient>
+              </defs>
+
+              <!-- Rounded emerald tile -->
+              <rect x="2" y="2" width="40" height="40" rx="11" fill="url(#naseemBadgeGrad)" stroke="rgba(126, 252, 232, 0.55)" stroke-width="1.2" />
+
+              <!-- Base crisp wind strokes (always clearly legible) -->
+              <g class="wind-group-top">
+                <path class="wind-base" d="M 9.5 18.5 H 25.2 C 28.4 18.5 30.6 16.4 30.6 13.7 C 30.6 11.2 28.7 9.4 26.3 9.4 C 24.3 9.4 22.8 10.8 22.8 12.6" />
+                <path class="wind-flow wf-1" d="M 9.5 18.5 H 25.2 C 28.4 18.5 30.6 16.4 30.6 13.7 C 30.6 11.2 28.7 9.4 26.3 9.4 C 24.3 9.4 22.8 10.8 22.8 12.6" />
+              </g>
+
+              <g class="wind-group-mid">
+                <path class="wind-base" d="M 8 24.5 H 28.2 C 31.4 24.5 33.6 26.6 33.6 29.2 C 33.6 31.7 31.7 33.5 29.3 33.5 C 27.3 33.5 25.8 32.1 25.8 30.3" />
+                <path class="wind-flow wf-2" d="M 8 24.5 H 28.2 C 31.4 24.5 33.6 26.6 33.6 29.2 C 33.6 31.7 31.7 33.5 29.3 33.5 C 27.3 33.5 25.8 32.1 25.8 30.3" />
+              </g>
+
+              <g class="wind-group-low">
+                <path class="wind-base wind-base-soft" d="M 11.5 30.6 H 22.2" />
+                <path class="wind-flow wf-3" d="M 11.5 30.6 H 22.2" />
+              </g>
+
+              <!-- Warm Cairo sun/ember accent dot cooled by the breeze -->
+              <circle class="sun-halo" cx="33.5" cy="17.8" r="4.6" fill="rgba(255, 184, 0, 0.32)" />
+              <circle class="sun-dot" cx="33.5" cy="17.8" r="2.6" fill="url(#sunEmberGrad)" />
+            </svg>
+
+            <!-- Drifting micro cool-breeze motes -->
+            <span class="breeze-mote m1"></span>
+            <span class="breeze-mote m2"></span>
+            <span class="breeze-mote m3"></span>
+          </div>
+
+          <!-- Crisp Living Wordmark (English + Arabic) -->
+          <div class="naseem-wordmark">
+            <span class="naseem-en">NASEEM</span>
+            <span class="naseem-ar arabic-text">نسيم</span>
+          </div>
+        </div>
       </div>
     </footer>
   </div>
