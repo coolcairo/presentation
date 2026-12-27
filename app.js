@@ -18,6 +18,18 @@
   const notesSlideNum = document.getElementById('notes-slide-num');
   const overviewModal = document.getElementById('overview-modal');
   const overviewGrid = document.getElementById('overview-grid');
+  const naseemLiveLogo = document.getElementById('naseem-live-logo');
+
+  let gustTimer = null;
+  function triggerLogoGust() {
+    if (!naseemLiveLogo) return;
+    naseemLiveLogo.classList.remove('gust');
+    void naseemLiveLogo.offsetWidth;
+    naseemLiveLogo.classList.add('gust');
+    clearTimeout(gustTimer);
+    gustTimer = setTimeout(() => naseemLiveLogo.classList.remove('gust'), 950);
+  }
+  naseemLiveLogo?.addEventListener('click', triggerLogoGust);
 
   // Slide metadata for Overview Grid
   const slideSummaries = [
@@ -105,6 +117,7 @@
     history.replaceState(null, '', `#slide-${current + 1}`);
 
     // Trigger slide-specific dynamic animations
+    triggerLogoGust();
     if (current === 1) animateCounters(activeSlide);
     if (current === 7) runChunkReplay();
     if (current === 8) runAuditAnimation();
