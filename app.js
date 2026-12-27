@@ -6,7 +6,6 @@
   const slides = Array.from(document.querySelectorAll('.slide'));
   const totalSlides = slides.length;
   let current = 0;
-  let fxEnabled = true;
 
   // DOM References
   const chapterLabel = document.getElementById('chapter-label');
@@ -401,7 +400,7 @@
     const show = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
     notesDrawer.classList.toggle('open', show);
     notesDrawer.setAttribute('aria-hidden', String(!show));
-    document.getElementById('btn-notes').classList.toggle('active-toggle', show);
+    document.getElementById('btn-notes')?.classList.toggle('active-toggle', show);
   }
 
   function toggleFullscreen() {
@@ -412,18 +411,13 @@
     }
   }
 
-  document.getElementById('btn-prev').addEventListener('click', () => goToSlide(current - 1));
-  document.getElementById('btn-next').addEventListener('click', () => goToSlide(current + 1));
-  document.getElementById('btn-grid').addEventListener('click', () => toggleOverview());
-  document.getElementById('close-overview').addEventListener('click', () => toggleOverview(false));
-  document.getElementById('btn-notes').addEventListener('click', () => toggleNotes());
-  document.getElementById('close-notes').addEventListener('click', () => toggleNotes(false));
-  document.getElementById('btn-fs').addEventListener('click', toggleFullscreen);
-  document.getElementById('btn-fx').addEventListener('click', (e) => {
-    fxEnabled = !fxEnabled;
-    e.currentTarget.classList.toggle('active-toggle', !fxEnabled);
-    document.getElementById('ambient-canvas').style.opacity = fxEnabled ? '1' : '0';
-  });
+  document.getElementById('btn-prev')?.addEventListener('click', () => goToSlide(current - 1));
+  document.getElementById('btn-next')?.addEventListener('click', () => goToSlide(current + 1));
+  document.getElementById('btn-grid')?.addEventListener('click', () => toggleOverview());
+  document.getElementById('close-overview')?.addEventListener('click', () => toggleOverview(false));
+  document.getElementById('btn-notes')?.addEventListener('click', () => toggleNotes());
+  document.getElementById('close-notes')?.addEventListener('click', () => toggleNotes(false));
+  document.getElementById('btn-fs')?.addEventListener('click', toggleFullscreen);
 
   document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT') return;
@@ -443,13 +437,40 @@
       toggleNotes();
     } else if (e.key.toLowerCase() === 'f') {
       toggleFullscreen();
-    } else if (e.key.toLowerCase() === 'p') {
-      document.getElementById('btn-fx').click();
+    } else if (e.key === '+' || e.key === '=') {
+      adjustScale(0.05);
+    } else if (e.key === '-' || e.key === '_') {
+      adjustScale(-0.05);
+    } else if (e.key === '0') {
+      setScale(1);
     } else if (e.key === 'Escape') {
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      }
       toggleOverview(false);
       toggleNotes(false);
     }
   });
+
+  // Live Presenter UI Scale Fine-Tuning (+ / - / 0) on top of Auto Fluid Viewport Scaling
+  let uiScale = 1;
+  const scaleToast = document.createElement('div');
+  scaleToast.className = 'scale-toast';
+  document.body.appendChild(scaleToast);
+  let toastTimer = null;
+
+  function setScale(val) {
+    uiScale = Math.max(0.75, Math.min(1.4, Math.round(val * 100) / 100));
+    document.documentElement.style.setProperty('--ui-scale', String(uiScale));
+    scaleToast.textContent = `SCALE · ${Math.round(uiScale * 100)}% (0 to reset)`;
+    scaleToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => scaleToast.classList.remove('show'), 1400);
+  }
+
+  function adjustScale(delta) {
+    setScale(uiScale + delta);
+  }
 
   // Touch swipe support
   let touchStartX = 0;
@@ -495,56 +516,54 @@
   }
 
   function renderParticles() {
-    if (fxEnabled) {
-      ctx.clearRect(0, 0, W, H);
-      const mood = document.body.dataset.mood || 'spectrum';
-      const colors = moodPalettes[mood] || moodPalettes.spectrum;
+    ctx.clearRect(0, 0, W, H);
+    const mood = document.body.dataset.mood || 'spectrum';
+    const colors = moodPalettes[mood] || moodPalettes.spectrum;
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        // Physics subtly reflect mission mood: heat rises, canopy breezes right, data floats
-        if (mood === 'heat') {
-          p.y -= 0.45 + p.r * 0.12;
-          p.x += Math.sin(p.y * 0.015) * 0.35;
-        } else if (mood === 'canopy') {
-          p.x += 0.55 + p.r * 0.12;
-          p.y += Math.sin(p.x * 0.012) * 0.3;
-        } else {
-          p.x += p.vx;
-          p.y += p.vy;
-        }
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      // Physics subtly reflect mission mood: heat rises, canopy breezes right, data floats
+      if (mood === 'heat') {
+        p.y -= 0.45 + p.r * 0.12;
+        p.x += Math.sin(p.y * 0.015) * 0.35;
+      } else if (mood === 'canopy') {
+        p.x += 0.55 + p.r * 0.12;
+        p.y += Math.sin(p.x * 0.012) * 0.3;
+      } else {
+        p.x += p.vx;
+        p.y += p.vy;
+      }
 
-        if (p.x < -10) p.x = W + 10;
-        if (p.x > W + 10) p.x = -10;
-        if (p.y < -10) p.y = H + 10;
-        if (p.y > H + 10) p.y = -10;
+      if (p.x < -10) p.x = W + 10;
+      if (p.x > W + 10) p.x = -10;
+      if (p.y < -10) p.y = H + 10;
+      if (p.y > H + 10) p.y = -10;
 
-        const col = colors[p.colorIdx % colors.length];
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = col;
-        ctx.globalAlpha = 0.55;
-        ctx.fill();
+      const col = colors[p.colorIdx % colors.length];
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = col;
+      ctx.globalAlpha = 0.55;
+      ctx.fill();
 
-        // Connect close geospatial nodes on data/spectrum slides
-        if (mood === 'data' || mood === 'spectrum') {
-          for (let j = i + 1; j < particles.length; j++) {
-            const q = particles[j];
-            const dist = Math.hypot(p.x - q.x, p.y - q.y);
-            if (dist < 115) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(q.x, q.y);
-              ctx.strokeStyle = col;
-              ctx.globalAlpha = (1 - dist / 115) * 0.16;
-              ctx.lineWidth = 1;
-              ctx.stroke();
-            }
+      // Connect close geospatial nodes on data/spectrum slides
+      if (mood === 'data' || mood === 'spectrum') {
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dist = Math.hypot(p.x - q.x, p.y - q.y);
+          if (dist < 115) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = col;
+            ctx.globalAlpha = (1 - dist / 115) * 0.16;
+            ctx.lineWidth = 1;
+            ctx.stroke();
           }
         }
       }
-      ctx.globalAlpha = 1;
     }
+    ctx.globalAlpha = 1;
     requestAnimationFrame(renderParticles);
   }
   renderParticles();
