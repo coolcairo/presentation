@@ -1,0 +1,86 @@
+# Project Handoff: Greater Cairo Urban Forestry Data Platform (Local Self-Hosted)
+
+## 1. Project Context & Scope
+* **Domain:** Multi-decade urban forestry & tree-planting data platform for Greater Cairo.
+* **User Role:** Database & infrastructure architect (owns data pipeline, schema efficiency/DRY, hosting, and security; **does not** own the downstream AI/LLM layer).
+* **Downstream Use Case:** An AI/LLM team consumes historical and current state data to optimize large-scale tree allocation (e.g., planting 15M trees/year) under constraints (budget, water quotas, land surface temperature, soil suitability, street capacity) and justify decisions.
+* **Environment Constraint:** **Local laptop self-hosting** ($0/month), user-space only.
+
+---
+
+## 2. Database Architecture (Single PostgreSQL + PostGIS Instance)
+* **Engine:** Vanilla **PostgreSQL 16 + PostGIS 3.4** (no separate Time-Series DB or TimescaleDB, preserving native spatial/relational `JOIN`s).
+* **Granularity & Scale:**
+  * **Spatial:** Street-segment level (`LineString`s) rolling up to District level. Individual trees are **not** tracked (counts per street segment only).
+  * **Temporal:** Monthly snapshots for environmental data; append-only ledger for planting/budget events.
+  * **Volume:** ~150k–300k street segments (~2–3M rows/year, ~20–30M rows/decade), managed via native **yearly range partitioning** on `snapshot_month`.
+* **Spatial Inheritance (Zero Repetition):** Coarse environmental telemetry (LST, green coverage) is stored at the **H3 hexagonal grid** level, not duplicated per street. Each street links once to `district_id` and `h3_index`.
+* **Zero-Drift Rollups:** Never store manually updated totals (e.g., `district_tree_count`). Derive all totals via chained **Materialized Views** refreshed at the end of each monthly batch.
+
+### Layer 1: Normalized Core (DRY Source of Truth)
+* **Static Reference Tables:**
+  * `districts` (`district_id`, `name`, `geom`)
+  * `street_segments` (`street_id`, `district_id`, `h3_index`, `length_m`, `max_tree_capacity`, `geom`)
+  * `soil_types` (`soil_id`, `name`, `salinity`, `drainage`) + `district_soils` (bridge)
+  * `tree_species` (`tree_id`, `name`, `heat_tolerance_c`, `base_water_req`) + `tree_soil_suitability` (bridge)
+* **Slowly Changing Dimensions (SCD Type 2 — `valid_from`, `valid_to`):**
+  * `tree_economics` (`tree_id`, `seedling_cost`, `monthly_maint_cost`, `valid_from`, `valid_to`)
+  * `district_demographics` (`district_id`, `population`, `valid_from`, `valid_to`)
+  * `district_budgets` (`district_id`, `allocated_budget`, `water_quota_m3`, `valid_from`, `valid_to`)
+* **Dynamic Fact Tables (Yearly Range Partitioned by `snapshot_month`):**
+  * `h3_monthly_env` (`h3_index`, `snapshot_month`, `lst_c`, `green_coverage_pct`)
+  * `street_planting_ledger` (`street_id`, `tree_id`, `snapshot_month`, `trees_planted`, `trees_lost`, `cost_spent`)
+
+### Layer 2: Serving Layer (`serving` Schema — Materialized Views)
+* **`mv_street_monthly_state`:** Joins `street_segments`, `h3_monthly_env`, and cumulative `SUM(trees_planted - trees_lost)` from `street_planting_ledger`, plus SQL window functions (YoY/rolling LST, remaining capacity, committed water).
+* **`mv_district_monthly_summary`:** `GROUP BY district_id` rollup over `mv_street_monthly_state`, joined with `district_budgets` and `district_demographics`.
+
+---
+
+## 3. Local Hosting, Environment Rules & Ops
+* **STRICT HOST CONSTRAINTS (CRITICAL FOR AGENT):**
+  * **NO `sudo`:** Never run `sudo`, `apt`, `dnf`, `pacman`, or any system-wide package manager or root-level command.
+  * **User-Space Only:** All tools, Python virtual environments (`.venv` / `uv`), data volumes, and scripts must live inside the project directory or `$HOME`.
+  * **No Host Postgres Tools:** Do not assume `psql`, `pg_dump`, or `pg_restore` exist on the host OS. Run all SQL, migrations, and backups via `docker compose exec` against the running Postgres container.
+* **Resource Allocation (Laptop Docker Limits):**
+  * **CPU:** `2.0` cores (`cpus: '2.0'`)
+  * **RAM:** `12g` (`mem_limit: 12g`)
+  * **Storage:** ~200 GB available locally; use a local bind mount (`./pgdata:/var/lib/postgresql/data`) or named Docker volume so data persists cleanly across container restarts.
+* **Containerization & Tuning (`postgis/postgis:16-3.4`):**
+  * `shm_size: 2g`
+  * Postgres settings tuned for 12 GB RAM / 2 vCPUs / local SSD:
+    * `shared_buffers=3GB`
+    * `effective_cache_size=8GB`
+    * `work_mem=64MB`
+    * `maintenance_work_mem=1GB`
+    * `max_wal_size=4GB`
+    * `random_page_cost=1.1`
+    * `max_worker_processes=4`
+    * `max_parallel_workers=2`
+    * `max_parallel_workers_per_gather=1`
+* **Monthly ETL Pipeline (Local User-Space):**
+  * Python scripts inside a local `.venv` (`psycopg`, `geopandas`, `h3`) — no system Python installs.
+  * Idempotent monthly batch (run manually or via user-level `crontab -e` / `systemd --user` timer):
+    1. `UPSERT` monthly `h3_monthly_env` and `street_planting_ledger` data.
+    2. Apply SCD Type 2 updates for budgets, demographics, and species economics.
+    3. Run `REFRESH MATERIALIZED VIEW CONCURRENTLY` on `mv_street_monthly_state`, then `mv_district_monthly_summary`.
+* **Backups:**
+  * Local compressed dumps via `docker compose exec -T db pg_dump -U postgres -Fc <db> | gzip > ./backups/backup_$(date +%F).sql.gz` (optional user-space `rclone` sync to Cloudflare R2 later).
+
+---
+
+## 4. Local Security & Team Access
+* **Localhost Binding Only:** Bind Docker port strictly to `127.0.0.1:5432:5432` (never `0.0.0.0:5432`) so the database is not exposed on local Wi-Fi/LAN.
+* **Credentials:** Store passwords in a local `.env` file (added to `.gitignore`), never hardcoded in `docker-compose.yml` or SQL files.
+* **Future Remote Access (When Ready):** Expose read-only access to the AI/LLM team via a containerized `cloudflared` tunnel + PostgREST/FastAPI or Tailscale, without opening router ports.
+* **Database Least Privilege:** Dedicated `ai_reader` role with:
+  * `USAGE` and `SELECT` **only** on the `serving` schema (materialized views + needed lookups).
+  * `default_transaction_read_only = on`
+  * `statement_timeout = '15s'`
+
+---
+
+## 5. Immediate Next Steps for Agent (Execute Step-by-Step)
+1. **Step 1 — Local Docker + Core Schema:** Create `.env.example`, `.gitignore`, `docker-compose.yml` (enforcing the 2-core / 12 GB RAM limits and `127.0.0.1:5432` binding), and `./init/01_schema.sql` (all Layer 1 tables, composite keys, yearly range partitions, GIST/B-tree indexes, `serving` schema, and `ai_reader` role). Spin up the container and verify the schema loads cleanly using `docker compose exec`.
+2. **Step 2 — Road-Network Versioning Strategy:** Design and document how new streets, split segments, or retired roads are handled over a 20+ year lifespan without breaking historical `street_planting_ledger` joins.
+3. **Step 3 — Serving Layer & Verification:** Write `./init/02_serving_views.sql` with the exact SQL definitions, window functions, and unique indexes for `mv_street_monthly_state` and `mv_district_monthly_summary`. Test with synthetic sample inserts and verify `REFRESH MATERIALIZED VIEW CONCURRENTLY` succeeds.
